@@ -1,0 +1,30 @@
+.baza-helper-editor-lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--baza-helper-space-6);
+    height: var(--baza-helper-space-6);
+    margin-inline-end: var(--baza-helper-space-2);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--baza-helper-gray-100);
+    color: var(--baza-helper-gray-900);
+    font-size: smaller;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: none;
+    cursor: default;
+    box-shadow: inset 0 0 0 var(--baza-helper-border-width) color-mix(in srgb, var(--baza-helper-color-black) 12%, transparent);
+}
+
+.baza-helper-editor-lang[hidden] {
+    display: none;
+}
+
+.baza-helper-editor-lang img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}

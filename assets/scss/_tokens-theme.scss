@@ -1,0 +1,97 @@
+@use 'mixins' as *;
+
+:where(:root) {
+    --baza-helper-color: var(--baza-helper-brand-yellow);
+    --baza-helper-color-error: var(--baza-helper-ui-color-error);
+    --baza-helper-color-on-accent: #111111;
+    --baza-helper-color-dark: color-mix(in srgb, var(--baza-helper-color) 78%, #000000);
+    --baza-helper-color-light: color-mix(in srgb, var(--baza-helper-color) 20%, transparent);
+    --baza-helper-color-a08: color-mix(in srgb, var(--baza-helper-color) 8%, transparent);
+    --baza-helper-color-a15: color-mix(in srgb, var(--baza-helper-color) 15%, transparent);
+    --baza-helper-color-a30: color-mix(in srgb, var(--baza-helper-color) 30%, transparent);
+    --baza-helper-radius-sm: var(--baza-helper-radius-global, var(--baza-helper-ui-border-radius, 5px));
+    --baza-helper-radius-md: var(--baza-helper-radius-global, calc(var(--baza-helper-ui-border-radius, 5px) * 1.6));
+    --baza-helper-radius-lg: var(--baza-helper-radius-global, calc(var(--baza-helper-ui-border-radius, 5px) * 2.5));
+    --baza-helper-radius-xl: var(--baza-helper-radius-global, calc(var(--baza-helper-ui-border-radius, 5px) * 4));
+    --baza-helper-radius-pill: var(--baza-helper-radius-global, 999px);
+    --baza-helper-container-max: 1200px;
+    --baza-helper-container-wide: 1440px;
+    --baza-helper-container-pad: clamp(calc(var(--baza-helper-space-rem-unit) * 4), var(--baza-helper-space-layout-4-vw), calc(var(--baza-helper-space-rem-unit) * 8));
+    --baza-helper-section-gap: clamp(calc(var(--baza-helper-space-rem-unit) * 14), var(--baza-helper-space-layout-8-vw), calc(var(--baza-helper-space-rem-unit) * 28));
+    --baza-helper-section-gap-sm: clamp(calc(var(--baza-helper-space-rem-unit) * 8), var(--baza-helper-space-layout-5-vw), calc(var(--baza-helper-space-rem-unit) * 14));
+    --baza-helper-font-family: var(--baza-helper-font, system-ui, -apple-system, 'Segoe UI', sans-serif);
+    --baza-helper-font-size-base: clamp(0.9rem, 1.5vw, 1rem);
+    --baza-helper-font-size: 0.8125rem;
+    --baza-helper-font-size-md: 0.875rem;
+    --baza-helper-font-weight: 400;
+    --baza-helper-font-weight-semibold: 600;
+    --baza-helper-line-height: 1.3;
+    --baza-helper-font-size-display: clamp(2.5rem, 6vw, 4.75rem);
+    --baza-helper-font-size-h1: clamp(2rem, 4.5vw, 3.25rem);
+    --baza-helper-font-size-h2: clamp(1.6rem, 3.2vw, 2.5rem);
+    --baza-helper-font-size-h3: clamp(1.25rem, 2.2vw, 1.75rem);
+    --baza-helper-font-size-lead: clamp(1rem, 1.6vw, 1.25rem);
+    --baza-helper-widget-gap: var(--baza-helper-space-6);
+    --baza-helper-widget-padding: var(--baza-helper-space-6);
+    --baza-helper-gap: var(--baza-helper-space-2);
+    --baza-helper-gap-2: calc(var(--baza-helper-space-unit) * 0.5);
+    --baza-helper-gap-sm: var(--baza-helper-space-1);
+    --baza-helper-gap-6: calc(var(--baza-helper-space-unit) * 1.5);
+    --baza-helper-gap-8: var(--baza-helper-space-2);
+    --baza-helper-gap-10: calc(var(--baza-helper-space-unit) * 2.5);
+    --baza-helper-gap-12: var(--baza-helper-space-3);
+    --baza-helper-gap-14: calc(var(--baza-helper-space-unit) * 3.5);
+    --baza-helper-gap-md: var(--baza-helper-space-4);
+    --baza-helper-gap-lg: var(--baza-helper-space-6);
+    --baza-helper-gap-xl: var(--baza-helper-space-10);
+    --baza-helper-padding: calc(var(--baza-helper-space-unit) * 1.75) var(--baza-helper-space-3);
+    --baza-helper-transition: .3s ease;
+    --baza-helper-layer-base: 1;
+    --baza-helper-layer-sticky: 100;
+    --baza-helper-layer-header: 200;
+    --baza-helper-layer-drawer: 300;
+    --baza-helper-layer-overlay: 290;
+    --baza-helper-layer-popup: 400;
+}
+
+:where(body) {
+    --baza-helper-bg: var(--baza-helper-ui-color-secondary, #ffffff);
+    --baza-helper-surface: color-mix(in srgb, var(--baza-helper-ui-color-primary, #111111) 4%, transparent);
+    --baza-helper-surface-raised: var(--baza-helper-ui-color-secondary, #ffffff);
+    --baza-helper-border: color-mix(in srgb, var(--baza-helper-ui-color-primary, #111111) 12%, transparent);
+    --baza-helper-border-strong: color-mix(in srgb, var(--baza-helper-ui-color-primary, #111111) 22%, transparent);
+    --baza-helper-text: var(--baza-helper-ui-color-primary, #111111);
+    --baza-helper-text-muted: var(--baza-helper-ui-color-tertiary, #777777);
+    --baza-helper-text-inverse: var(--baza-helper-ui-color-secondary, #ffffff);
+    --baza-helper-header-bg: var(--baza-helper-ui-color-secondary, #ffffff);
+    --baza-helper-header-border: color-mix(in srgb, var(--baza-helper-ui-color-primary, #111111) 12%, transparent);
+    --baza-helper-header-text: var(--baza-helper-text);
+    --baza-helper-header-bg-scrolled: color-mix(in srgb, var(--baza-helper-ui-color-secondary, #ffffff) 82%, transparent);
+    --baza-helper-header-blur: saturate(180%) blur(18px);
+    --baza-helper-footer-bg: var(--baza-helper-ui-color-primary, #111111);
+    --baza-helper-footer-text: var(--baza-helper-ui-color-secondary, #ffffff);
+    --baza-helper-shadow-sm: 0 1px 3px rgba(0, 0, 0, .06), 0 1px 2px rgba(0, 0, 0, .04);
+    --baza-helper-shadow-md: var(--baza-helper-ui-shadow, 0 4px 12px rgba(0, 0, 0, .08), 0 2px 4px rgba(0, 0, 0, .04));
+    --baza-helper-shadow-lg: 0 10px 30px rgba(0, 0, 0, .12);
+    --baza-helper-shadow-xl: 0 24px 60px -12px rgba(0, 0, 0, .22);
+}
+
+@include reduced-motion {
+    :root {
+        --baza-helper-duration-fast: .01ms;
+        --baza-helper-duration: .01ms;
+        --baza-helper-duration-slow: .01ms;
+        --baza-helper-transition: .01ms linear;
+    }
+}
+
+:where(:root) {
+    --baza-helper-header-height: 60px;
+    --baza-helper-hero-header-text: #fff;
+}
+
+@include min992 {
+    :root {
+        --baza-helper-header-height: 72px;
+    }
+}

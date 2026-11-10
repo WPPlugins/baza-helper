@@ -1,0 +1,121 @@
+.baza-helper-order-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--baza-helper-space-6, 24px);
+    block-size: var(--baza-helper-space-6, 24px);
+    border-radius: var(--baza-helper-radius-sm);
+    color: var(--baza-helper-gray-500, #6b7280);
+    cursor: grab;
+    outline: none;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: color var(--baza-helper-duration-fast), background-color var(--baza-helper-duration-fast);
+}
+
+.baza-helper-order-handle svg {
+    display: block;
+    pointer-events: none;
+}
+
+.baza-helper-order-handle:hover,
+.baza-helper-order-handle:focus-visible,
+.baza-helper-order-table #the-list>tr:hover .baza-helper-order-handle {
+    color: var(--baza-helper-ui-color-info);
+}
+
+.baza-helper-order-handle:hover,
+.baza-helper-order-handle:focus-visible {
+    background: color-mix(in srgb, var(--baza-helper-ui-color-info) 10%, transparent);
+}
+
+.baza-helper-order-handle:focus-visible {
+    box-shadow: 0 0 0 var(--baza-helper-border-width-thick) var(--baza-helper-ui-color-info);
+}
+
+.baza-helper-order-handle:active {
+    cursor: grabbing;
+}
+
+.baza-helper-order-handle.is-inline {
+    float: inline-start;
+    margin-inline-end: var(--baza-helper-space-2);
+}
+
+.wp-list-table.baza-helper-order-table.fixed .column-cb {
+    inline-size: 3.6em;
+}
+
+.baza-helper-order-table .check-column {
+    position: relative;
+    padding-inline-start: var(--baza-helper-space-7) !important;
+}
+
+.baza-helper-order-table tbody .check-column .baza-helper-order-handle {
+    position: absolute;
+    inset-inline-start: var(--baza-helper-space-1);
+    inset-block-start: var(--baza-helper-space-2);
+}
+
+.baza-helper-order-table #the-list>tr:hover:not(.ui-sortable-helper) {
+    background: var(--baza-helper-gray-100);
+}
+
+.baza-helper-order-table #the-list>tr:hover:not(.ui-sortable-helper) .row-actions {
+    position: static;
+    left: auto;
+}
+
+.baza-helper-order-table.is-sorting #the-list>tr.ui-sortable-helper,
+.baza-helper-order-table #the-list>tr.is-lifted {
+    background: var(--baza-helper-color-white);
+    box-shadow: var(--baza-helper-shadow-lg);
+    outline: var(--baza-helper-border-width-thick) solid var(--baza-helper-ui-color-info);
+    outline-offset: calc(var(--baza-helper-space-0-5) * -1);
+}
+
+.baza-helper-order-table #the-list>tr.baza-helper-order-placeholder {
+    background: transparent;
+}
+
+.baza-helper-order-table #the-list>tr.baza-helper-order-placeholder>td {
+    border: var(--baza-helper-border-width) dashed var(--baza-helper-ui-color-info);
+    background: color-mix(in srgb, var(--baza-helper-ui-color-info) 8%, transparent);
+    padding: 0;
+}
+
+// Not on every element of the table (`*`): a long list with icons and flags made the browser measure all of them when a row was picked up,
+// and the drag began after a pause. The things that have a cursor of their own are named.
+.baza-helper-order-table.is-sorting,
+.baza-helper-order-table.is-sorting a,
+.baza-helper-order-table.is-sorting button,
+.baza-helper-order-table.is-sorting .baza-helper-order-handle {
+    cursor: grabbing !important;
+}
+
+@keyframes baza-helper-order-saved {
+    0% {
+        background-color: var(--baza-helper-ui-color-warning);
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+.baza-helper-order-table #the-list>tr.baza-helper-order-saved>* {
+    animation: baza-helper-order-saved var(--baza-helper-duration-slow) ease-out;
+}
+
+.baza-helper-order-status.is-error {
+    display: inline-block;
+    margin-inline-start: var(--baza-helper-space-2);
+    color: var(--baza-helper-ui-color-error);
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .baza-helper-order-table #the-list>tr.baza-helper-order-saved>* {
+        animation: none;
+    }
+}

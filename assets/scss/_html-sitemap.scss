@@ -1,0 +1,79 @@
+.baza-helper-sitemap {
+    --baza-helper-sitemap-gap: 2rem;
+    --baza-helper-sitemap-column: 18rem;
+    --baza-helper-sitemap-indent: 1.25em;
+    --baza-helper-sitemap-line: color-mix(in srgb, currentColor 18%, transparent);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--baza-helper-sitemap-column)), 1fr));
+    gap: var(--baza-helper-sitemap-gap);
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block: 0;
+    color: inherit;
+    font: inherit;
+}
+
+.baza-helper-sitemap *,
+.baza-helper-sitemap *::before,
+.baza-helper-sitemap *::after {
+    box-sizing: inherit;
+}
+
+.baza-helper-sitemap__group {
+    min-inline-size: 0;
+    break-inside: avoid;
+}
+
+.baza-helper-sitemap__group > h2 {
+    margin: 0 0 0.75em;
+    padding-block-end: 0.5em;
+    border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-sitemap-line);
+    font-size: 1.25em;
+    line-height: 1.3;
+}
+
+.baza-helper-sitemap ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.baza-helper-sitemap li {
+    margin: 0;
+    padding-block: 0.25em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.baza-helper-sitemap li > ul {
+    margin-block-start: 0.25em;
+    margin-inline-start: 0.4em;
+    padding-inline-start: var(--baza-helper-sitemap-indent);
+    border-inline-start: var(--baza-helper-border-width) solid var(--baza-helper-sitemap-line);
+}
+
+.baza-helper-sitemap a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-color: var(--baza-helper-sitemap-line);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--baza-helper-duration-fast) ease;
+}
+
+.baza-helper-sitemap a:hover,
+.baza-helper-sitemap a:focus-visible {
+    text-decoration-color: currentColor;
+}
+
+.baza-helper-sitemap__date {
+    margin-inline-start: 0.5em;
+    font-size: 0.85em;
+    opacity: 0.65;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-sitemap a {
+        transition: none;
+    }
+}

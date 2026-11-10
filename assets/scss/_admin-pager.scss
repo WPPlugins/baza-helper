@@ -1,0 +1,52 @@
+// The pager under every list of the admin (baza_helper_pager() in includes/admin/pager.php, drawn by assets/js/admin/pager.js): Previous, the
+// page numbers with ellipses, Next. One rule set for all screens; the screens do not style their own.
+
+$page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
+
+@mixin render {
+    #{$page} {
+        .baza-helper-pager {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-block: var(--baza-helper-space-3) 0;
+            gap: var(--baza-helper-space-1);
+            font-size: var(--baza-helper-ui-font-size-s);
+        }
+
+        .baza-helper-pager-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-inline-size: var(--baza-helper-control-height);
+            block-size: var(--baza-helper-control-height);
+            padding: 0 var(--baza-helper-space-2);
+            font-variant-numeric: tabular-nums;
+
+            svg {
+                inline-size: 16px;
+                block-size: 16px;
+            }
+
+            &.is-current {
+                border-color: var(--baza-helper-accent, #ffe050);
+                background: var(--baza-helper-accent, #ffe050);
+                color: var(--baza-helper-accent-ink, #111);
+                font-weight: 600;
+            }
+        }
+
+        .baza-helper-pager-gap {
+            min-inline-size: var(--baza-helper-control-height);
+            text-align: center;
+            color: var(--baza-helper-ui-core-muted);
+        }
+
+        .baza-helper-pager-label {
+            margin-inline-end: var(--baza-helper-space-3);
+            color: var(--baza-helper-ui-core-muted);
+            white-space: nowrap;
+        }
+    }
+}

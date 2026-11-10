@@ -1,0 +1,231 @@
+@use 'mixins' as *;
+
+.baza-helper-act:not(#baza-helper-x) {
+    display: grid;
+    gap: var(--baza-helper-space-5);
+    align-content: start;
+
+    > * {
+        margin: 0;
+    }
+
+    .baza-helper-dash-summary {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        @media (max-width: 782px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    .baza-helper-ui-card {
+        gap: 0;
+    }
+
+    .baza-helper-ui-card > h3 {
+        margin: 0 0 var(--baza-helper-space-3);
+    }
+
+    .baza-helper-ui-card > .description {
+        margin: 0 0 var(--baza-helper-space-4);
+    }
+
+    // The state column is as wide as the longest label of the list in the language of the site (On / Off, Увімкнено, Eingeschaltet ...): every row
+    // shares the columns of the list through a subgrid, so the texts stay aligned whatever the translation.
+    .baza-helper-act-list {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr) auto;
+        column-gap: var(--baza-helper-space-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        &:has(.is-plain) {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+    }
+
+    .baza-helper-act-row {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: start;
+        gap: var(--baza-helper-space-3);
+        margin: 0;
+        padding: var(--baza-helper-space-3) 0;
+        border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line, var(--baza-helper-ui-core-border));
+
+        &[hidden] {
+            display: none;
+        }
+
+        // A row with no state badge (what the plugin keeps on the site): text and link only.
+        &.is-plain {
+            grid-template-columns: subgrid;
+        }
+
+        &:first-child {
+            padding-block-start: 0;
+            border-block-start: 0;
+        }
+
+        &:last-child {
+            padding-block-end: 0;
+        }
+    }
+
+    .baza-helper-act-state {
+        display: inline-flex;
+        justify-content: center;
+        white-space: nowrap;
+        padding: var(--baza-helper-space-0-5) var(--baza-helper-space-2);
+        border-radius: var(--baza-helper-radius-sm);
+        background: var(--baza-helper-gray-100);
+        color: var(--baza-helper-ui-core-muted);
+        font-size: var(--baza-helper-ui-font-size-caption);
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .is-on > .baza-helper-act-state {
+        background: var(--baza-helper-brand-yellow);
+        color: #111;
+    }
+
+    .baza-helper-act-text {
+        display: grid;
+        gap: var(--baza-helper-space-0-5);
+        min-inline-size: 0;
+
+        span {
+            color: var(--baza-helper-ui-core-muted);
+            font-size: var(--baza-helper-ui-font-size-s);
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .is-off .baza-helper-act-text strong {
+        color: var(--baza-helper-ui-core-muted);
+        font-weight: 500;
+    }
+
+    .baza-helper-act-link {
+        align-self: center;
+        font-size: var(--baza-helper-ui-font-size-s);
+    }
+}
+
+// The filter of the Activity tab lives in the heading of the panel, outside the page of the tab: its rules stand on their own.
+body.baza-helper-settings-page .baza-helper-wrap {
+    // The filter: an icon at the right edge of the panel's heading and a small popup with the three choices.
+    .baza-helper-act-filterbox {
+        position: relative;
+        flex: none;
+    }
+
+    .baza-helper-act-filterbtn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--baza-helper-control-height);
+        padding: 0;
+
+        svg {
+            inline-size: 18px;
+            block-size: 18px;
+        }
+    }
+
+    .baza-helper-act-filterdot {
+        position: absolute;
+        inset-block-start: 6px;
+        inset-inline-end: 6px;
+        inline-size: 8px;
+        block-size: 8px;
+        border-radius: 50%;
+        background: var(--baza-helper-accent, #ffe050);
+        box-shadow: 0 0 0 2px var(--baza-helper-raised, #fff);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .baza-helper-act-pop {
+        position: absolute;
+        z-index: 20;
+        inset-block-start: calc(100% + var(--baza-helper-space-2));
+        inset-inline-end: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--baza-helper-space-1);
+        inline-size: 220px;
+        max-inline-size: calc(100vw - 32px);
+        padding: var(--baza-helper-space-3);
+        border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+        border-radius: var(--baza-helper-radius-sm);
+        background: var(--baza-helper-raised, #fff);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 8px 20px rgba(0, 0, 0, .06);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-sizing: border-box;
+        @include scrollbar;
+
+        // The script measures the room and sets max-block-size; it also flips the pop-up up, or to the other edge, when that is where the room is.
+        &.is-up {
+            inset-block-start: auto;
+            inset-block-end: calc(100% + var(--baza-helper-space-2));
+        }
+
+        &.is-start {
+            inset-inline-end: auto;
+            inset-inline-start: 0;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .baza-helper-act-poptitle {
+        padding: 0 var(--baza-helper-space-2) var(--baza-helper-space-1);
+        color: var(--baza-helper-ui-core-muted);
+        font-size: var(--baza-helper-ui-font-size-s);
+    }
+
+    .baza-helper-act-opt {
+        display: flex;
+        text-decoration: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--baza-helper-space-3);
+        padding: var(--baza-helper-space-2);
+        border: 0;
+        border-radius: var(--baza-helper-radius-sm);
+        background: none;
+        color: var(--baza-helper-ui-core-text);
+        font: inherit;
+        font-size: var(--baza-helper-ui-font-size-m);
+        text-align: start;
+        cursor: pointer;
+
+        b {
+            color: var(--baza-helper-ui-core-muted);
+            font-weight: 500;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: var(--baza-helper-hover);
+        }
+
+        &.is-active {
+            background: var(--baza-helper-brand-yellow);
+            color: #111;
+
+            b {
+                color: inherit;
+            }
+        }
+    }
+}

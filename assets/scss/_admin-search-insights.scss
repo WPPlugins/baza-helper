@@ -1,0 +1,1453 @@
+@mixin render {
+    .baza-helper-wrap {
+        .baza-helper-si {
+            display: flex;
+            flex-direction: column;
+            gap: var(--baza-helper-space-3);
+            min-inline-size: 0;
+
+            >* {
+                min-inline-size: 0;
+                max-inline-size: 100%;
+            }
+
+            // The tabs and the open view, without a frame of their own: the page's panel already is one.
+            .baza-helper-si-body {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-5);
+                min-inline-size: 0;
+            }
+
+            // Nine tabs: on a narrow screen they wrap into lines instead of making the page wider.
+            .baza-helper-cr-tabs {
+                display: flex;
+                flex-wrap: wrap;
+                max-inline-size: 100%;
+            }
+
+            .baza-helper-si-note {
+                margin: var(--baza-helper-space-0);
+                padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-hover);
+
+                &.is-ok {
+                    border-inline-start: 3px solid var(--baza-helper-ui-color-success, #1a9d6c);
+                }
+
+                &.is-error {
+                    border-inline-start: 3px solid var(--baza-helper-ui-color-danger, #d63638);
+                }
+            }
+
+            .baza-helper-si-panel {
+                display: flex;
+                flex-direction: column;
+                // The same distance between the blocks of a view as between the cards of a tab (20).
+                gap: var(--baza-helper-space-5);
+                min-inline-size: 0;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                .description {
+                    margin: var(--baza-helper-space-0);
+                }
+
+                h3,
+                h4 {
+                    margin: var(--baza-helper-space-3) var(--baza-helper-space-0) var(--baza-helper-space-1);
+                }
+            }
+
+            // The tokens: every cell stands on the middle line of its row; the dates are quiet, the button sits at the right edge.
+            .baza-helper-si-table.is-tokens {
+                td {
+                    padding-block: var(--baza-helper-space-3);
+                    vertical-align: middle;
+                }
+
+                td:nth-child(2),
+                td:nth-child(3) {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    white-space: nowrap;
+                }
+
+                td:last-child {
+                    text-align: end;
+                    inline-size: 1%;
+                    white-space: nowrap;
+                }
+
+                code {
+                    display: inline-block;
+                    margin-block-start: var(--baza-helper-space-1);
+                }
+            }
+
+            // The time of the last request is a line of text, not a big number.
+            .baza-helper-si-when {
+                font-size: var(--baza-helper-ui-font-size-m, 14px) !important; // stylelint-disable-line declaration-no-important
+                line-height: 1.4;
+            }
+
+            .baza-helper-si-scan {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-2);
+                margin-block-start: var(--baza-helper-space-3);
+                padding-block-start: var(--baza-helper-space-4);
+                border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line);
+
+                h4,
+                .description {
+                    margin: var(--baza-helper-space-0);
+                }
+
+                // The same size as the other small headings of the card.
+                h4 {
+                    font-size: var(--baza-helper-ui-font-size-m, 14px);
+                }
+            }
+
+            // The assistants: a tab each, with its mark.
+            // The tabs of the assistants stand in a block of their own: whatever the display of the tabs is, they start on a new line, under the sentence.
+            .baza-helper-si-atabs-row {
+                display: block;
+                margin-block: var(--baza-helper-space-4);
+            }
+
+            .baza-helper-si-atabs {
+                // On a line of its own, under the sentence, with room above and below.
+                display: flex;
+                inline-size: fit-content;
+                max-inline-size: 100%;
+                margin-block: var(--baza-helper-space-0);
+
+                button {
+                    gap: var(--baza-helper-space-2);
+                }
+
+                img {
+                    inline-size: 18px;
+                    block-size: 18px;
+                    border-radius: 4px;
+                }
+            }
+
+            [data-si-apanel][hidden] {
+                display: none;
+            }
+
+            // The filter icon at the right edge of a list and its popup (sort, order, period, rows per page).
+            .baza-helper-si-filter {
+                position: relative;
+                flex: none;
+                margin-inline-start: auto;
+            }
+
+            .baza-helper-si-filterbtn {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                inline-size: var(--baza-helper-control-height);
+                padding: 0;
+
+                svg {
+                    inline-size: 18px;
+                    block-size: 18px;
+                }
+            }
+
+            .baza-helper-si-filterdot {
+                position: absolute;
+                inset-block-start: 6px;
+                inset-inline-end: 6px;
+                inline-size: 8px;
+                block-size: 8px;
+                border-radius: 50%;
+                background: var(--baza-helper-accent, #ffe050);
+                box-shadow: 0 0 0 2px var(--baza-helper-raised, #fff);
+
+                &[hidden] {
+                    display: none;
+                }
+            }
+
+            .baza-helper-si-pop {
+                position: absolute;
+                z-index: 20;
+                inset-block-start: calc(100% + var(--baza-helper-space-2));
+                inset-inline-end: 0;
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+                inline-size: 280px;
+                max-inline-size: calc(100vw - 32px);
+                padding: var(--baza-helper-space-4);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-raised, #fff);
+                // Light: the frame does most of the work and the shadow only lifts it; the popup is not a floating window.
+                box-shadow: 0 2px 4px rgba(0, 0, 0, .04), 0 8px 20px rgba(0, 0, 0, .06);
+
+                &[hidden] {
+                    display: none;
+                }
+
+                select {
+                    inline-size: 100%;
+                    max-inline-size: 100%;
+                }
+            }
+
+            .baza-helper-si-popfield {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-1);
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            .baza-helper-si-popfield>span {
+                font-weight: 500;
+            }
+
+            // The choices are links in a column; the chosen one is yellow (the same rows as the other filter pop-ups).
+            .baza-helper-si-opts {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-0-5, 2px);
+            }
+
+            .baza-helper-si-opt {
+                padding: var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-sm);
+                color: var(--baza-helper-ui-core-text);
+                font-size: var(--baza-helper-ui-font-size-m);
+                text-decoration: none;
+
+                &:hover,
+                &:focus-visible {
+                    background: var(--baza-helper-hover);
+                }
+
+                &.is-active {
+                    background: var(--baza-helper-brand-yellow);
+                    color: #111;
+                }
+            }
+
+            .baza-helper-si-pop::before {
+                content: '';
+                position: absolute;
+                inset-block-start: -6px;
+                inset-inline-end: 14px;
+                inline-size: 10px;
+                block-size: 10px;
+                border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-inline-start: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                background: var(--baza-helper-raised, #fff);
+                transform: rotate(45deg);
+            }
+
+            .baza-helper-si-leads {
+                display: inline-block;
+                margin-inline-start: var(--baza-helper-space-1);
+                padding: 0 var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-pill, 999px);
+                background: var(--baza-helper-accent, #ffe050);
+                color: var(--baza-helper-accent-ink, #111);
+                font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .baza-helper-si-journeycard {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-2);
+                margin-block-start: var(--baza-helper-space-4);
+            }
+
+            .baza-helper-si-popreset {
+                align-self: flex-end;
+            }
+
+            .baza-helper-si-toolbar.is-filters {
+                justify-content: flex-start;
+
+                // The search takes all the room up to the filter icon at the right edge.
+                .baza-helper-cr-search {
+                    flex: 1 1 0;
+                    inline-size: auto;
+                    min-inline-size: 160px;
+                    // The shared field rules cap a search box (a variable width): here it takes what is left.
+                    max-inline-size: none !important; // stylelint-disable-line declaration-no-important
+                    max-width: none !important; // stylelint-disable-line declaration-no-important
+                }
+
+                .baza-helper-si-filter {
+                    margin-inline-start: var(--baza-helper-space-0);
+                }
+
+                .baza-helper-mini-select {
+                    flex: 0 0 auto;
+                }
+            }
+
+            .baza-helper-si-toolbar {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+
+                .description {
+                    flex: 1 1 320px;
+                }
+
+                .baza-helper-cr-search {
+                    flex: 1 1 220px;
+                    max-inline-size: 420px;
+                }
+            }
+
+            div[data-si-out],
+            [data-si-detail] {
+                display: flex;
+                flex-direction: column;
+                // The blocks of a view (the figures, the chart, the lists) stand 20 apart, like the cards of a tab; a small output inside a card
+                // keeps the closer 12 (below).
+                gap: var(--baza-helper-space-5);
+                min-inline-size: 0;
+
+                .baza-helper-ui-card & {
+                    gap: var(--baza-helper-space-3);
+                }
+
+                // An output with nothing in it yet takes no room, and leaves no gap in its card.
+                &:empty,
+                &[hidden] {
+                    display: none;
+                }
+            }
+
+            // Figures.
+            .baza-helper-si-tiles {
+                display: grid;
+                // Four tiles fill a row, and so do five or six (the page detail); the overview with nine takes three columns.
+                grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+                gap: var(--baza-helper-space-3);
+
+                &.is-three {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                .baza-helper-dash-tile {
+                    padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
+
+                    strong {
+                        font-size: var(--baza-helper-ui-font-size-h2);
+                    }
+                }
+            }
+
+            .baza-helper-si-sub {
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            .baza-helper-si-arrow {
+                display: inline-flex;
+                margin-inline-end: var(--baza-helper-space-1);
+                vertical-align: -0.15em;
+
+                svg {
+                    inline-size: 1em;
+                    block-size: 1em;
+                }
+
+                &.is-up {
+                    transform: rotate(-90deg);
+                }
+
+                &.is-down {
+                    transform: rotate(90deg);
+                }
+            }
+
+            .baza-helper-si-ok {
+                display: inline-flex;
+                margin-inline-end: var(--baza-helper-space-1);
+                color: var(--baza-helper-ui-color-success, #1a9d6c);
+                vertical-align: -0.2em;
+
+                svg {
+                    inline-size: 1.15em;
+                    block-size: 1.15em;
+                }
+            }
+
+            .baza-helper-si-delta {
+                font-variant-numeric: tabular-nums;
+                white-space: nowrap;
+
+                &.is-good {
+                    color: var(--baza-helper-ui-color-success, #1a9d6c);
+                }
+
+                &.is-bad {
+                    color: var(--baza-helper-ui-color-danger, #d63638);
+                }
+
+                small {
+                    opacity: .8;
+                }
+            }
+
+            // Chart.
+            .baza-helper-si-chartbox {
+                // The chart stands as far from the frame as the text of the tiles above it (the plugin of the chart keeps about 15px under the legend, so
+                // the bottom is smaller).
+                padding: var(--baza-helper-space-4) var(--baza-helper-space-5) var(--baza-helper-space-1);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-raised);
+            }
+
+            .baza-helper-si-apex {
+                min-block-size: 260px;
+                min-inline-size: 0;
+
+                // The tooltip is smaller, and never wider than the chart.
+                .apexcharts-tooltip {
+                    max-inline-size: min(360px, calc(100% - 16px));
+                    font-size: 12px;
+                }
+
+                // The day and the changes made on it can be long: the title goes on a second line instead of stretching the tooltip across the chart.
+                .apexcharts-tooltip-title {
+                    white-space: normal;
+                    overflow-wrap: anywhere;
+                    line-height: 1.35;
+                }
+
+                .apexcharts-xaxis-label,
+                .apexcharts-yaxis-label {
+                    font-size: 11px;
+                }
+            }
+
+            // Lists and tables.
+            .baza-helper-si-two {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: var(--baza-helper-space-4);
+                align-items: start;
+
+                >* {
+                    min-inline-size: 0;
+                }
+            }
+
+            .baza-helper-si-scroll {
+                overflow-x: auto;
+            }
+
+            .baza-helper-si-table {
+                inline-size: 100%;
+                border-collapse: collapse;
+                font-size: var(--baza-helper-ui-font-size-s);
+
+                th,
+                td {
+                    padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+                    border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                    text-align: start;
+                    vertical-align: top;
+                }
+
+                th {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-weight: 500;
+                    white-space: nowrap;
+                }
+
+                .n {
+                    text-align: end;
+                    font-variant-numeric: tabular-nums;
+                    white-space: nowrap;
+                }
+
+                td:first-child {
+                    min-inline-size: 160px;
+                    max-inline-size: 420px;
+                    overflow-wrap: anywhere;
+                }
+
+                code {
+                    font-size: 11px;
+                }
+            }
+
+            .baza-helper-si-open {
+                color: inherit;
+                text-decoration: underline;
+                text-decoration-color: var(--baza-helper-ui-core-muted);
+                text-underline-offset: .18em;
+
+                &:hover {
+                    text-decoration-color: currentcolor;
+                }
+            }
+
+            // The blocks of the Chances tab: a card with its title and the number of rows.
+            .baza-helper-si-two.is-cards {
+                gap: var(--baza-helper-space-4);
+            }
+
+            .baza-helper-si-card {
+                padding: var(--baza-helper-space-4);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-ui-core-surface, transparent);
+
+                >h3 {
+                    display: flex;
+                    align-items: center;
+                    gap: var(--baza-helper-space-2);
+                    margin: var(--baza-helper-space-0) var(--baza-helper-space-0) var(--baza-helper-space-3);
+                }
+
+                .baza-helper-si-empty {
+                    margin: var(--baza-helper-space-0);
+                }
+            }
+
+            .baza-helper-si-count {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-inline-size: 1.7em;
+                padding: 0 var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-pill, 999px);
+                background: var(--baza-helper-hover);
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                font-weight: 600;
+                line-height: 1.7;
+                font-variant-numeric: tabular-nums;
+            }
+
+            // A list of chances or losses: one row for a page - the page and what it is found by, the gain at the end, the figures as chips under them.
+            .baza-helper-si-list {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-1);
+                margin: var(--baza-helper-space-0);
+                padding: var(--baza-helper-space-0);
+                list-style: none;
+
+                li {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr) auto;
+                    grid-template-areas: 'main gain' 'stats stats';
+                    align-items: start;
+                    gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+                    padding: var(--baza-helper-space-3);
+                    border-radius: var(--baza-helper-radius-sm);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    overflow-wrap: anywhere;
+                    transition: background-color .2s ease;
+
+                    &:hover {
+                        background: var(--baza-helper-hover);
+                    }
+
+                    &+li {
+                        border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                    }
+
+                    &:hover,
+                    &:hover+li {
+                        border-color: transparent;
+                    }
+                }
+
+                // Overview lists that still use the plain markup keep their old two-line look.
+                li:not(.baza-helper-si-opp) {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: baseline;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-0-5) var(--baza-helper-space-3);
+
+                    span {
+                        color: var(--baza-helper-ui-core-muted);
+                    }
+                }
+            }
+
+            .baza-helper-si-opp-main {
+                grid-area: main;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: baseline;
+                gap: var(--baza-helper-space-0-5) var(--baza-helper-space-2);
+                min-inline-size: 0;
+
+                .baza-helper-si-open {
+                    font-weight: 600;
+                    color: var(--baza-helper-ui-core-text);
+                }
+
+                .baza-helper-si-leads {
+                    margin-inline-start: 0;
+                }
+
+                em {
+                    flex-basis: 100%;
+                    color: var(--baza-helper-ui-core-muted);
+                    font-style: normal;
+                }
+            }
+
+            .baza-helper-si-opp-gain {
+                grid-area: gain;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                line-height: 1.2;
+                font-variant-numeric: tabular-nums;
+
+                b {
+                    color: var(--baza-helper-ui-color-success, #1a9d6c);
+                    font-size: var(--baza-helper-ui-font-size-h3, 18px);
+                    font-weight: 700;
+                }
+
+                small {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                }
+
+                .baza-helper-si-delta {
+                    font-size: var(--baza-helper-ui-font-size-h3, 18px);
+                    font-weight: 700;
+                }
+            }
+
+            .baza-helper-si-opp-stats {
+                grid-area: stats;
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--baza-helper-space-1) var(--baza-helper-space-2);
+            }
+
+            .baza-helper-si-chip {
+                display: inline-flex;
+                align-items: baseline;
+                gap: var(--baza-helper-space-1);
+                padding: 0 var(--baza-helper-space-2);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-pill, 999px);
+                color: var(--baza-helper-ui-core-text);
+                font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                font-variant-numeric: tabular-nums;
+                line-height: 1.8;
+                white-space: nowrap;
+
+                i {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-style: normal;
+                }
+            }
+
+            .baza-helper-si-comp {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+            }
+
+            .baza-helper-si-compcard {
+                padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-hover);
+
+                >strong,
+                >.baza-helper-si-sub {
+                    display: block;
+                }
+
+                ul {
+                    margin: var(--baza-helper-space-2) var(--baza-helper-space-0) var(--baza-helper-space-0);
+                    padding: var(--baza-helper-space-0);
+                    list-style: none;
+                }
+
+                li {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-0-5) var(--baza-helper-space-3);
+                    padding: var(--baza-helper-space-1) var(--baza-helper-space-0);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    overflow-wrap: anywhere;
+
+                    span {
+                        color: var(--baza-helper-ui-core-muted);
+                    }
+                }
+            }
+
+            .baza-helper-si-empty,
+            .baza-helper-si-blank {
+                margin: var(--baza-helper-space-0);
+                padding: var(--baza-helper-space-4);
+                border: var(--baza-helper-border-width) dashed var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                color: var(--baza-helper-ui-core-muted);
+                text-align: center;
+
+                p {
+                    margin: var(--baza-helper-space-1) var(--baza-helper-space-0);
+                }
+            }
+
+            .baza-helper-si-filter {
+                margin: var(--baza-helper-space-0);
+            }
+
+            // What the figures are measured over: the period, the one before it, and how to read the position, in one quiet strip.
+            .baza-helper-si-foot {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: var(--baza-helper-space-2) var(--baza-helper-space-5);
+                margin: var(--baza-helper-space-0);
+                padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-hover);
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            .baza-helper-si-foot-item {
+                display: inline-flex;
+                flex-wrap: wrap;
+                line-height: 1.4;
+                gap: var(--baza-helper-space-0-5) var(--baza-helper-space-2);
+
+                b {
+                    color: var(--baza-helper-ui-core-text);
+                    font-weight: 600;
+                }
+            }
+
+            .baza-helper-si-foot-note {
+                display: inline-flex;
+                align-items: center;
+                gap: var(--baza-helper-space-1-5);
+                margin-inline-start: auto;
+                line-height: 1.4;
+            }
+
+            // The icon is a flex item with no line box of its own, so it stands on the middle line of the text and not on its baseline.
+            .baza-helper-si-foot-ico {
+                display: inline-flex;
+                flex: none;
+                align-items: center;
+                justify-content: center;
+                line-height: 0;
+
+                svg {
+                    display: block;
+                    inline-size: 16px;
+                    block-size: 16px;
+                }
+            }
+
+            .baza-helper-si-detail {
+                padding: var(--baza-helper-space-4);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-raised);
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+
+                h3 {
+                    margin: var(--baza-helper-space-0);
+                    overflow-wrap: anywhere;
+                }
+
+                h4 {
+                    margin: var(--baza-helper-space-1) var(--baza-helper-space-0) var(--baza-helper-space-0);
+                }
+            }
+
+            .baza-helper-si-verdict {
+                display: inline-block;
+                padding: 1px var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-pill, 999px);
+                background: var(--baza-helper-hover);
+                font-size: 11px;
+                font-weight: 600;
+
+                &.is-pass {
+                    background: color-mix(in srgb, var(--baza-helper-ui-color-success, #1a9d6c) 18%, transparent);
+                    color: var(--baza-helper-ui-color-success, #1a9d6c);
+                }
+
+                &.is-fail {
+                    background: color-mix(in srgb, var(--baza-helper-ui-color-danger, #d63638) 16%, transparent);
+                    color: var(--baza-helper-ui-color-danger, #d63638);
+                }
+
+                &.is-warn {
+                    background: color-mix(in srgb, #dba617 22%, transparent);
+                }
+            }
+
+            // Forms: the plugin's standard rows (`.baza-helper-field`: the name on the left, the control and its note on the right); only what the
+            // rows do not know is here.
+            .baza-helper-si-actions {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: var(--baza-helper-space-2) var(--baza-helper-space-3);
+            }
+
+            .baza-helper-si-inline {
+                display: flex;
+                align-items: center;
+                gap: var(--baza-helper-space-2);
+                margin-block-start: var(--baza-helper-space-2);
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            .baza-helper-field-input {
+
+                // The drop zone takes the whole width of its column, not the width of its text.
+                >.baza-helper-drop {
+                    box-sizing: border-box;
+                    inline-size: 100%;
+                }
+
+                >textarea,
+                >select,
+                >input:not([type='checkbox'], [type='radio']) {
+                    max-inline-size: 100%;
+                }
+
+                >.baza-helper-si-actions {
+                    margin-block-start: var(--baza-helper-space-2);
+                }
+            }
+
+            .baza-helper-si-copyrow {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: var(--baza-helper-space-2);
+
+                code,
+                .baza-helper-cr-code {
+                    flex: 1 1 260px;
+                    min-inline-size: 0;
+                    margin: var(--baza-helper-space-0);
+                    padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+                    border-radius: var(--baza-helper-radius-sm);
+                    background: var(--baza-helper-hover);
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                    overflow: auto;
+                    max-block-size: 260px;
+                }
+
+                input[type='text'] {
+                    flex: 1 1 200px;
+                    min-inline-size: 0;
+                }
+
+                select {
+                    flex: 0 1 220px;
+                    min-inline-size: 0;
+                }
+            }
+
+            // A block of code with its copy icon in the top corner: it shows when the block is pointed at or focused, and stays on touch screens.
+            .baza-helper-si-codebox {
+                position: relative;
+                flex: 1 1 260px;
+                min-inline-size: 0;
+
+                code,
+                .baza-helper-cr-code {
+                    display: block;
+                    padding-inline-end: var(--baza-helper-space-8, 44px);
+                }
+            }
+
+            .baza-helper-si-copybtn {
+                position: absolute;
+                inset-block-start: var(--baza-helper-space-2);
+                inset-inline-end: var(--baza-helper-space-2);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                inline-size: 30px;
+                block-size: 30px;
+                padding: 0;
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-raised);
+                color: var(--baza-helper-ui-core-text);
+                cursor: pointer;
+                opacity: 0;
+                transition: opacity .15s ease, background-color .15s ease;
+
+                svg {
+                    inline-size: 16px;
+                    block-size: 16px;
+                }
+
+                &:hover,
+                &:focus-visible {
+                    background: var(--baza-helper-hover);
+                }
+            }
+
+            // A one-line block (an address, a token): the copy icon stands on the middle line of the box, not at its top, so it never sticks out of it.
+            .baza-helper-si-codebox:has(> code) .baza-helper-si-copybtn {
+                inset-block-start: 50%;
+                transform: translateY(-50%);
+            }
+
+
+            .baza-helper-si-codebox:hover .baza-helper-si-copybtn,
+            .baza-helper-si-codebox:focus-within .baza-helper-si-copybtn,
+            .baza-helper-si-copybtn:focus-visible {
+                opacity: 1;
+            }
+
+            @media (hover: none) {
+                .baza-helper-si-copybtn {
+                    opacity: 1;
+                }
+            }
+
+            .baza-helper-cr-code.is-tall {
+                white-space: pre-wrap;
+                max-block-size: 340px;
+                overflow: auto;
+            }
+
+            .baza-helper-si-newtoken {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+                padding: var(--baza-helper-space-4);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-accent, #ffe050);
+                border-radius: var(--baza-helper-radius-sm);
+                background: color-mix(in srgb, var(--baza-helper-accent, #ffe050) 14%, transparent);
+
+                p {
+                    margin: var(--baza-helper-space-0);
+                }
+
+                &[hidden] {
+                    display: none;
+                }
+            }
+
+            // The cards of a settings tab stand one under another with an even gap; hidden ones take no room.
+            .baza-helper-si-panel>.baza-helper-ui-card {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+
+                &[hidden] {
+                    display: none;
+                }
+
+                >h3,
+                >h4 {
+                    margin: var(--baza-helper-space-0);
+                }
+
+                >.description {
+                    margin: var(--baza-helper-space-0);
+                }
+            }
+
+            // Radio buttons as a list of choices (the plugin has no native-looking control anywhere: a ring and a dot in the ink colour,
+            // the yellow accent for the focus, like the switch).
+            // The choices stand in one row and wrap under each other when the room is short.
+            .baza-helper-si-choices {
+                display: flex;
+                flex-flow: row wrap;
+                gap: var(--baza-helper-space-2);
+                inline-size: 100%;
+            }
+
+            // The shared glass badge reads badly on a dark card: here a flat accent chip with its own ink, right in both themes.
+            .baza-helper-si-choice .baza-helper-badge {
+                margin-inline-start: var(--baza-helper-space-1);
+                border: 0;
+                background: var(--baza-helper-badge-on-bg, var(--baza-helper-brand-yellow));
+                color: var(--baza-helper-badge-on-ink, var(--baza-helper-gray-900));
+                box-shadow: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+
+            .baza-helper-si-choice {
+                position: relative;
+                flex: 1 1 240px;
+                min-inline-size: 0;
+                display: flex;
+                align-items: flex-start;
+                gap: var(--baza-helper-space-3);
+                padding: var(--baza-helper-space-4) var(--baza-helper-space-5);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+                cursor: pointer;
+                transition: background-color .15s ease, border-color .15s ease;
+
+                &:hover {
+                    background: var(--baza-helper-hover);
+                }
+
+                &:has(input:checked) {
+                    border-color: var(--baza-helper-ui-core-text);
+                }
+
+                input {
+                    position: absolute;
+                    inset: 0;
+                    inline-size: 100%;
+                    block-size: 100%;
+                    margin: var(--baza-helper-space-0);
+                    opacity: 0;
+                    cursor: pointer;
+                }
+
+                .mark {
+                    flex: none;
+                    position: relative;
+                    inline-size: 18px;
+                    block-size: 18px;
+                    margin-block-start: 2px;
+                    border: 1.5px solid var(--baza-helper-ui-core-text);
+                    border-radius: 50%;
+                    background: var(--baza-helper-raised);
+                    transition: box-shadow .15s ease;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        inset: 3px;
+                        border-radius: 50%;
+                        background: var(--baza-helper-ui-core-text);
+                        transform: scale(0);
+                        transition: transform .15s ease;
+                    }
+                }
+
+                input:checked+.mark::after {
+                    transform: scale(1);
+                }
+
+                input:focus-visible+.mark {
+                    box-shadow: 0 0 0 3px color-mix(in srgb, var(--baza-helper-accent, #ffe050) 70%, transparent);
+                }
+
+                .text {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+                    min-inline-size: 0;
+                }
+
+                strong {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: var(--baza-helper-space-2);
+                }
+
+                em {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    font-style: normal;
+                }
+            }
+
+            [data-si-source][hidden],
+            [data-si-auth][hidden] {
+                display: none;
+            }
+
+            .baza-helper-si-steps {
+                margin: var(--baza-helper-space-0);
+                padding-inline-start: var(--baza-helper-space-5);
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-4);
+
+                li {
+                    padding-inline-start: var(--baza-helper-space-1);
+                    overflow-wrap: anywhere;
+
+                    // What a step carries (a button, a block of code, a note) stands apart from its sentence and from the next piece.
+                    > :is(div, pre, p) {
+                        margin-block: var(--baza-helper-space-3) var(--baza-helper-space-0);
+                    }
+
+                    > :is(div, pre, p)+ :is(div, pre, p) {
+                        margin-block-start: var(--baza-helper-space-3);
+                    }
+                }
+
+                .description {
+                    margin: var(--baza-helper-space-1) var(--baza-helper-space-0) var(--baza-helper-space-0);
+                }
+            }
+
+            // Usage of the assistants.
+            // The requests of the last 14 days, one bar a day; a day with none is a thin mark on the line.
+            .baza-helper-si-bars {
+                display: flex;
+                align-items: flex-end;
+                gap: var(--baza-helper-space-2);
+                block-size: 64px;
+                border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-line);
+
+                // (Not `.bar`: WordPress paints that class grey.)
+                .baza-helper-si-bar {
+                    flex: 1 1 0;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: center;
+                    block-size: 100%;
+                    min-inline-size: 0;
+
+                    i {
+                        display: block;
+                        inline-size: 100%;
+                        max-inline-size: 28px;
+                        min-block-size: 3px;
+                        border-radius: 3px 3px 0 0;
+                        background: var(--baza-helper-accent, #ffe050);
+                    }
+
+                    &.is-empty i {
+                        background: var(--baza-helper-line);
+                    }
+                }
+            }
+
+            .baza-helper-si-two ul:not(.baza-helper-si-list) {
+                margin: var(--baza-helper-space-0);
+                padding: var(--baza-helper-space-0);
+                list-style: none;
+                font-size: var(--baza-helper-ui-font-size-s);
+
+                li {
+                    display: flex;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-3);
+                    padding: var(--baza-helper-space-1) var(--baza-helper-space-0);
+                }
+            }
+
+            @media (max-width: 960px) {
+
+                .baza-helper-si-tiles,
+                .baza-helper-si-tiles.is-three {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .baza-helper-si-two {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+            }
+
+            @media (max-width: 520px) {
+
+                // The chart has less room around it on a phone.
+                .baza-helper-si-chartbox {
+                    padding: var(--baza-helper-space-3) var(--baza-helper-space-2) var(--baza-helper-space-1);
+                }
+
+                // Two tiles in a row on a phone (nine tiles one under another is a very long page); one only on the narrowest screens.
+                .baza-helper-si-tiles,
+                .baza-helper-si-tiles.is-three {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: var(--baza-helper-space-2);
+
+                    .baza-helper-dash-tile {
+                        padding: var(--baza-helper-space-3);
+
+                        strong {
+                            font-size: 22px;
+                        }
+                    }
+
+                    // An odd tile at the end takes the whole row.
+                    .baza-helper-dash-tile:last-child:nth-child(odd) {
+                        grid-column: 1 / -1;
+                    }
+                }
+            }
+
+            @media (max-width: 340px) {
+
+                .baza-helper-si-tiles,
+                .baza-helper-si-tiles.is-three {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+            }
+
+            // Phones: nothing may be wider than the card; long button names and selects wrap or shrink.
+            @media (max-width: 600px) {
+
+                // Cards inside cards eat the width: the inner ones lose their padding.
+                .baza-helper-si-panel>.baza-helper-ui-card,
+                .baza-helper-si>.baza-helper-ui-card {
+                    padding: var(--baza-helper-space-3);
+                }
+
+                .bbc-button,
+                .baza-helper-badge,
+                .baza-helper-si-delta,
+                .description {
+                    max-inline-size: 100%;
+                    white-space: normal;
+                    overflow-wrap: anywhere;
+                }
+
+                select,
+                input[type='text'],
+                input[type='url'],
+                input[type='number'],
+                input[type='password'],
+                textarea,
+                .baza-helper-mini-select {
+                    max-inline-size: 100%;
+                    min-inline-size: 0;
+                    box-sizing: border-box;
+                }
+
+                .baza-helper-si-actions,
+                .baza-helper-si-toolbar,
+                .baza-helper-si-copyrow {
+                    > :not(.baza-helper-si-filter) {
+                        flex: 1 1 100%;
+                        min-inline-size: 0;
+                    }
+                }
+
+                // The description and the filter icon share a row: the text takes what is left, the icon stays at the right edge.
+                .baza-helper-si-toolbar>.description {
+                    flex: 1 1 0;
+                }
+
+                .baza-helper-si-toolbar>.baza-helper-si-filter {
+                    flex: 0 0 auto;
+                    margin-inline-start: auto;
+                }
+
+                .baza-helper-si-toolbar.is-filters .baza-helper-mini-select {
+                    flex: 1 1 120px;
+                }
+
+                .baza-helper-si-inline {
+                    flex-wrap: wrap;
+                }
+            }
+        }
+    }
+
+    // The "update the data now" icon in the heading of the tool (the script moves it there, out of the tool's own box).
+    .baza-helper-si-refresh {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        inline-size: var(--baza-helper-control-height);
+        padding: 0;
+
+        svg {
+            inline-size: 18px;
+            block-size: 18px;
+        }
+
+        &.is-busy svg {
+            animation: baza-helper-si-spin 1s linear infinite;
+        }
+    }
+
+    // The shared card rules (`.baza-helper-dash-tile span`, the glass badge) are written with the page class in front and would win over the rules
+    // above: the same weight here, so the green and red of a change and the badge keep their own colours in both themes.
+    body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui {
+
+        .baza-helper-si-delta.is-good,
+        .baza-helper-si-dash-delta.is-good {
+            color: var(--baza-helper-ui-color-success, #1a9d6c);
+        }
+
+        .baza-helper-si-delta.is-bad,
+        .baza-helper-si-dash-delta.is-bad {
+            color: var(--baza-helper-ui-color-danger, #d63638);
+        }
+
+        // The block on the plugin's dashboard.
+        .baza-helper-si-dash {
+            display: flex;
+            flex-direction: column;
+            gap: var(--baza-helper-space-3);
+
+            h3 {
+                margin: var(--baza-helper-space-0);
+            }
+
+            .description {
+                margin: var(--baza-helper-space-1) var(--baza-helper-space-0) var(--baza-helper-space-0);
+            }
+        }
+
+        .baza-helper-si-dash-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+        }
+
+        .baza-helper-si-dash-tiles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--baza-helper-space-3);
+
+            @media (max-width: 782px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .baza-helper-si-dash-delta {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0 var(--baza-helper-space-1);
+
+            &.is-good {
+                color: var(--baza-helper-ui-color-success, #1a9d6c);
+            }
+
+            &.is-bad {
+                color: var(--baza-helper-ui-color-danger, #d63638);
+            }
+        }
+
+        .baza-helper-si-dash-tiles .baza-helper-dash-tile {
+            min-inline-size: 0;
+            margin: var(--baza-helper-space-0);
+        }
+
+        .baza-helper-si-dash-note {
+            color: var(--baza-helper-ui-core-muted);
+            font-size: var(--baza-helper-ui-font-size-s);
+        }
+
+        .baza-helper-si-dash-arrow {
+            display: inline-flex;
+
+            svg {
+                inline-size: 1em;
+                block-size: 1em;
+            }
+
+            &.is-up {
+                transform: rotate(-90deg);
+            }
+
+            &.is-down {
+                transform: rotate(90deg);
+            }
+        }
+
+        .baza-helper-si-choice .baza-helper-badge {
+            border: 0;
+            background: var(--baza-helper-badge-on-bg, var(--baza-helper-brand-yellow));
+            color: var(--baza-helper-badge-on-ink, var(--baza-helper-gray-900));
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+    }
+}
+
+// The arrow of this icon runs counter-clockwise: it turns the way it points.
+@keyframes baza-helper-si-spin {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+// The Access tab: one row per tool, with the administrators of a narrowed tool shown only when "chosen" is picked.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui {
+    .baza-helper-access-modules {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .baza-helper-access-module {
+        display: flex;
+        flex-direction: column;
+        gap: var(--baza-helper-space-2);
+        padding-block: var(--baza-helper-space-3);
+        border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-line);
+
+        &:last-child {
+            border-block-end: 0;
+            padding-block-end: 0;
+        }
+    }
+
+    .baza-helper-access-module-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+
+        select {
+            inline-size: min(100%, 320px);
+        }
+    }
+
+    .baza-helper-access-admins {
+        display: none;
+        flex-wrap: wrap;
+        gap: var(--baza-helper-space-2) var(--baza-helper-space-5);
+        padding-block-start: var(--baza-helper-space-1);
+
+        label {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--baza-helper-space-2);
+        }
+    }
+
+    .baza-helper-access-module:has(select option[value='selected']:checked) .baza-helper-access-admins {
+        display: flex;
+    }
+}

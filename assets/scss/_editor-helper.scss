@@ -1,0 +1,94 @@
+.baza-helper-host {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    margin-inline-end: var(--baza-helper-space-1);
+}
+
+.baza-helper-bar .baza-helper-button .components-button {
+    min-width: var(--baza-helper-space-9);
+    height: var(--baza-helper-space-9);
+    padding: var(--baza-helper-space-1);
+}
+
+.baza-helper-bar .baza-helper-button img {
+    display: block;
+    border-radius: var(--baza-helper-radius-sm);
+}
+
+.baza-helper-modal {
+    width: min(var(--baza-helper-size-520), 94vw);
+}
+
+.baza-helper-modal-label {
+    margin: 0 0 var(--baza-helper-space-2);
+    font-weight: 600;
+}
+
+.baza-helper-langs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--baza-helper-size-150), 1fr));
+    gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+    margin-bottom: var(--baza-helper-space-4);
+}
+
+.baza-helper-modal-actions {
+    display: flex;
+    gap: var(--baza-helper-space-2);
+    margin-top: var(--baza-helper-space-4);
+}
+
+.baza-helper-error {
+    color: var(--baza-helper-ui-color-error);
+}
+
+.baza-helper-jobs,
+.baza-helper-issues {
+    display: grid;
+    gap: var(--baza-helper-space-2);
+}
+
+.baza-helper-job {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--baza-helper-space-3);
+}
+
+.baza-helper-job.is-done {
+    color: var(--baza-helper-ui-color-success);
+}
+
+.baza-helper-job.is-error {
+    color: var(--baza-helper-ui-color-error);
+}
+
+.baza-helper-issue {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--baza-helper-space-3);
+    padding: var(--baza-helper-space-2) 0;
+    border-bottom: var(--baza-helper-border-width) solid var(--baza-helper-gray-200);
+}
+
+.baza-helper-issue.is-done {
+    opacity: .55;
+}
+
+.baza-helper-issue small {
+    display: block;
+    color: var(--baza-helper-gray-600);
+}
+
+.baza-helper-issue del {
+    color: var(--baza-helper-ui-color-error);
+}
+
+.baza-helper-issue ins {
+    color: var(--baza-helper-ui-color-success);
+    text-decoration: none;
+}
+
+.baza-helper-fixed {
+    color: var(--baza-helper-ui-color-success);
+}

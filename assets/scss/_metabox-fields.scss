@@ -1,0 +1,27 @@
+#baza-helper-page-seo .inside :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], input[type="tel"], select, textarea):not(.wp-color-picker) {
+    box-sizing: border-box;
+    min-height: var(--baza-helper-space-9);
+    padding: var(--baza-helper-space-1-5) var(--baza-helper-space-2-5);
+    border: var(--baza-helper-border-width) solid color-mix(in srgb, var(--baza-helper-gray-900) 14%, transparent);
+    border-radius: var(--baza-helper-radius);
+    background-color: var(--baza-helper-color-white);
+    color: var(--baza-helper-gray-900);
+    font-size: var(--baza-helper-ui-font-size-s);
+    line-height: 1.4;
+    box-shadow: none;
+}
+
+#baza-helper-page-seo .inside select {
+    padding-inline-end: var(--baza-helper-space-8);
+}
+
+#baza-helper-page-seo .inside textarea {
+    min-height: var(--baza-helper-size-70);
+}
+
+#baza-helper-page-seo .inside :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="search"], input[type="password"], input[type="tel"], select, textarea):is(:focus, :focus-visible) {
+    border-color: var(--baza-helper-ui-color-warning);
+    outline: 0;
+    outline-offset: 0;
+    box-shadow: 0 0 0 var(--baza-helper-border-width-thick) color-mix(in srgb, var(--baza-helper-brand-yellow) 55%, transparent);
+}

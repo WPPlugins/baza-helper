@@ -1,0 +1,9 @@
+$space-xs: var(--baza-helper-space-rem-unit);
+$space-sm: calc(var(--baza-helper-space-rem-unit) * 2);
+$space-md: calc(var(--baza-helper-space-rem-unit) * 4);
+$space-lg: calc(var(--baza-helper-space-rem-unit) * 6);
+$space-xl: calc(var(--baza-helper-space-rem-unit) * 8);
+$space-2xl: calc(var(--baza-helper-space-rem-unit) * 12);
+$transition-base: var(--baza-helper-transition);
+$header-height-mobile: 60px;
+$header-height-desktop: 72px;

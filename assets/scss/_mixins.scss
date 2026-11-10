@@ -1,0 +1,82 @@
+@forward 'responsive';
+@use 'responsive' as *;
+
+@mixin scrollbar($track-color: transparent, $thumb-color: color-mix(in srgb, currentColor 30%, transparent)) {
+    @supports not selector(::-webkit-scrollbar) {
+        scrollbar-width: thin;
+        scrollbar-color: $thumb-color $track-color;
+    }
+
+    &::-webkit-scrollbar {
+        width: var(--baza-helper-scrollbar-size);
+        height: var(--baza-helper-scrollbar-size);
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $track-color;
+        border-radius: var(--baza-helper-radius-pill);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $thumb-color;
+        border: 0;
+        border-radius: var(--baza-helper-radius-pill);
+        transition: background-color var(--baza-helper-duration-fast) ease;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, currentColor 52%, transparent);
+    }
+
+    &::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+}
+
+@mixin chevron_mask($size: var(--baza-helper-space-4)) {
+    inline-size: $size;
+    block-size: $size;
+    background: currentColor;
+    -webkit-mask: var(--baza-helper-icon-chevron-down) center / contain no-repeat;
+    mask: var(--baza-helper-icon-chevron-down) center / contain no-repeat;
+}
+
+@mixin ui_switch($accent, $ink, $off) {
+    inline-size: var(--baza-helper-switch-width);
+    block-size: var(--baza-helper-switch-height);
+    min-inline-size: var(--baza-helper-switch-width);
+    min-block-size: var(--baza-helper-switch-height);
+    background: $off;
+    border-color: transparent;
+
+    &::before {
+        inline-size: var(--baza-helper-switch-thumb);
+        block-size: var(--baza-helper-switch-thumb);
+        inset-inline-start: var(--baza-helper-switch-inset);
+        background: var(--baza-helper-color-white);
+        box-shadow: var(--baza-helper-shadow-sm);
+    }
+
+    &:checked {
+        background: $accent;
+        border-color: transparent;
+    }
+
+    &:checked::before {
+        transform: translate(calc(var(--baza-helper-switch-width) - var(--baza-helper-switch-thumb) - var(--baza-helper-switch-inset) * 2), -50%);
+        background: $ink;
+        box-shadow: none;
+    }
+}
+
+@mixin visually_hidden {
+    position: absolute;
+    inline-size: var(--baza-helper-border-width);
+    block-size: var(--baza-helper-border-width);
+    margin: calc(var(--baza-helper-border-width) * -1);
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

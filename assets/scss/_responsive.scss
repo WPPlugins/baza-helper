@@ -1,0 +1,171 @@
+@use 'sass:map';
+@use 'sass:meta';
+$breakpoints: ( sm: 480px, md: 768px, lg: 992px, xl: 1200px, xxl: 1440px );
+
+@function _width($point) {
+    @if meta.type-of($point)=='number' {
+        @return $point;
+    }
+
+    @if map.has-key($breakpoints, $point) {
+        @return map.get($breakpoints, $point);
+    }
+
+    @error 'Unknown theme breakpoint: #{$point}';
+}
+
+@mixin up($point) {
+    @media (min-width: _width($point)) {
+        @content;
+    }
+}
+
+@mixin down($point) {
+    @media (max-width: (_width($point) - 1px)) {
+        @content;
+    }
+}
+
+@mixin at-most($point) {
+    @media (max-width: _width($point)) {
+        @content;
+    }
+}
+
+@mixin range($from, $through) {
+    @media (min-width: _width($from)) and (max-width: _width($through)) {
+        @content;
+    }
+}
+
+@mixin reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        @content;
+    }
+}
+
+@mixin hover-capable {
+    @media (hover: hover) {
+        @content;
+    }
+}
+
+@mixin mobile {
+    @include down(md) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @include up(md) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @include range(md, 1199px) {
+        @content;
+    }
+}
+
+@mixin tablet-p {
+    @include range(md, 1024px) {
+        @content;
+    }
+}
+
+@mixin tablet-l {
+    @include range(1025px, 1199px) {
+        @content;
+    }
+}
+
+@mixin tablet-xl {
+    @include range(lg, 1199px) {
+        @content;
+    }
+}
+
+@mixin laptop-range {
+    @include range(lg, 1439px) {
+        @content;
+    }
+}
+
+@mixin min480 {
+    @include up(sm) {
+        @content;
+    }
+}
+
+@mixin min992 {
+    @include up(lg) {
+        @content;
+    }
+}
+
+@mixin min1024 {
+    @include up(1024px) {
+        @content;
+    }
+}
+
+@mixin min1025 {
+    @include up(1025px) {
+        @content;
+    }
+}
+
+@mixin min1200 {
+    @include up(xl) {
+        @content;
+    }
+}
+
+@mixin max480 {
+    @include at-most(sm) {
+        @content;
+    }
+}
+
+@mixin max560 {
+    @include at-most(560px) {
+        @content;
+    }
+}
+
+@mixin max600 {
+    @include at-most(600px) {
+        @content;
+    }
+}
+
+@mixin max960 {
+    @include at-most(960px) {
+        @content;
+    }
+}
+
+@mixin max991 {
+    @include down(lg) {
+        @content;
+    }
+}
+
+@mixin max1024 {
+    @include at-most(1024px) {
+        @content;
+    }
+}
+
+@mixin max1199 {
+    @include down(xl) {
+        @content;
+    }
+}
+
+@mixin max1439 {
+    @include down(xxl) {
+        @content;
+    }
+}

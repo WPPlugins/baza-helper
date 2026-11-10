@@ -1,0 +1,153 @@
+@use 'mixins' as *;
+
+@mixin render {
+    .baza-helper-wrap .baza-helper-acc {
+        border: var(--baza-helper-border-width) solid var(--baza-helper-line, var(--baza-helper-ui-core-border));
+        border-radius: var(--baza-helper-ui-core-radius-lg, var(--baza-helper-radius-lg));
+        background: transparent;
+        min-width: 0;
+
+        &.is-open>.baza-helper-acc-head .baza-helper-acc-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        &.is-open>.baza-helper-acc-panel {
+            grid-template-rows: 1fr;
+            visibility: visible;
+            transition-delay: 0s;
+        }
+
+        &.is-compact {
+            border-radius: var(--baza-helper-ui-core-radius);
+
+            .baza-helper-acc-toggle {
+                min-height: var(--baza-helper-control-height);
+                padding: var(--baza-helper-space-1) var(--baza-helper-space-3);
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            .baza-helper-acc-body {
+                padding: var(--baza-helper-space-3);
+            }
+        }
+
+        &.is-plain {
+            border: 0;
+            border-radius: 0;
+            border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line, var(--baza-helper-ui-core-border));
+
+            .baza-helper-acc-toggle {
+                padding-inline: 0;
+                border-radius: var(--baza-helper-ui-core-radius);
+
+                &:hover {
+                    background: none;
+                }
+            }
+
+            .baza-helper-acc-inner {
+                margin-inline: calc(var(--baza-helper-space-1) * -1);
+            }
+
+            .baza-helper-acc-body {
+                padding-inline: var(--baza-helper-space-1);
+                padding-block-end: var(--baza-helper-space-1);
+            }
+        }
+    }
+
+    .baza-helper-wrap .baza-helper-acc-head {
+        display: flex;
+        align-items: center;
+        gap: var(--baza-helper-space-1);
+        min-width: 0;
+    }
+
+    .baza-helper-wrap .baza-helper-acc-toggle {
+        all: unset;
+        box-sizing: border-box;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--baza-helper-space-3);
+        min-width: 0;
+        min-height: var(--baza-helper-space-12);
+        // The same side padding as a card (24), so the text of an accordion starts where the text of the cards around it starts.
+        padding: var(--baza-helper-space-3) var(--baza-helper-space-6);
+        border-radius: inherit;
+        color: var(--baza-helper-ui-core-text);
+        font-size: var(--baza-helper-ui-font-size-s);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color var(--baza-helper-duration-fast) ease;
+
+        &:hover {
+            background: var(--baza-helper-hover);
+        }
+
+        &:focus-visible {
+            box-shadow: var(--baza-helper-ui-core-focus);
+        }
+
+        &::after {
+            content: '';
+            flex: 0 0 var(--baza-helper-space-4);
+            margin-inline-start: auto;
+            @include chevron_mask(var(--baza-helper-space-4));
+            transition: transform var(--baza-helper-duration) ease;
+        }
+    }
+
+    .baza-helper-wrap .baza-helper-acc-title {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .baza-helper-wrap .baza-helper-acc-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--baza-helper-space-1);
+        padding-inline-end: var(--baza-helper-space-2);
+    }
+
+    .baza-helper-wrap .baza-helper-acc-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: grid-template-rows var(--baza-helper-duration) ease, visibility 0s linear var(--baza-helper-duration);
+    }
+
+    .baza-helper-wrap .baza-helper-acc-inner {
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .baza-helper-wrap .baza-helper-acc-body {
+        display: grid;
+        gap: var(--baza-helper-space-3);
+        padding: var(--baza-helper-space-6);
+
+        // A grid stretches its children: a button would run across the whole width. It keeps the width of its text.
+        > :is(.bbc-button, button, .button, a.bbc-button) {
+            justify-self: start;
+        }
+
+        > :first-child {
+            margin-top: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .baza-helper-wrap .baza-helper-acc-panel,
+        .baza-helper-wrap .baza-helper-acc-toggle::after {
+            transition: none;
+        }
+    }
+}

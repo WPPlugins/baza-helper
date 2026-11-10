@@ -1,0 +1,25 @@
+// Every select of the plugin's screens has a line height of 1: the text sits in the middle of the control height, whatever the surrounding
+// rules give inputs and textareas (1.4 to 1.5).
+body :is(.baza-helper-wrap, .baza-helper-landing-admin, .baza-helper-lc, .baza-helper-entries, .baza-helper-family-dialog, #baza-helper-page-seo-panel, #baza-helper-page-seo) select:not(#baza-helper-x):not(#baza-helper-y) {
+    line-height: 1;
+}
+
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui select:not(#baza-helper-x):not(#baza-helper-y) {
+    line-height: 1;
+}
+
+// Every button of the plugin's screens has a line height of 1 too: the label sits in the middle of the control.
+body :is(.baza-helper-wrap, .baza-helper-landing-admin, .baza-helper-lc, .baza-helper-entries, .baza-helper-family-dialog, #baza-helper-page-seo-panel, #baza-helper-page-seo) :is(button, .button, input[type="button"], input[type="submit"], .bbc-button, .bbc-action):not(#baza-helper-x):not(#baza-helper-y) {
+    line-height: 1;
+}
+
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui :is(button, .button, input[type="button"], input[type="submit"], .bbc-button, .bbc-action):not(#baza-helper-x):not(#baza-helper-y) {
+    line-height: 1;
+}
+
+// A field that suggests values (an input with a datalist) shows no dropdown arrow of the browser: the suggestions open as the owner types.
+body :is(.baza-helper-wrap, .baza-helper-landing-admin) input[list]::-webkit-calendar-picker-indicator {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}

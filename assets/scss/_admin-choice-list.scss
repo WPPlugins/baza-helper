@@ -1,0 +1,95 @@
+@mixin render {
+    .baza-helper-wrap {
+        .baza-helper-choice-list {
+            display: grid;
+            gap: var(--baza-helper-space-1);
+            margin-block-start: var(--baza-helper-space-3);
+        }
+
+        // Inside a settings row the list sits level with the row's label.
+        .baza-helper-field-input > .baza-helper-choice-list {
+            margin-block-start: 0;
+        }
+
+        .baza-helper-choice {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+            min-block-size: var(--baza-helper-control-height);
+            padding-inline: var(--baza-helper-space-1);
+            border-radius: var(--baza-helper-radius-sm);
+            transition: background-color var(--baza-helper-duration-fast, var(--baza-helper-duration-fast)) ease;
+
+            &:hover {
+                background: var(--baza-helper-hover);
+            }
+        }
+
+        .baza-helper-choice__label {
+            display: flex;
+            flex: 1 1 auto;
+            align-items: center;
+            gap: var(--baza-helper-space-3);
+            margin: 0;
+            min-inline-size: 0;
+            cursor: pointer;
+
+            input[type='checkbox'] {
+                flex: none;
+                margin: 0;
+            }
+
+            code {
+                margin: 0;
+                padding: 0 var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-sm);
+                background: var(--baza-helper-hover);
+                color: var(--baza-helper-ui-core-muted);
+                font-size: var(--baza-helper-ui-font-size-caption);
+            }
+        }
+
+        .baza-helper-link {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            border-radius: var(--baza-helper-radius-sm);
+            background: none;
+            box-shadow: none;
+            color: var(--baza-helper-ui-core-text);
+            font: inherit;
+            font-size: var(--baza-helper-ui-font-size-caption);
+            text-decoration: underline;
+            text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+            text-underline-offset: var(--baza-helper-space-1);
+            cursor: pointer;
+            transition: text-decoration-color var(--baza-helper-duration-fast, var(--baza-helper-duration-fast)) ease;
+
+            &:hover {
+                text-decoration-color: currentColor;
+            }
+
+            &:focus-visible {
+                outline: var(--baza-helper-border-width-thick) solid var(--baza-helper-ui-core-text);
+                outline-offset: var(--baza-helper-space-0-5);
+            }
+
+            &:disabled {
+                opacity: .5;
+                cursor: default;
+            }
+        }
+
+        .baza-helper-bc-how {
+            display: grid;
+            justify-items: start;
+            gap: var(--baza-helper-space-2);
+
+            > :not(#baza-helper-x) {
+                margin-block: 0;
+            }
+        }
+    }
+}

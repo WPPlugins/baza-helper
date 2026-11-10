@@ -1,0 +1,52 @@
+:root{color-scheme:light dark;--bg:#fafaf8;--fg:#17171a;--mut:#6b6b73;--line:#e4e4df;--acc:#ffe050}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--fg:#f2f2f0;--mut:#9a9aa3;--line:#2a2a2e}
+}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:40px 20px}
+h1{margin:0 0 4px;font-size:26px}
+p.lead{margin:0 0 24px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:8px 12px;border-bottom:2px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}
+td.n{white-space:nowrap;color:var(--mut);word-break:normal}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:hover{background:var(--acc);color:#111}
+.pill{display:inline-block;min-width:1.6em;padding:0 8px;border-radius:99px;background:var(--line);text-align:center;font-size:13px}
+@media(max-width:640px){th:nth-child(n+3),td:nth-child(n+3){display:none}
+}
+';
+	}
+
+	/** The style sheet that shows the sitemap as a readable table in a browser. */
+	public static function stylesheet(): string {
+		return '<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:sm="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<xsl:output method="html" encoding="UTF-8" indent="yes"/>
+<xsl:template match="/">
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,follow"/>
+<title>XML Sitemap</title>
+<style>' . self::view_css() . '</style></head>
+<body><main>
+<h1>XML Sitemap</h1>
+<xsl:choose>
+<xsl:when test="sm:sitemapindex"><p class="lead"><xsl:value-of select="count(sm:sitemapindex/sm:sitemap)"/> sitemaps. Made for search engines; this table is only a view of the file.</p>
+<table><thead><tr><th>Sitemap</th><th>Last modified</th></tr></thead><tbody>
+<xsl:for-each select="sm:sitemapindex/sm:sitemap"><tr><td><a href="{sm:loc}
+"><xsl:value-of select="sm:loc"/></a></td><td class="n"><xsl:value-of select="substring(sm:lastmod,1,10)"/></td></tr></xsl:for-each>
+</tbody></table></xsl:when>
+<xsl:otherwise><p class="lead"><xsl:value-of select="count(sm:urlset/sm:url)"/> addresses. Made for search engines; this table is only a view of the file.</p>
+<table><thead><tr><th>Address</th><th>Last modified</th><th>Languages</th><th>Pictures</th></tr></thead><tbody>
+<xsl:for-each select="sm:urlset/sm:url"><tr><td><a href="{sm:loc}
+"><xsl:value-of select="sm:loc"/></a></td><td class="n"><xsl:value-of select="substring(sm:lastmod,1,10)"/></td><td class="n"><span class="pill"><xsl:value-of select="count(xhtml:link[@hreflang!=\'x-default\'])"/></span></td><td class="n"><span class="pill"><xsl:value-of select="count(image:image)"/></span></td></tr></xsl:for-each>
+</tbody></table></xsl:otherwise>
+</xsl:choose>
+</main></body></html>
+</xsl:template>
+</xsl:stylesheet>
+';
+	}
+
+	/** A date of the database (GMT) as the protocol wants it. */
+	public static function date( string $gmt ): string {
+		$time = '' !== $gmt && '0000-00-00 00:00:00' !== $gmt ? strtotime( $gmt . ' UTC' ) : false;
+		return $time ? gmdate( 'c', $time ) : '

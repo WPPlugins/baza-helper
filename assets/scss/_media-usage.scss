@@ -1,0 +1,55 @@
+.baza-helper-usage {
+    font-size: var(--baza-helper-ui-font-size-caption);
+    line-height: 1.5;
+}
+
+.baza-helper-usage-state {
+    color: var(--baza-helper-gray-600);
+}
+
+.baza-helper-usage-none {
+    color: var(--baza-helper-ui-color-error);
+}
+
+.baza-helper-usage-count {
+    font-weight: 600;
+}
+
+.baza-helper-usage-list {
+    margin: var(--baza-helper-space-1) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.baza-helper-usage-list li {
+    margin: 0 0 var(--baza-helper-space-0-5);
+    overflow-wrap: anywhere;
+}
+
+.baza-helper-usage-type {
+    display: inline-block;
+    margin-inline-end: var(--baza-helper-space-1-5);
+    padding: 0 var(--baza-helper-space-1-5);
+    border-radius: var(--baza-helper-radius);
+    background: var(--baza-helper-gray-100);
+    color: var(--baza-helper-gray-600);
+    font-size: var(--baza-helper-ui-font-size-xs);
+}
+
+.baza-helper-usage-view {
+    margin-inline-start: var(--baza-helper-space-1);
+    text-decoration: none;
+}
+
+.baza-helper-usage-more {
+    color: var(--baza-helper-gray-600);
+}
+
+.column-baza_usage {
+    width: 22%;
+}
+
+.attachment-details .baza-helper-usage-full,
+.media-sidebar .baza-helper-usage-full {
+    max-width: 100%;
+}

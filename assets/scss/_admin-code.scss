@@ -1,0 +1,154 @@
+@use 'mixins' as *;
+
+@mixin render {
+    body.baza-helper-settings-page #baza-helper-code-manager {
+        .baza-helper-code-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--baza-helper-space-3);
+            margin-block: var(--baza-helper-space-4);
+        }
+
+        .baza-helper-save-status {
+            margin: var(--baza-helper-space-0);
+        }
+
+        .baza-helper-code-workspace {
+            display: grid;
+            grid-template-columns: var(--baza-helper-size-240) minmax(0, 1fr);
+            gap: var(--baza-helper-space-4);
+            align-items: start;
+        }
+
+        .baza-helper-code-list,
+        .baza-helper-code-editor {
+            min-width: 0;
+        }
+
+        .baza-helper-code-editor:empty {
+            display: none;
+        }
+
+        .baza-helper-code-workspace:has(.baza-helper-code-editor:empty) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .baza-helper-code-list>p:only-child:not(#baza-helper-x) {
+            max-width: none;
+            margin: 0;
+            padding: var(--baza-helper-space-8) var(--baza-helper-space-5);
+            border: var(--baza-helper-border-width) dashed var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-ui-core-radius);
+            color: var(--baza-helper-ui-core-muted);
+            text-align: center;
+        }
+
+        .baza-helper-code-list {
+            display: grid;
+            gap: var(--baza-helper-space-2);
+        }
+
+        .baza-helper-code-item {
+            display: grid;
+            gap: var(--baza-helper-space-1);
+            text-align: start;
+            padding: var(--baza-helper-space-3);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-ui-core-radius);
+            color: var(--baza-helper-ui-core-text);
+            background: var(--baza-helper-ui-core-surface);
+            cursor: pointer;
+            overflow-wrap: anywhere;
+
+            span {
+                font-size: var(--baza-helper-ui-font-size-xs);
+                color: var(--baza-helper-ui-core-muted);
+            }
+
+            &.is-active {
+                border-color: var(--baza-helper-ui-core-text);
+                background: var(--baza-helper-ui-core-canvas);
+            }
+        }
+
+        .baza-helper-code-editor {
+            display: grid;
+            gap: var(--baza-helper-space-5);
+            align-content: start;
+            padding: var(--baza-helper-space-5);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-ui-core-radius-lg, var(--baza-helper-radius-lg));
+            background: var(--baza-helper-ui-core-surface);
+            overflow: hidden;
+        }
+
+        .CodeMirror {
+            box-sizing: border-box;
+            inline-size: 100%;
+            max-inline-size: 100%;
+            min-block-size: var(--baza-helper-size-360);
+            max-block-size: 70vh;
+            height: var(--baza-helper-size-360);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-ui-core-radius);
+            margin: var(--baza-helper-space-0);
+            font-size: var(--baza-helper-ui-font-size-caption);
+            line-height: 1.6;
+        }
+
+        // The editor box fills the whole width of its field (it was as narrow as its line numbers inside a shrink-to-fit parent).
+        .baza-helper-field.is-stacked .baza-helper-field-input {
+            display: block;
+            inline-size: 100%;
+            min-inline-size: 0;
+            max-inline-size: none;
+
+            .CodeMirror {
+                inline-size: 100%;
+                min-inline-size: 0;
+            }
+        }
+
+        #baza-helper-code-source {
+            max-width: none;
+            min-height: var(--baza-helper-size-360);
+            margin: var(--baza-helper-space-0);
+        }
+
+        // One line between the code and the display rules, not two: the editor field's own bottom line goes, the accordion keeps its top line.
+        .baza-helper-code-editor > .baza-helper-field.is-stacked {
+            padding-block-end: var(--baza-helper-space-4);
+            border-block-end: 0;
+        }
+
+        .baza-helper-code-conditions {
+            margin: var(--baza-helper-space-0);
+        }
+
+        .baza-helper-code-editor {
+            --baza-helper-field-label-width: var(--baza-helper-size-150);
+
+            // The name, the type, the place and the like fill the same column to the same right edge (a text field was 440px, a select wider).
+            .baza-helper-field > :is(input:not([type='checkbox']):not([type='radio']), select) {
+                inline-size: 100%;
+                max-inline-size: none;
+            }
+        }
+
+        .baza-helper-code-editor>.bbc-button-danger {
+            justify-self: start;
+        }
+
+        @include down(lg) {
+            .baza-helper-code-workspace {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .baza-helper-code-list {
+                grid-template-columns: repeat(auto-fit, minmax(var(--baza-helper-size-180), 1fr));
+            }
+        }
+
+    }
+}

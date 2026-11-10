@@ -1,0 +1,321 @@
+@use 'images';
+
+.baza-helper-cookie {
+    display: contents;
+    font-size: var(--baza-helper-cookie-fs, var(--baza-helper-ui-font-size-s));
+    line-height: 1.45;
+
+    &[data-position='right'] .baza-helper-cookie__box {
+        inset-inline-start: auto;
+        inset-inline-end: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    }
+
+    &[data-position='right'] .baza-helper-cookie__icon {
+        inset-inline-start: auto;
+        inset-inline-end: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    }
+}
+
+.baza-helper-cookie__box {
+    // Closing fades the window out before it is hidden (assets/js/cookie-consent.js).
+    transition: opacity var(--baza-helper-duration) ease, transform var(--baza-helper-duration) ease;
+    position: fixed;
+    inset-block-end: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    inset-inline-start: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    z-index: var(--baza-helper-layer-modal);
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--baza-helper-space-3);
+    inline-size: min(var(--baza-helper-cookie-w, var(--baza-helper-size-340)), calc(100vw - 2 * var(--baza-helper-cookie-off, var(--baza-helper-space-4))));
+    max-block-size: calc(100vh - 2 * var(--baza-helper-cookie-off, var(--baza-helper-space-4)));
+    overflow-y: auto;
+    padding: var(--baza-helper-cookie-pad, var(--baza-helper-space-4));
+    border: var(--baza-helper-border-width) solid var(--baza-helper-cookie-border, var(--theme_border, var(--baza-helper-gray-200)));
+    border-radius: var(--baza-helper-cookie-r, var(--baza-helper-radius-lg));
+    color: var(--baza-helper-cookie-text, var(--theme_text, var(--baza-helper-ui-color-info)));
+    background: var(--baza-helper-cookie-bg, var(--theme_bg, var(--baza-helper-color-white)));
+    box-shadow: var(--baza-helper-shadow-lg);
+    // Only the start is held (backwards): a held end would keep the closing fade from showing.
+    animation: baza-helper-cookie-in var(--baza-helper-duration) ease backwards;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &.is-closing {
+        opacity: 0;
+        transform: translateY(var(--baza-helper-space-2));
+        pointer-events: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+}
+
+.baza-helper-cookie {
+    --baza-helper-cookie-ink: var(--baza-helper-cookie-text, var(--theme_text, var(--baza-helper-gray-900)));
+    --baza-helper-cookie-soft: var(--baza-helper-cookie-muted, var(--theme_text_muted, var(--baza-helper-gray-600)));
+    --baza-helper-cookie-line: var(--baza-helper-cookie-border, var(--theme_border, var(--baza-helper-gray-200)));
+    // One rhythm: 16px between the blocks, 8px inside a block, the heading and its text a little closer than the other blocks.
+    --baza-helper-cookie-gap: var(--baza-helper-space-4);
+
+    .baza-helper-cookie__box {
+        gap: var(--baza-helper-cookie-gap);
+        color: var(--baza-helper-cookie-ink);
+        text-align: start;
+    }
+
+    .baza-helper-cookie__head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--baza-helper-space-2);
+    }
+
+    .baza-helper-cookie__title {
+        margin: 0;
+        padding: 0;
+        color: var(--baza-helper-cookie-ink);
+        font-family: inherit;
+        font-size: 1.1em;
+        font-weight: 650;
+        line-height: var(--baza-helper-space-6);
+        letter-spacing: normal;
+        text-transform: none;
+    }
+
+    .baza-helper-cookie__min {
+        display: inline-grid;
+        place-items: center;
+        inline-size: var(--baza-helper-space-8);
+        block-size: var(--baza-helper-space-8);
+        // The icon, not the 32px hit area, sits on the edge of the content (and the row stays as tall as the heading): the box reaches into the padding.
+        margin: calc((var(--baza-helper-space-6) - var(--baza-helper-space-8)) / 2) calc((var(--baza-helper-space-5) - var(--baza-helper-space-8)) / 2) calc((var(--baza-helper-space-6) - var(--baza-helper-space-8)) / 2) 0;
+        padding: 0;
+        border: 0;
+        border-radius: var(--baza-helper-radius-sm);
+        color: var(--baza-helper-cookie-soft);
+        background: transparent;
+        text-decoration: none;
+        cursor: pointer;
+
+        svg {
+            display: block;
+            inline-size: var(--baza-helper-space-5);
+            block-size: var(--baza-helper-space-5);
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--baza-helper-cookie-ink);
+            background: color-mix(in srgb, var(--baza-helper-cookie-ink) 8%, transparent);
+        }
+    }
+
+    .baza-helper-cookie__text {
+        // Closer to its heading than the blocks are to each other.
+        margin: calc(var(--baza-helper-cookie-gap) / -2) 0 0;
+        color: var(--baza-helper-cookie-soft);
+
+        a,
+        a:visited {
+            margin-inline-start: .35em;
+            color: var(--baza-helper-cookie-ink);
+            text-decoration: underline;
+            text-underline-offset: .2em;
+        }
+    }
+
+    .baza-helper-cookie__option {
+        color: var(--baza-helper-cookie-ink);
+        font-size: inherit;
+        font-weight: 500;
+    }
+}
+
+.baza-helper-cookie__options {
+    display: grid;
+    gap: 0;
+}
+
+.baza-helper-cookie__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--baza-helper-space-3);
+    min-block-size: var(--baza-helper-space-9);
+    margin: 0;
+    cursor: pointer;
+}
+
+.baza-helper-cookie__switch {
+    appearance: none;
+    flex: none;
+    position: relative;
+    inline-size: var(--baza-helper-space-9);
+    block-size: var(--baza-helper-space-5);
+    margin: 0;
+    border: 0;
+    border-radius: var(--baza-helper-radius-pill);
+    background: color-mix(in srgb, var(--baza-helper-cookie-text, var(--theme_text, var(--baza-helper-ui-color-info))) 22%, transparent);
+    cursor: pointer;
+    transition: background-color var(--baza-helper-duration) ease;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: var(--baza-helper-space-0-5) auto var(--baza-helper-space-0-5) var(--baza-helper-space-0-5);
+        inline-size: var(--baza-helper-space-4);
+        border-radius: 50%;
+        background: var(--baza-helper-cookie-bg, var(--theme_bg, var(--baza-helper-color-white)));
+        box-shadow: var(--baza-helper-shadow-sm);
+        transition: transform var(--baza-helper-duration) ease;
+    }
+
+    &:checked {
+        background: var(--baza-helper-cookie-accent, var(--theme_color, var(--baza-helper-brand-yellow)));
+    }
+
+    &:checked::after {
+        // The knob travels the track less its own width and the gap on both sides, so it stands as far from the right edge as it did from the left.
+        transform: translateX(calc(var(--baza-helper-space-9) - var(--baza-helper-space-4) - var(--baza-helper-space-0-5) * 2));
+        background: var(--baza-helper-cookie-accent-text, var(--theme_color_on_accent, var(--baza-helper-gray-900)));
+    }
+
+    &:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        outline: var(--baza-helper-border-width-thick) solid currentColor;
+        outline-offset: var(--baza-helper-space-0-5);
+    }
+}
+
+.baza-helper-cookie__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--baza-helper-space-2);
+}
+
+.baza-helper-cookie .baza-helper-cookie__btn,
+.baza-helper-cookie .baza-helper-cookie__btn:visited {
+    box-sizing: border-box;
+    min-block-size: var(--baza-helper-space-10);
+    padding: var(--baza-helper-space-1-5) var(--baza-helper-space-3);
+    border: var(--baza-helper-border-width) solid var(--baza-helper-cookie-border, var(--theme_border, var(--baza-helper-gray-200)));
+    border-radius: calc(var(--baza-helper-cookie-r, var(--baza-helper-radius-lg)) * .6);
+    color: var(--baza-helper-cookie-ink);
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    outline: none;
+    cursor: pointer;
+
+    &.is-primary,
+    &.is-primary:visited {
+        grid-column: 1 / -1;
+        border-color: transparent;
+        background: var(--baza-helper-cookie-accent, var(--theme_color, var(--baza-helper-brand-yellow)));
+        color: var(--baza-helper-cookie-accent-text, var(--theme_color_on_accent, var(--baza-helper-gray-900)));
+    }
+
+    &:hover:not(.is-primary) {
+        background: color-mix(in srgb, var(--baza-helper-cookie-ink) 6%, transparent);
+    }
+
+    &:focus-visible {
+        outline: var(--baza-helper-border-width-thick) solid currentColor;
+        outline-offset: var(--baza-helper-space-0-5);
+    }
+}
+
+.baza-helper-cookie__icon {
+    position: fixed;
+    inset-block-end: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    inset-inline-start: var(--baza-helper-cookie-off, var(--baza-helper-space-4));
+    z-index: var(--baza-helper-layer-cookie-icon, 9991);
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--baza-helper-space-10);
+    block-size: var(--baza-helper-space-10);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    color: var(--baza-helper-color-white);
+    background: none;
+    mix-blend-mode: difference;
+    text-decoration: none;
+    cursor: pointer;
+
+    svg {
+        display: block;
+        inline-size: var(--baza-helper-space-5);
+        block-size: var(--baza-helper-space-5);
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    // Shown and hidden by fading, not by blinking: the script toggles .is-away (the rules, the window opening or closing).
+    opacity: 1;
+    transition: opacity var(--baza-helper-duration) ease, visibility 0s linear 0s;
+
+    &.is-away {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity var(--baza-helper-duration) ease, visibility 0s linear var(--baza-helper-duration);
+    }
+
+    // No frame or ring around the icon, whatever the state: the keyboard is told by the icon growing a little.
+    &:focus,
+    &:focus-visible {
+        outline: 0;
+        box-shadow: none;
+    }
+
+    &:focus-visible svg {
+        transform: scale(1.2);
+    }
+
+    &:hover {
+        color: var(--baza-helper-color-white);
+    }
+}
+
+@keyframes baza-helper-cookie-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--baza-helper-space-2));
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-cookie__box {
+        animation: none;
+    }
+
+    .baza-helper-cookie__switch,
+    .baza-helper-cookie__switch::after {
+        transition: none;
+    }
+}

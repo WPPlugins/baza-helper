@@ -1,0 +1,13 @@
+/* SEO-specific composition only. Fields, cards, buttons, tabs and switches come from the theme UI core. */
+.baza-helper-landing-admin .baza-helper-landing-serp{max-width:40rem;padding:var(--baza-helper-space-5);border:1px solid var(--baza-helper-ui-core-border);background:#fff;color:#202124}
+.baza-helper-landing-serp strong{display:block;color:#1a0dab;font-size:20px;font-family:var(--baza-helper-font-family);margin-top:var(--baza-helper-space-2)}
+.baza-helper-landing-serp p{margin:var(--baza-helper-space-2) var(--baza-helper-space-0) var(--baza-helper-space-0);font-size:14px;line-height:1.5;font-family:var(--baza-helper-font-family);overflow-wrap:anywhere}
+.baza-helper-landing-serp span{font-size:14px;overflow-wrap:anywhere}
+.baza-helper-landing-schema-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--baza-helper-space-3)}
+.baza-helper-landing-audit-row{border-inline-start:4px solid var(--baza-helper-ui-core-text);padding:var(--baza-helper-space-3) var(--baza-helper-space-4);margin-block:var(--baza-helper-space-3)}
+.baza-helper-landing-audit-row[data-status=ERROR]{border-color:var(--baza-helper-ui-color-error)}
+.baza-helper-landing-audit-row[data-status=WARNING]{border-color:var(--baza-helper-ui-color-ending-soon)}
+.baza-helper-landing-audit-row[data-status=PASS]{border-color:var(--baza-helper-ui-color-success)}
+.baza-helper-landing-warning{color:var(--baza-helper-ui-color-error)}
+.baza-helper-landing-admin [hidden]{display:none!important}
+@media(max-width:767px){.baza-helper-landing-schema-fields{grid-template-columns:minmax(0,1fr)}}

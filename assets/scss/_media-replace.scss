@@ -1,0 +1,594 @@
+.compat-field-baza_replace > th,
+.compat-field-baza_replace > .label,
+.compat-field-baza_replace > td.field {
+    vertical-align: top;
+}
+
+.compat-field-baza_replace > th,
+.compat-field-baza_replace > .label {
+    padding-top: var(--baza-helper-space-3);
+}
+
+// ===== The tools in the attachment details: Replace file, WebP / AVIF, Compress, Used in =====
+// Baza Helper's own look inside the attachment details of the media library: a white card with a hairline border and the large radius, 36px
+// controls, the yellow accent with dark ink. Written with the root tokens only, because these screens are WordPress's own (their `.button`
+// is blue and has a rule of its own, so the buttons here are ours: `.baza-helper-mbtn`).
+:is(.baza-helper-compress, .baza-helper-replace, .baza-helper-usage-full) {
+    --bhc-accent: var(--baza-helper-brand-yellow, #ffe050);
+    --bhc-ink: var(--baza-helper-gray-900, #171717);
+    --bhc-line: var(--baza-helper-gray-200, #e6e6e6);
+    --bhc-soft: var(--baza-helper-gray-100, #f4f4f4);
+    --bhc-muted: var(--baza-helper-gray-600, #666);
+    display: grid;
+    gap: var(--baza-helper-space-3);
+    inline-size: 100%;
+    max-inline-size: 360px;
+    padding: var(--baza-helper-space-4);
+    border: var(--baza-helper-border-width) solid var(--bhc-line);
+    border-radius: var(--baza-helper-radius-lg, 12px);
+    background: var(--baza-helper-gray-0, #fff);
+    color: var(--bhc-ink);
+    font-size: 13px;
+    line-height: 1.4;
+    box-sizing: border-box;
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.baza-helper-compress {
+    gap: var(--baza-helper-space-4);
+
+    &.is-busy {
+        opacity: .65;
+        pointer-events: none;
+    }
+}
+
+.baza-helper-mhint {
+    color: var(--bhc-muted, var(--baza-helper-gray-600, #666));
+    font-size: 12px;
+}
+
+// Our buttons: not WordPress's `.button`, but 36px buttons of the plugin: white with a hairline (dark border on hover) and a yellow primary with
+// dark ink, grey and flat when disabled.
+:is(.baza-helper-compress, .baza-helper-replace) .baza-helper-mbtn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--baza-helper-control-height, 36px);
+    margin: 0;
+    padding: 0 var(--baza-helper-space-4);
+    border: var(--baza-helper-border-width) solid var(--baza-helper-gray-300, #d0d0d0);
+    border-radius: var(--baza-helper-radius-sm, 5px);
+    background: #fff;
+    box-shadow: none;
+    color: var(--bhc-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    padding-block: var(--baza-helper-space-1-5);
+    text-align: center;
+    text-decoration: none;
+    text-shadow: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color var(--baza-helper-duration, .3s) ease, border-color var(--baza-helper-duration, .3s) ease;
+
+    &:hover:not(:disabled) {
+        border-color: var(--bhc-ink);
+        background: var(--baza-helper-gray-50, #fafafa);
+        color: var(--bhc-ink);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+    }
+
+    &.is-primary {
+        border-color: var(--bhc-accent);
+        background: var(--bhc-accent);
+        color: #111;
+        font-weight: 600;
+
+        &:hover:not(:disabled) {
+            border-color: color-mix(in srgb, var(--bhc-accent) 78%, #fff);
+            background: color-mix(in srgb, var(--bhc-accent) 78%, #fff);
+        }
+    }
+
+    &:disabled {
+        border-color: var(--bhc-line);
+        background: var(--bhc-soft);
+        color: var(--baza-helper-gray-400, #b0b0b0);
+        cursor: not-allowed;
+    }
+}
+
+// A text action next to the buttons ("Regenerate", "Delete the copy").
+:is(.baza-helper-compress, .baza-helper-replace) .baza-helper-mlink {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bhc-ink);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration-thickness: 2px;
+    }
+
+    &:disabled {
+        color: var(--baza-helper-gray-400, #b0b0b0);
+        cursor: not-allowed;
+    }
+}
+
+.baza-helper-mactions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+
+    .is-primary {
+        flex: 1 1 auto;
+    }
+}
+
+// Replace file: one wide button; a file dragged over the card is shown with a dashed accent border.
+.baza-helper-replace {
+    .baza-helper-replace-pick {
+        inline-size: 100%;
+    }
+
+    &.is-busy {
+        opacity: .65;
+        pointer-events: none;
+    }
+
+    &.is-over {
+        border-color: var(--bhc-ink);
+        border-style: dashed;
+        background: color-mix(in srgb, var(--bhc-accent) 14%, #fff);
+    }
+}
+
+// What a tool reports (a file replaced, the WebP/AVIF copies that exist): a soft panel, red when it failed, nothing when it is empty.
+.baza-helper-replace-status {
+    padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+    border-radius: var(--baza-helper-radius-md, 8px);
+    background: var(--bhc-soft, var(--baza-helper-gray-100, #f4f4f4));
+    font-size: 12px;
+    line-height: 1.45;
+
+    &:empty {
+        display: none;
+    }
+
+    &.is-error {
+        background: color-mix(in srgb, var(--baza-helper-ui-color-error, #e5484d) 10%, #fff);
+        color: var(--baza-helper-ui-color-error, #e5484d);
+    }
+}
+
+// Used in: the places that use the image, as rows with a hairline between them.
+.baza-helper-usage-full {
+    gap: var(--baza-helper-space-2);
+    font-size: 13px;
+
+    .baza-helper-usage-state {
+        color: var(--bhc-muted);
+    }
+
+    .baza-helper-usage-count {
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    .baza-helper-usage-none {
+        display: block;
+        padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+        border-radius: var(--baza-helper-radius-md, 8px);
+        background: color-mix(in srgb, var(--baza-helper-ui-color-error, #e5484d) 10%, #fff);
+        color: var(--baza-helper-ui-color-error, #e5484d);
+        font-weight: 600;
+    }
+
+    .baza-helper-usage-list {
+        display: grid;
+        margin: 0;
+    }
+
+    .baza-helper-usage-list li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: var(--baza-helper-space-1) var(--baza-helper-space-2);
+        margin: 0;
+        padding: var(--baza-helper-space-2) 0;
+        border-block-start: var(--baza-helper-border-width) solid var(--bhc-line);
+
+        &:first-child {
+            border-block-start: 0;
+        }
+    }
+
+    .baza-helper-usage-type {
+        grid-column: 1 / -1;
+        justify-self: start;
+        margin: 0;
+        padding: 1px var(--baza-helper-space-2);
+        border-radius: var(--baza-helper-radius-pill, 999px);
+        background: var(--bhc-soft);
+        color: var(--bhc-muted);
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+    .baza-helper-usage-list a {
+        color: var(--bhc-ink);
+        text-decoration: underline;
+        text-underline-offset: .18em;
+    }
+
+    .baza-helper-usage-view {
+        margin: 0;
+        text-decoration: none;
+    }
+
+    .baza-helper-usage-more {
+        display: block;
+        padding-block-end: 0;
+        color: var(--bhc-muted);
+    }
+}
+
+// ===== Compress: its own parts =====
+.baza-helper-compress-now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--baza-helper-space-1-5);
+}
+
+.baza-helper-compress-pill {
+    padding: 3px var(--baza-helper-space-3);
+    border-radius: var(--baza-helper-radius-pill, 999px);
+    background: var(--bhc-soft);
+    font-size: 12px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.baza-helper-compress-row {
+    display: grid;
+    gap: var(--baza-helper-space-2);
+}
+
+.baza-helper-compress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--baza-helper-space-2);
+
+    label {
+        font-weight: 600;
+    }
+}
+
+.baza-helper-compress-q-out {
+    min-inline-size: 36px;
+    padding: 2px var(--baza-helper-space-2);
+    border-radius: var(--baza-helper-radius-pill, 999px);
+    background: var(--bhc-accent);
+    color: #111;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+// Our slider: a thin pill track, filled with the accent up to the thumb, a dark round thumb with a white ring.
+.baza-helper-compress .baza-helper-compress-q {
+    --baza-helper-fill: 70%;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+        block-size: 6px;
+        border-radius: 999px;
+        background: linear-gradient(to right, var(--bhc-accent) var(--baza-helper-fill), var(--bhc-line) var(--baza-helper-fill));
+    }
+
+    &::-moz-range-track {
+        block-size: 6px;
+        border-radius: 999px;
+        background: var(--bhc-line);
+    }
+
+    &::-moz-range-progress {
+        block-size: 6px;
+        border-radius: 999px;
+        background: var(--bhc-accent);
+    }
+
+    &::-webkit-slider-thumb {
+        appearance: none;
+        inline-size: 18px;
+        block-size: 18px;
+        margin-block-start: -6px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: var(--bhc-ink);
+        box-shadow: 0 0 0 1px var(--baza-helper-gray-300, #d0d0d0), var(--baza-helper-shadow-sm);
+    }
+
+    &::-moz-range-thumb {
+        inline-size: 12px;
+        block-size: 12px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        background: var(--bhc-ink);
+        box-shadow: 0 0 0 1px var(--baza-helper-gray-300, #d0d0d0), var(--baza-helper-shadow-sm);
+    }
+
+    &:focus-visible {
+        outline: none;
+
+        &::-webkit-slider-thumb {
+            box-shadow: 0 0 0 1px var(--bhc-ink), 0 0 0 5px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+        }
+
+        &::-moz-range-thumb {
+            box-shadow: 0 0 0 1px var(--bhc-ink), 0 0 0 5px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+        }
+    }
+}
+
+.baza-helper-compress-unit {
+    position: relative;
+    display: block;
+
+    input {
+        inline-size: 100%;
+        max-inline-size: none;
+        min-block-size: var(--baza-helper-control-height, 36px);
+        margin: 0;
+        padding: 0 2.6em 0 var(--baza-helper-space-3);
+        border: var(--baza-helper-border-width) solid var(--baza-helper-gray-300, #d0d0d0);
+        border-radius: var(--baza-helper-radius-sm, 5px);
+        background: #fff;
+        box-shadow: none;
+        color: var(--bhc-ink);
+        font-size: 13px;
+        transition: border-color var(--baza-helper-duration, .3s) ease, box-shadow var(--baza-helper-duration, .3s) ease;
+
+        &:focus {
+            border-color: var(--bhc-ink);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+            outline: none;
+        }
+    }
+
+    span {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: var(--baza-helper-space-3);
+        display: flex;
+        align-items: center;
+        color: var(--bhc-muted);
+        font-size: 12px;
+        pointer-events: none;
+    }
+}
+
+.baza-helper-compress-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--baza-helper-space-2);
+}
+
+.baza-helper-compress-status {
+    font-size: 12px;
+
+    &:empty {
+        display: none;
+    }
+
+    &.is-error {
+        color: var(--baza-helper-ui-color-error, #e5484d);
+    }
+}
+
+// The previewed result: a bar of the new size against the old, the new size, the saving, the pixels, a link to look.
+.baza-helper-compress-result {
+    display: grid;
+    gap: var(--baza-helper-space-2);
+    padding: var(--baza-helper-space-3);
+    border-radius: var(--baza-helper-radius-md, 8px);
+    background: var(--bhc-soft);
+}
+
+.baza-helper-compress-bar {
+    block-size: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--bhc-line);
+
+    i {
+        display: block;
+        block-size: 100%;
+        border-radius: inherit;
+        background: var(--bhc-accent);
+        transition: inline-size var(--baza-helper-duration, .3s) ease;
+    }
+}
+
+.baza-helper-compress-line,
+.baza-helper-compress-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--baza-helper-space-2);
+
+    strong {
+        font-size: 16px;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.baza-helper-compress-instead,
+.baza-helper-compress-dims {
+    color: var(--bhc-muted);
+    font-size: 12px;
+}
+
+.baza-helper-compress-dims a,
+.baza-helper-compress-copy a {
+    color: var(--bhc-ink);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.baza-helper-compress-badge {
+    padding: 1px var(--baza-helper-space-2);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--baza-helper-ui-color-success, #10b981) 16%, transparent);
+    color: color-mix(in srgb, var(--baza-helper-ui-color-success, #10b981) 70%, #000);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.baza-helper-compress-state:empty {
+    display: none;
+}
+
+// The record of a compression and what can be done with the kept copy.
+.baza-helper-compress-card {
+    display: grid;
+    gap: var(--baza-helper-space-2);
+    padding: var(--baza-helper-space-3);
+    border-radius: var(--baza-helper-radius-md, 8px);
+    background: var(--bhc-soft);
+    font-size: 12px;
+
+    .baza-helper-compress-record,
+    .baza-helper-compress-copy {
+        color: var(--bhc-muted);
+    }
+}
+
+.baza-helper-compress-copy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+
+}
+
+// The Edit Media screen and the side panel of the media modal: the four tools use the whole width. The name that stood in a column on the
+// left is now the heading of the row, above the card, and the card is no longer held at the width of the side panel.
+:is(.compat-field-baza_helper_replace, .compat-field-baza_helper_formats, .compat-field-baza_helper_compress, .compat-field-baza_helper_usage) {
+    display: block;
+    margin: 0;
+
+    // WordPress's own rules for these cells (a left column, a float, padding of its own) are strong, hence the !important: the name sits
+    // right above its card, flush with the card's edge, with a small gap above and below.
+    > :is(th, .label) {
+        display: block !important;
+        float: none !important;
+        inline-size: auto !important;
+        min-inline-size: 0 !important;
+        margin: 0 !important;
+        padding: var(--baza-helper-space-2) 0 var(--baza-helper-space-1) !important;
+        text-align: start !important;
+        font-weight: 600;
+
+        label {
+            display: block;
+            margin: 0;
+            padding: 0;
+
+            br {
+                display: none !important;
+            }
+        }
+
+        .alignleft {
+            float: none !important;
+            text-align: left !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+    }
+
+    > td.field {
+        display: block !important;
+        inline-size: auto !important;
+        width: 100% !important;
+        min-inline-size: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        :is(.baza-helper-compress, .baza-helper-replace, .baza-helper-usage-full) {
+            box-sizing: border-box;
+            max-inline-size: none;
+            inline-size: 100%;
+            min-inline-size: 0;
+        }
+    }
+}
+
+// The rows above are blocks, but they sit inside WordPress's table: a table around blocks shrinks to its widest content and pushes them to its end,
+// so the cards stood at different widths on the right. The table (and its body) that holds them takes the whole width and is a block as well.
+:is(table, tbody):has(> :is(.compat-field-baza_helper_replace, .compat-field-baza_helper_formats, .compat-field-baza_helper_compress, .compat-field-baza_helper_usage)) {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+}
+
+// Narrow places (the side panel of the media modal, a phone): every card, text, button and row of chips fits its column and wraps.
+:is(.baza-helper-compress, .baza-helper-replace, .baza-helper-usage-full) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+
+    :is(div, p, span, ul) {
+        min-inline-size: 0;
+    }
+
+    :is(ul, .baza-helper-compress-now, .baza-helper-compress-copy-actions, .baza-helper-mactions) {
+        flex-wrap: wrap;
+    }
+
+    input,
+    select {
+        max-inline-size: 100%;
+        box-sizing: border-box;
+    }
+}

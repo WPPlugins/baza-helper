@@ -1,0 +1,108 @@
+:where(:root) {
+    --baza-helper-brand-yellow: #FFE050;
+    --baza-helper-brand-ink: #111111;
+    --baza-helper-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --baza-helper-ui-booked-color: #059669;
+    --baza-helper-ui-border-radius: var(--baza-helper-radius-global, 5px);
+    --baza-helper-ui-checkbox-radio-border-radius: var(--baza-helper-radius-global, 5px);
+    --baza-helper-ui-color-a10: color-mix(in srgb, var(--baza-helper-color) 10%, transparent);
+    --baza-helper-ui-color-a15: color-mix(in srgb, var(--baza-helper-color) 15%, transparent);
+    --baza-helper-ui-color-a50: color-mix(in srgb, var(--baza-helper-color) 50%, transparent);
+    --baza-helper-ui-color-danger: #E5484D;
+    --baza-helper-ui-color-ending-soon: #f2994a;
+    --baza-helper-ui-color-error: #E5484D;
+    --baza-helper-ui-color-on-accent: var(--baza-helper-color-on-accent);
+    --baza-helper-ui-color-primary: #111111;
+    --baza-helper-ui-color-primary-a02: color-mix(in srgb, var(--baza-helper-ui-color-primary) 2%, transparent);
+    --baza-helper-ui-color-primary-a05: color-mix(in srgb, var(--baza-helper-ui-color-primary) 5%, transparent);
+    --baza-helper-ui-color-primary-a07: color-mix(in srgb, var(--baza-helper-ui-color-primary) 7%, transparent);
+    --baza-helper-ui-color-primary-a10: color-mix(in srgb, var(--baza-helper-ui-color-primary) 10%, transparent);
+    --baza-helper-ui-color-primary-a20: color-mix(in srgb, var(--baza-helper-ui-color-primary) 20%, transparent);
+    --baza-helper-ui-color-primary-a30: color-mix(in srgb, var(--baza-helper-ui-color-primary) 30%, transparent);
+    --baza-helper-ui-color-primary-a50: color-mix(in srgb, var(--baza-helper-ui-color-primary) 50%, transparent);
+    --baza-helper-ui-color-primary-a60: color-mix(in srgb, var(--baza-helper-ui-color-primary) 60%, transparent);
+    --baza-helper-ui-color-primary-a70: color-mix(in srgb, var(--baza-helper-ui-color-primary) 70%, transparent);
+    --baza-helper-ui-color-secondary: #ffffff;
+    --baza-helper-ui-color-secondary-a10: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 10%, transparent);
+    --baza-helper-ui-color-secondary-a50: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 50%, transparent);
+    --baza-helper-ui-color-secondary-a70: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 70%, transparent);
+    --baza-helper-ui-color-secondary-a90: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 90%, transparent);
+    --baza-helper-ui-color-success: #10B981;
+    --baza-helper-ui-color-tertiary: #777777;
+    --baza-helper-ui-confirm-overlay: var(--baza-helper-ui-color-secondary-a70);
+    --baza-helper-ui-cubic-bezier: cubic-bezier(0.1, 0.6, 0, 1);
+    --baza-helper-ui-field-font-size: 16px;
+    --baza-helper-ui-field-height: 44px;
+    --baza-helper-ui-field-padding: var(--baza-helper-space-3);
+    --baza-helper-ui-field-width: 40px;
+    --baza-helper-ui-focus-shadow: 0 0 0 5px var(--baza-helper-color);
+    --baza-helper-ui-form-field-background: transparent;
+    --baza-helper-ui-form-field-border-color: var(--baza-helper-ui-color-primary-a30);
+    --baza-helper-ui-gap: calc(var(--baza-helper-space-unit) * 6.25);
+    --baza-helper-ui-gap-sm: calc(var(--baza-helper-space-unit) * 3.125);
+    --baza-helper-ui-padding: calc(var(--baza-helper-space-unit) * 7.5);
+    --baza-helper-ui-radio-border-radius: 5px;
+    --baza-helper-ui-reject-color: #DC2626;
+    --baza-helper-ui-scrollbar-track-color: var(--baza-helper-ui-color-primary-a10);
+    --baza-helper-ui-select-arrow: var(--baza-helper-select-arrow-light);
+    --baza-helper-ui-shadow: 0 0 10px 10px var(--baza-helper-ui-color-primary-a02);
+    --baza-helper-ui-spacing: calc(var(--baza-helper-space-unit) * 6.25);
+    --baza-helper-ui-spacing-small: calc(var(--baza-helper-space-unit) * 1.25);
+    --baza-helper-ui-switch-thumb: var(--baza-helper-ui-color-secondary);
+    --baza-helper-ui-switch-track: var(--baza-helper-ui-color-primary-a20);
+    --baza-helper-ui-bottom-bar: 0px;
+    --baza-helper-ui-color-dark: var(--baza-helper-color-dark);
+    --baza-helper-ui-info-notice-color: #f2994a;
+    --baza-helper-ui-shimmer-mid-1: var(--baza-helper-ui-color-primary-a05);
+    --baza-helper-ui-shimmer-mid-2: var(--baza-helper-ui-color-primary-a10);
+    --baza-helper-ui-shimmer-mid-3: var(--baza-helper-ui-color-primary-a05);
+}
+
+body.theme-dark,
+body.bbc-theme-dark,
+body.bbc-admin-dark {
+    --baza-helper-ui-color-primary: #ffffff;
+    --baza-helper-ui-color-secondary: #111111;
+    --baza-helper-ui-color-tertiary: #aaaaaa;
+}
+
+:where(body) {
+    --baza-helper-ui-color-a10: color-mix(in srgb, var(--baza-helper-color) 10%, transparent);
+    --baza-helper-ui-color-a15: color-mix(in srgb, var(--baza-helper-color) 15%, transparent);
+    --baza-helper-ui-color-a50: color-mix(in srgb, var(--baza-helper-color) 50%, transparent);
+    --baza-helper-ui-color-on-accent: var(--baza-helper-color-on-accent);
+    --baza-helper-ui-color-primary-a02: color-mix(in srgb, var(--baza-helper-ui-color-primary) 2%, transparent);
+    --baza-helper-ui-color-primary-a05: color-mix(in srgb, var(--baza-helper-ui-color-primary) 5%, transparent);
+    --baza-helper-ui-color-primary-a07: color-mix(in srgb, var(--baza-helper-ui-color-primary) 7%, transparent);
+    --baza-helper-ui-color-primary-a10: color-mix(in srgb, var(--baza-helper-ui-color-primary) 10%, transparent);
+    --baza-helper-ui-color-primary-a20: color-mix(in srgb, var(--baza-helper-ui-color-primary) 20%, transparent);
+    --baza-helper-ui-color-primary-a30: color-mix(in srgb, var(--baza-helper-ui-color-primary) 30%, transparent);
+    --baza-helper-ui-color-primary-a50: color-mix(in srgb, var(--baza-helper-ui-color-primary) 50%, transparent);
+    --baza-helper-ui-color-primary-a60: color-mix(in srgb, var(--baza-helper-ui-color-primary) 60%, transparent);
+    --baza-helper-ui-color-primary-a70: color-mix(in srgb, var(--baza-helper-ui-color-primary) 70%, transparent);
+    --baza-helper-ui-color-secondary-a10: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 10%, transparent);
+    --baza-helper-ui-color-secondary-a50: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 50%, transparent);
+    --baza-helper-ui-color-secondary-a70: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 70%, transparent);
+    --baza-helper-ui-color-secondary-a90: color-mix(in srgb, var(--baza-helper-ui-color-secondary) 90%, transparent);
+    --baza-helper-ui-confirm-overlay: var(--baza-helper-ui-color-secondary-a70);
+    --baza-helper-ui-focus-shadow: 0 0 0 5px var(--baza-helper-color);
+    --baza-helper-ui-form-field-border-color: var(--baza-helper-ui-color-primary-a30);
+    --baza-helper-ui-scrollbar-track-color: var(--baza-helper-ui-color-primary-a10);
+    --baza-helper-ui-shadow: 0 0 10px 10px var(--baza-helper-ui-color-primary-a02);
+    --baza-helper-ui-switch-thumb: var(--baza-helper-ui-color-secondary);
+    --baza-helper-ui-switch-track: var(--baza-helper-ui-color-primary-a20);
+    --baza-helper-ui-color-dark: var(--baza-helper-color-dark);
+    --baza-helper-ui-shimmer-mid-1: var(--baza-helper-ui-color-primary-a05);
+    --baza-helper-ui-shimmer-mid-2: var(--baza-helper-ui-color-primary-a10);
+    --baza-helper-ui-shimmer-mid-3: var(--baza-helper-ui-color-primary-a05);
+}
+
+:where(:root) {
+    --baza-helper-ui-pending-color: #FFE050;
+}
+
+body.theme-dark,
+body.bbc-theme-dark,
+body.bbc-admin-dark {
+    --baza-helper-ui-select-arrow: var(--baza-helper-select-arrow-dark);
+}

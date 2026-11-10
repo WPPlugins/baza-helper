@@ -1,0 +1,65 @@
+$page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
+
+@mixin render {
+    #{$page} .clr-field {
+        --baza-helper-swatch-gap: var(--baza-helper-space-2);
+        --baza-helper-swatch-size: calc(var(--baza-helper-control-height) - var(--baza-helper-swatch-gap) * 2);
+        position: relative;
+        display: block;
+        inline-size: 100%;
+        max-inline-size: var(--baza-helper-ui-core-color-width);
+        block-size: var(--baza-helper-control-height);
+        margin: 0;
+
+        input.color-picker {
+            position: relative;
+            inset: auto;
+            inline-size: 100%;
+            block-size: 100%;
+            padding-block: 0;
+            padding-inline: calc(var(--baza-helper-swatch-gap) * 2 + var(--baza-helper-swatch-size)) var(--baza-helper-space-3);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        > button {
+            position: absolute;
+            inset-block: var(--baza-helper-swatch-gap);
+            inset-inline: var(--baza-helper-swatch-gap) auto;
+            inline-size: var(--baza-helper-swatch-size);
+            block-size: auto;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-radius-xs);
+            outline: 0;
+            box-shadow: none;
+            transform: none;
+            pointer-events: none;
+            background-color: var(--baza-helper-gray-0);
+            background-image: conic-gradient(var(--baza-helper-gray-100) 25%, transparent 0 50%, var(--baza-helper-gray-100) 0 75%, transparent 0);
+            background-size: var(--baza-helper-space-1-5) var(--baza-helper-space-1-5);
+
+            &::after {
+                box-shadow: none;
+            }
+
+            &:focus,
+            &:focus-visible {
+                outline: 0;
+                box-shadow: none;
+            }
+        }
+
+        &:has(input.color-picker:placeholder-shown) > button {
+            background-color: var(--baza-helper-gray-100);
+            background-image: linear-gradient(to top right, transparent calc(50% - var(--baza-helper-border-width) / 2), var(--baza-helper-gray-400) 50%, transparent calc(50% + var(--baza-helper-border-width) / 2));
+            background-size: auto;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+}

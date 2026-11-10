@@ -1,0 +1,713 @@
+// The look of the plugin's own parts inside WordPress screens (the same tokens as the media panels in _media-replace.scss): a hairline border, the large
+// radius, 13px text, the yellow accent with dark ink.
+:is(.baza-helper-tl, .baza-helper-tl-pop, .baza-helper-tl-cell, .baza-helper-tl-line, .baza-helper-tl-tools, .baza-helper-tl-pills) {
+    --bhc-accent: var(--baza-helper-brand-yellow, #ffe050);
+    --bhc-ink: var(--baza-helper-gray-900, #171717);
+    --bhc-line: var(--baza-helper-gray-200, #e6e6e6);
+    --bhc-soft: var(--baza-helper-gray-100, #f4f4f4);
+    --bhc-muted: var(--baza-helper-gray-600, #666);
+}
+
+// Translation links: the language chips of the list column, the manager (a popover on the lists, the editor sidebar, the classic box) and the
+// overview tab. Built from tokens with fallbacks, so the same file serves the admin pages and the block editor sidebar.
+
+.baza-helper-tl-cell,
+.baza-helper-tl-line .baza-helper-tl-cell {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 2px;
+}
+
+// The last column of a list: a small round chip for every language, in one row.
+.wp-list-table .column-baza_helper_tl {
+    inline-size: 220px;
+}
+
+.baza-helper-tl-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+}
+
+.baza-helper-tl-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    line-height: 1;
+}
+
+.baza-helper-tl-flag {
+    display: block;
+    inline-size: 20px;
+    block-size: 14px;
+    border-radius: 3px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .14);
+    transition: filter .15s ease, opacity .15s ease;
+}
+
+.baza-helper-tl-icon {
+    display: inline-flex;
+    flex: none;
+
+    svg {
+        inline-size: 14px;
+        block-size: 14px;
+    }
+}
+
+// A language in the list: its flag and, under it, a short bar that says what there is: dark = this post, green = a translation, amber = a draft.
+// A missing translation is a faded grey flag with no bar. With no flag the code of the language stands in its place.
+.baza-helper-tl-chip {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-inline-size: 24px;
+    block-size: 26px;
+    padding-inline: 2px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bhc-ink);
+    font-size: 10px;
+    text-decoration: none;
+    transition: background-color .15s ease, transform .15s ease;
+
+    &::after {
+        content: '';
+        inline-size: 12px;
+        block-size: 2px;
+        border-radius: 2px;
+        background: transparent;
+    }
+
+    &.has-flag .baza-helper-tl-code {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    &.is-linked::after {
+        background: var(--baza-helper-ui-color-success, #2f9e5f);
+    }
+
+    &.is-linked.is-draft::after {
+        background: var(--baza-helper-ui-color-warning, #e0a100);
+    }
+
+    &.is-current::after {
+        background: var(--bhc-ink);
+    }
+
+    &.is-linked:hover,
+    &.is-missing:hover {
+        background: rgba(0, 0, 0, .06);
+        color: var(--bhc-ink);
+    }
+
+    &.is-missing {
+        color: var(--bhc-muted);
+
+        .baza-helper-tl-flag {
+            opacity: .35;
+            filter: grayscale(1);
+        }
+
+        &:hover .baza-helper-tl-flag {
+            opacity: 1;
+            filter: none;
+        }
+    }
+
+    &.is-problem {
+        padding-inline: 5px;
+        color: var(--baza-helper-ui-color-warning, #e0a100);
+
+        &::after {
+            background: var(--baza-helper-ui-color-warning, #e0a100);
+        }
+    }
+}
+
+.baza-helper-tl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-block-size: 32px;
+    padding: 0 var(--baza-helper-space-3, 12px);
+    border: 1px solid var(--baza-helper-gray-300, #d0d0d0);
+    border-radius: var(--baza-helper-radius-sm, 5px);
+    background: #fff;
+    color: var(--bhc-ink);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+
+    &:hover:not(:disabled) {
+        border-color: var(--bhc-ink);
+        background: var(--baza-helper-gray-50, #fafafa);
+        color: var(--bhc-ink);
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+    }
+
+    &:disabled {
+        border-color: var(--bhc-line);
+        background: var(--bhc-soft);
+        color: var(--baza-helper-gray-400, #b0b0b0);
+        cursor: not-allowed;
+    }
+
+    &.is-icon {
+        inline-size: 32px;
+        padding: 0;
+    }
+
+    &.is-primary {
+        border-color: var(--bhc-accent);
+        background: var(--bhc-accent);
+        color: #111;
+        font-weight: 600;
+
+        &:hover:not(:disabled) {
+            background: color-mix(in srgb, var(--bhc-accent) 78%, #fff);
+            border-color: color-mix(in srgb, var(--bhc-accent) 78%, #fff);
+        }
+    }
+
+    &.is-danger:hover:not(:disabled) {
+        border-color: var(--baza-helper-ui-color-error, #e5484d);
+        background: color-mix(in srgb, var(--baza-helper-ui-color-error, #e5484d) 10%, #fff);
+        color: var(--baza-helper-ui-color-error, #e5484d);
+    }
+}
+
+.baza-helper-tl-manage {
+    flex: none;
+    inline-size: 28px;
+    min-block-size: 28px;
+    margin-inline-start: 4px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--bhc-muted);
+    opacity: .5;
+    transition: opacity .15s ease, background-color .15s ease, border-color .15s ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+        border-color: var(--baza-helper-gray-300, #d0d0d0);
+        background: #fff;
+        opacity: 1;
+    }
+}
+
+.wp-list-table tr:hover .baza-helper-tl-manage {
+    opacity: 1;
+}
+
+// ── The manager ─────────────────────────────────────────────────────────────
+
+.baza-helper-tl {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: var(--bhc-ink);
+    font-size: 13px;
+    transition: opacity .15s ease;
+
+    &.is-busy {
+        opacity: .55;
+        pointer-events: none;
+    }
+}
+
+.baza-helper-tl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.baza-helper-tl-count {
+    font-weight: 700;
+}
+
+.baza-helper-tl-plugin {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--bhc-soft);
+    color: var(--bhc-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.baza-helper-tl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.baza-helper-tl-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: var(--baza-helper-space-2, 8px) var(--baza-helper-space-3, 12px);
+    border: 1px solid var(--bhc-line);
+    border-radius: var(--baza-helper-radius-md, 8px);
+    background: #fff;
+
+    &.is-current {
+        border-color: var(--bhc-ink);
+        background: color-mix(in srgb, var(--bhc-accent) 14%, #fff);
+    }
+
+    &.is-missing {
+        border-style: dashed;
+        background: var(--baza-helper-gray-50, #fafafa);
+
+        // Two buttons need room: they go under the language, on the left.
+        .baza-helper-tl-actions {
+            grid-column: 1 / -1;
+            justify-content: flex-start;
+        }
+    }
+
+    .baza-helper-tl-lang {
+        font-size: 12px;
+    }
+
+    // "Unlink?" with its two buttons: under the title, on the whole width of the row.
+    &.is-asking .baza-helper-tl-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+.baza-helper-tl-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+}
+
+.baza-helper-tl-title {
+    overflow: hidden;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:is(a):hover {
+        text-decoration: underline;
+    }
+
+    &.is-muted {
+        color: var(--bhc-muted);
+        font-weight: 500;
+    }
+}
+
+.baza-helper-tl-meta {
+    color: var(--bhc-muted);
+    font-size: 11px;
+}
+
+.baza-helper-tl-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.baza-helper-tl-ask {
+    color: var(--baza-helper-ui-color-error, #e5484d);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.baza-helper-tl-find {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.baza-helper-tl .baza-helper-tl-search,
+.baza-helper-tl .baza-helper-tl-select,
+.baza-helper-tl-tools .baza-helper-tl-search,
+.baza-helper-tl-tools .baza-helper-tl-select {
+    appearance: none;
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: var(--baza-helper-control-height, 36px);
+    min-block-size: var(--baza-helper-control-height, 36px);
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--baza-helper-gray-300, #d0d0d0);
+    border-radius: var(--baza-helper-radius-sm, 5px);
+    background-color: #fff;
+    color: var(--bhc-ink);
+    font-size: 13px;
+    line-height: 1.2;
+    box-shadow: none;
+
+    &::placeholder {
+        color: var(--bhc-muted);
+    }
+
+    &:focus {
+        border-color: var(--bhc-ink);
+        outline: none;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--bhc-accent) 55%, transparent);
+    }
+}
+
+.baza-helper-tl .baza-helper-tl-select {
+    padding-inline-end: 28px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--bhc-muted) 50%), linear-gradient(135deg, var(--bhc-muted) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+}
+
+.baza-helper-tl-results {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-block-size: 220px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+}
+
+.baza-helper-tl-result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--bhc-line);
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color .15s ease;
+
+    &:hover {
+        border-color: var(--bhc-ink);
+    }
+}
+
+.baza-helper-tl-result-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+
+    strong {
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    small {
+        overflow: hidden;
+        color: var(--bhc-muted);
+        font-size: 11px;
+        line-height: 1.3;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    // Who the post is linked with now: a quiet amber note on one line.
+    .baza-helper-tl-warn {
+        color: var(--baza-helper-ui-color-warning, #e0a100);
+    }
+}
+
+.baza-helper-tl-empty,
+.baza-helper-tl-loading {
+    margin: 0;
+    padding: 6px 2px;
+    color: var(--bhc-muted);
+}
+
+.baza-helper-tl-problem {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--baza-helper-ui-color-warning, #e0a100);
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--baza-helper-ui-color-warning, #e0a100) 14%, #fff);
+    color: #5c4300;
+
+    .baza-helper-tl-icon svg {
+        inline-size: 18px;
+        block-size: 18px;
+    }
+}
+
+.baza-helper-tl-problem-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.baza-helper-tl-problem-line {
+    display: flex;
+    gap: 6px;
+    margin-block-start: 4px;
+}
+
+.baza-helper-tl-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.baza-helper-tl-tip {
+    margin: 0;
+    color: var(--bhc-muted);
+    font-size: 11px;
+}
+
+// The sidebar and the classic box are narrow: the row stacks its actions under the title.
+.baza-helper-tl-panel .baza-helper-tl-row,
+.baza-helper-tl-box .baza-helper-tl-row {
+    grid-template-columns: 50px minmax(0, 1fr);
+
+    .baza-helper-tl-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+// ── The popover on the lists ────────────────────────────────────────────────
+
+.baza-helper-tl-pop {
+    position: absolute;
+    z-index: calc(var(--baza-helper-layer-toast, 100002) - 1); // under the tooltip and the toast, over the admin bar
+    border: 1px solid var(--bhc-line);
+    border-radius: var(--baza-helper-radius-lg, 12px);
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14);
+    font-size: 13px;
+    line-height: 1.4;
+    overflow: auto;
+    overscroll-behavior: contain;
+    animation: baza-helper-tl-in .15s ease-out;
+}
+
+.baza-helper-tl-pop-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--baza-helper-space-3, 12px) var(--baza-helper-space-3, 12px) 0 var(--baza-helper-space-4, 16px);
+
+    // The caption of the card, like "Compress" over the cards of the media panel.
+    strong {
+        color: var(--bhc-muted);
+        font-size: 13px;
+        font-weight: 500;
+    }
+}
+
+.baza-helper-tl-pop-body {
+    padding: var(--baza-helper-space-3, 12px) var(--baza-helper-space-4, 16px) var(--baza-helper-space-4, 16px);
+}
+
+@keyframes baza-helper-tl-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+// ── The overview tab ────────────────────────────────────────────────────────
+
+.baza-helper-tl-tools {
+    display: flex;
+    gap: 8px;
+    margin-block-end: 12px;
+
+    .baza-helper-tl-select {
+        inline-size: auto;
+        min-inline-size: 180px;
+    }
+
+    .baza-helper-tl-search {
+        flex: 1;
+        max-inline-size: 360px;
+    }
+}
+
+.baza-helper-tl-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-block-end: 12px;
+}
+
+.baza-helper-tl-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--baza-helper-gray-300, #d0d0d0);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--bhc-ink);
+    font-size: 12px;
+    cursor: pointer;
+
+    b {
+        padding: 1px 7px;
+        border-radius: 999px;
+        background: var(--bhc-soft);
+        font-size: 11px;
+    }
+
+    &.is-on {
+        border-color: var(--bhc-ink);
+        background: var(--bhc-ink);
+        color: #fff;
+
+        b {
+            background: var(--bhc-accent);
+            color: var(--bhc-ink);
+        }
+    }
+}
+
+.baza-helper-tl-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: opacity .15s ease;
+
+    &.is-busy {
+        opacity: .5;
+    }
+}
+
+.baza-helper-tl-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 14px;
+    border: 1px solid var(--bhc-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.baza-helper-tl-line-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-inline-size: 0;
+
+    small {
+        color: var(--bhc-muted);
+    }
+}
+
+.baza-helper-tl-line-title {
+    overflow: hidden;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.baza-helper-tl-limit {
+    display: block;
+    margin-block-start: 8px;
+    color: var(--bhc-muted);
+}
+
+// Links inside the panels keep the text colour in every state: no blue of WordPress on hover, focus or after a visit.
+.baza-helper-tl,
+.baza-helper-tl-pop,
+.baza-helper-tl-cell,
+.baza-helper-tl-line {
+    a:not(.baza-helper-tl-btn.is-primary),
+    a:not(.baza-helper-tl-btn.is-primary):visited,
+    a:not(.baza-helper-tl-btn.is-primary):hover,
+    a:not(.baza-helper-tl-btn.is-primary):focus,
+    a:not(.baza-helper-tl-btn.is-primary):active {
+        color: inherit;
+    }
+
+    a.baza-helper-tl-title:hover,
+    a.baza-helper-tl-line-title:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+    }
+
+    a.baza-helper-tl-btn.is-primary,
+    a.baza-helper-tl-btn.is-primary:visited,
+    a.baza-helper-tl-btn.is-primary:hover,
+    a.baza-helper-tl-btn.is-primary:focus {
+        color: var(--bhc-ink);
+    }
+}
+
+// The repair row of the overview tab: the button, what it does and the result of the last run on one tidy line (stacked on a phone).
+.baza-helper-tl-repair {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 16px;
+
+	.description {
+		flex: 1 1 260px;
+		margin: 0;
+	}
+
+	.baza-helper-tl-repair-result {
+		flex-basis: 100%;
+		margin: 0;
+		font-weight: 600;
+
+		&:empty,
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.bbc-button {
+			width: 100%;
+			justify-content: center;
+		}
+	}
+}

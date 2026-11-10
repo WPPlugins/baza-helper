@@ -1,0 +1,1290 @@
+@mixin render {
+    .baza-helper-wrap {
+
+        code[data-empty]:empty {
+            padding: 0;
+            background: none;
+            color: var(--baza-helper-ui-core-muted);
+            font-family: inherit;
+            font-size: var(--baza-helper-ui-font-size-s);
+
+            &::before {
+                content: attr(data-empty);
+            }
+        }
+
+        .baza-helper-copy-line {
+            margin: 0;
+        }
+
+        // A block of text with a copy icon in its corner: the icon shows when the block is pointed at, and always on a touch screen and on a
+        // narrow one (there is no pointer to bring it up). Markup: <div class="baza-helper-codebox"> text <button class="baza-helper-codebox-copy">.
+        .baza-helper-codebox {
+            position: relative;
+            min-inline-size: 0;
+
+            > textarea,
+            > pre,
+            > code {
+                box-sizing: border-box;
+                inline-size: 100%;
+                // !important: the field rules of the plugin cap a textarea's width and set its own padding with a stronger selector.
+                max-inline-size: none !important;
+                padding-inline-end: var(--baza-helper-space-10, 48px) !important;
+            }
+
+            > code {
+                display: block;
+            }
+        }
+
+        .baza-helper-codebox-copy {
+            position: absolute;
+            inset-block-start: var(--baza-helper-space-2);
+            inset-inline-end: var(--baza-helper-space-2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            inline-size: 30px;
+            block-size: 30px;
+            margin: 0;
+            padding: 0;
+            border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+            border-radius: var(--baza-helper-radius-sm);
+            background: var(--baza-helper-raised);
+            color: var(--baza-helper-ui-core-text);
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity .15s ease, background-color .15s ease;
+
+            svg {
+                inline-size: 16px;
+                block-size: 16px;
+            }
+
+            &:hover,
+            &:focus-visible {
+                background: var(--baza-helper-hover);
+            }
+        }
+
+        .baza-helper-codebox:has(> code) .baza-helper-codebox-copy {
+            inset-block-start: 50%;
+            transform: translateY(-50%);
+        }
+
+        .baza-helper-codebox:hover .baza-helper-codebox-copy,
+        .baza-helper-codebox:focus-within .baza-helper-codebox-copy,
+        .baza-helper-codebox-copy:focus-visible {
+            opacity: 1;
+        }
+
+        @media (hover: none), (max-width: 782px) {
+            .baza-helper-codebox-copy {
+                opacity: 1;
+            }
+        }
+
+        .baza-helper-copy-code {
+            display: inline-block;
+            max-inline-size: 100%;
+            cursor: pointer;
+            overflow-wrap: anywhere;
+            transition: background-color var(--baza-helper-duration) ease, color var(--baza-helper-duration) ease;
+
+            &:hover,
+            &:focus-visible {
+                background: var(--baza-helper-accent, var(--baza-helper-brand-yellow));
+                color: var(--baza-helper-accent-ink, var(--baza-helper-gray-900));
+                outline: none;
+            }
+        }
+
+        .baza-helper-note {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--baza-helper-space-2);
+            margin: 0;
+            font-size: var(--baza-helper-ui-font-size-s);
+            line-height: 1.5;
+            color: var(--baza-helper-ui-core-muted);
+            overflow-wrap: anywhere;
+
+            &::before {
+                content: '';
+                flex: 0 0 var(--baza-helper-space-4);
+                inline-size: var(--baza-helper-space-4);
+                block-size: var(--baza-helper-space-4);
+                margin-block-start: var(--baza-helper-space-0-5);
+                background: currentColor;
+                -webkit-mask: var(--baza-helper-note-icon) center / contain no-repeat;
+                mask: var(--baza-helper-note-icon) center / contain no-repeat;
+            }
+
+            --baza-helper-note-icon: var(--baza-helper-icon-info);
+
+            code {
+                white-space: normal;
+            }
+        }
+
+        .baza-helper-note--baza-helper-note-warn {
+            color: var(--baza-helper-ui-color-ending-soon, var(--baza-helper-ui-color-warning));
+            --baza-helper-note-icon: var(--baza-helper-icon-warning);
+        }
+
+        .baza-helper-notes {
+            display: grid;
+            gap: var(--baza-helper-space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .baza-helper-status {
+            display: grid;
+            gap: var(--baza-helper-space-2);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+
+            >li {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                gap: var(--baza-helper-space-3);
+                align-items: start;
+                margin: 0;
+                padding: var(--baza-helper-space-2) 0;
+                border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-line, var(--baza-helper-ui-core-border));
+
+                &:last-child {
+                    border-block-end: 0;
+                }
+            }
+
+            >li[data-state='on']>.baza-helper-status__badge {
+                background: var(--baza-helper-badge-on-bg, var(--baza-helper-accent, var(--baza-helper-brand-yellow)));
+                color: var(--baza-helper-badge-on-ink, var(--baza-helper-accent-ink, var(--baza-helper-gray-900)));
+            }
+        }
+
+        .baza-helper-status__badge {
+            min-inline-size: var(--baza-helper-space-9);
+            padding: var(--baza-helper-space-0-5) var(--baza-helper-space-2);
+            border-radius: var(--baza-helper-radius-pill);
+            font-size: var(--baza-helper-ui-font-size-xs);
+            font-weight: 600;
+            text-align: center;
+            background: var(--baza-helper-ui-core-border);
+            color: var(--baza-helper-ui-core-muted);
+        }
+
+        .baza-helper-status__text {
+            display: grid;
+            gap: var(--baza-helper-space-0-5);
+            min-width: 0;
+
+            strong {
+                font-size: var(--baza-helper-ui-font-size-s);
+            }
+
+            small {
+                font-size: var(--baza-helper-ui-font-size-xs);
+                color: var(--baza-helper-ui-core-muted);
+                line-height: 1.45;
+            }
+        }
+
+        .baza-helper-status__link {
+            font-size: var(--baza-helper-ui-font-size-s);
+            white-space: nowrap;
+        }
+    }
+}
+
+// Content Review, "Stored data": one row per kind of record, the numbers on the left and the buttons on the right (under each other on a phone).
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-cr-stored-list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px 16px;
+		margin: 0;
+		padding: 12px 14px;
+		border: 1px solid var(--baza-helper-ui-core-border);
+		border-radius: var(--baza-helper-ui-core-radius);
+
+		> span:first-child {
+			display: grid;
+			gap: 2px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		li .bbc-button {
+			width: 100%;
+			justify-content: center;
+		}
+
+		li .baza-helper-cr-actions {
+			display: grid;
+			width: 100%;
+		}
+	}
+}
+
+// A field of the landing tools (cookie banner, analytics, SEO ...) never has a line under it: some had one (the generic field rule) and the last
+// of a group did not, so the same screen was ruled in one place and bare in the next. Spacing comes from the grid gap.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-landing-admin-field.baza-helper-field {
+	border-block-end: 0;
+}
+
+// Scripts and styles left out: the rules as a list, one row per file and place, and the form that adds one.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-el__rulebox {
+	display: grid;
+	gap: 12px;
+	margin-block-start: 20px;
+
+	h4,
+	p {
+		margin: 0;
+	}
+
+	.baza-helper-el__rulelist {
+		display: grid;
+		gap: 8px;
+	}
+
+	.baza-helper-el__rule {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 16px;
+		padding: 10px 14px;
+		border: 1px solid var(--baza-helper-ui-core-border);
+		border-radius: var(--baza-helper-ui-core-radius);
+
+		code {
+			flex: 1 1 200px;
+			min-inline-size: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.baza-helper-el__where {
+			flex: 1 1 200px;
+			color: var(--baza-helper-ui-core-muted);
+		}
+	}
+
+	.baza-helper-el__add {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 12px;
+
+		label {
+			display: grid;
+			gap: 4px;
+			flex: 1 1 180px;
+			font-weight: 600;
+
+			&[hidden] {
+				display: none;
+			}
+		}
+
+		input,
+		select {
+			inline-size: 100%;
+			max-inline-size: none;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.baza-helper-el__add .bbc-button,
+		.baza-helper-el__rule .bbc-button {
+			inline-size: 100%;
+			justify-content: center;
+		}
+	}
+}
+
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-el__text {
+	margin-block-start: 16px;
+
+	summary {
+		cursor: pointer;
+		font-weight: 600;
+	}
+}
+
+// The menu as a drop-down (below 992 px): the group headings are labels, they do not fold.
+@media (max-width: 991px) {
+	body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-inner-tabs-group {
+		cursor: default;
+		pointer-events: none;
+
+		.baza-helper-inner-tabs-chevron {
+			opacity: 0.45;
+		}
+	}
+}
+
+// The password of a new assistant user, shown once.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-cr-secret {
+	display: flex;
+	flex-direction: column;
+	gap: var(--baza-helper-space-4);
+	padding: 12px 14px;
+	border: 1px dashed var(--baza-helper-ui-core-border);
+	border-radius: var(--baza-helper-ui-core-radius);
+
+	code {
+		overflow-wrap: anywhere;
+		user-select: all;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// A table that sorts by its headings (assets/js/admin/table-sort.js): the heading is a button with a small pair of arrows, the one of the active
+// direction is dark and the other fades; no sort shows both light.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui table.baza-helper-sortable th.baza-helper-sortable-head,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui table.baza-helper-cr-table th.baza-helper-sortable-head {
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--baza-helper-ui-core-text);
+	}
+
+	.baza-helper-sort-icon {
+		display: inline-flex;
+		margin-inline-start: 6px;
+		vertical-align: -2px;
+		color: var(--baza-helper-ui-core-muted);
+
+		svg {
+			display: block;
+		}
+
+		path {
+			opacity: 0.35;
+			transition: opacity 0.12s ease;
+		}
+	}
+
+	&[aria-sort='ascending'] .baza-helper-sort-icon,
+	&[aria-sort='descending'] .baza-helper-sort-icon {
+		color: var(--baza-helper-ui-core-text);
+	}
+
+	&[aria-sort='ascending'] .baza-helper-sort-icon .up,
+	&[aria-sort='descending'] .baza-helper-sort-icon .down {
+		opacity: 1;
+	}
+}
+
+// Search Insights: every row of buttons looks the same wherever it stands (in a card or inside a field row): the same gap above, the main action
+// first and filled, the others plain, and on a phone one button per line over the full width.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-si-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-block-start: 12px;
+
+	&:first-child {
+		margin-block-start: 0;
+	}
+
+	.bbc-button {
+		min-block-size: var(--baza-helper-control-height);
+	}
+
+	@media (max-width: 600px) {
+		.bbc-button {
+			flex: 1 1 100%;
+			justify-content: center;
+		}
+	}
+}
+
+// Antivirus: the header with the scan buttons and the progress bar, the findings table with a severity mark, the log.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus {
+	// The cards of the tab stand in one column with the same gap as the cards of the other tools (.baza-helper-site-tools).
+	display: grid;
+	gap: var(--baza-helper-space-5);
+	// The size of the tab, not of the screen, decides the layout of the top card and of the tables below.
+	container-type: inline-size;
+
+	.baza-helper-av-buttons,
+	.baza-helper-av-row-actions,
+	.baza-helper-av-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	// The buttons of a row stand against the right edge and in the middle of the row's height, however tall the row is.
+	.baza-helper-av-row-actions {
+		justify-content: flex-end;
+	}
+
+	.baza-helper-av-table td:has(> .baza-helper-av-row-actions) {
+		vertical-align: middle;
+	}
+
+	// The top card: a dark panel with the shield, the state in words, four figures and the scan buttons. The shield says the state:
+	// still (waiting), yellow glow with a check (clean), red with a mark (something found), a turning arc and a slow pulse (scanning).
+	.baza-helper-av-hero {
+		--av-accent: #ffe050;
+		position: relative;
+		overflow: hidden;
+		// The model on the left, the information on the right; on a narrow tab (a phone, a narrow column) one under the other.
+		display: grid;
+		grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+		align-items: center;
+		gap: 24px 36px;
+		padding: 28px 32px;
+		color: #f4f4f1;
+		border-color: rgba(255, 224, 80, 0.22);
+		background:
+			radial-gradient(90% 140% at 0% 0%, rgba(255, 224, 80, 0.16) 0%, rgba(255, 224, 80, 0) 55%),
+			linear-gradient(135deg, #1d1d1b 0%, #101010 100%);
+
+		&[data-state='bad'] {
+			--av-accent: #ff6b5e;
+			border-color: rgba(255, 107, 94, 0.35);
+			background:
+				radial-gradient(90% 140% at 0% 0%, rgba(255, 107, 94, 0.2) 0%, rgba(255, 107, 94, 0) 55%),
+				linear-gradient(135deg, #231716 0%, #101010 100%);
+		}
+
+		h3 {
+			color: #fff;
+			font-size: 22px;
+			line-height: 1.2;
+			margin: 0;
+		}
+
+		.bbc-button:not(.bbc-button-primary) {
+			background: rgba(255, 255, 255, 0.08);
+			border-color: rgba(255, 255, 255, 0.2);
+			color: #fff;
+
+			&:hover:not(:disabled) {
+				background: rgba(255, 255, 255, 0.16);
+			}
+		}
+	}
+
+	.baza-helper-av-sub {
+		margin: 6px 0 0;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: var(--baza-helper-ui-font-size-s);
+	}
+
+	// The model: rings, a sweep that turns while the scan runs, the shield in the middle and a red point for every finding.
+	.baza-helper-av-radar {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: min(100%, 280px);
+		aspect-ratio: 1;
+		margin-inline: auto;
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--av-accent) 14%, transparent) 0%, transparent 62%);
+
+		.av-radar-rings {
+			position: absolute;
+			inset: 0;
+			border-radius: 50%;
+			background: radial-gradient(circle, transparent 0 24%, color-mix(in srgb, var(--av-accent) 28%, transparent) 24.4% 24.9%, transparent 25.3% 49%, color-mix(in srgb, var(--av-accent) 22%, transparent) 49.4% 49.9%, transparent 50.3% 74%, color-mix(in srgb, var(--av-accent) 16%, transparent) 74.4% 74.9%, transparent 75.3% 99%, color-mix(in srgb, var(--av-accent) 34%, transparent) 99.3% 100%);
+		}
+
+		.av-radar-sweep {
+			position: absolute;
+			inset: 0;
+			border-radius: 50%;
+			opacity: 0;
+			background: conic-gradient(from 0deg, transparent 0deg 250deg, color-mix(in srgb, var(--av-accent) 55%, transparent) 360deg);
+			-webkit-mask: radial-gradient(circle, transparent 0 8%, #000 9%);
+			mask: radial-gradient(circle, transparent 0 8%, #000 9%);
+		}
+
+		.av-radar-blips {
+			position: absolute;
+			inset: 0;
+
+			i {
+				position: absolute;
+				// Placed by an angle (--a) and a share of the radius (--r), worked out here from the polar point.
+				inset-inline-start: calc(50% + cos(var(--a)) * var(--r) * 0.5);
+				inset-block-start: calc(50% + sin(var(--a)) * var(--r) * 0.5);
+				inline-size: 10px;
+				block-size: 10px;
+				margin: -5px 0 0 -5px;
+				border-radius: 50%;
+				background: #ff6b5e;
+				box-shadow: 0 0 0 4px rgba(255, 107, 94, 0.25), 0 0 14px #ff6b5e;
+				animation: baza-helper-av-blip 2s ease-in-out infinite;
+			}
+
+			i:nth-child(2n) {
+				animation-delay: 0.6s;
+			}
+
+			i:nth-child(3n) {
+				animation-delay: 1.1s;
+			}
+		}
+	}
+
+	.baza-helper-av-hero[data-state='scan'] .av-radar-sweep {
+		opacity: 1;
+		animation: baza-helper-av-turn 2.2s linear infinite;
+	}
+
+	.baza-helper-av-hero[data-state='scan'] .av-radar-blips {
+		opacity: 0.25;
+	}
+
+	@keyframes baza-helper-av-blip {
+		50% {
+			transform: scale(1.5);
+			opacity: 0.7;
+		}
+	}
+
+	.baza-helper-av-hero-info {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		min-inline-size: 0;
+
+		> * {
+			margin: 0;
+		}
+
+		.baza-helper-av-stats,
+		.baza-helper-av-progress {
+			inline-size: 100%;
+		}
+
+		h3 {
+			font-size: 30px;
+			line-height: 1.15;
+		}
+	}
+
+	.baza-helper-av-shield {
+		position: relative;
+		display: grid;
+		place-items: center;
+		flex: 0 0 auto;
+		inline-size: 96px;
+		block-size: 96px;
+		color: var(--av-accent);
+
+		svg {
+			inline-size: 72px;
+			block-size: 72px;
+			position: relative;
+			z-index: 1;
+			filter: drop-shadow(0 0 10px color-mix(in srgb, var(--av-accent) 55%, transparent));
+		}
+
+		.av-shield-body {
+			fill: color-mix(in srgb, var(--av-accent) 12%, transparent);
+		}
+
+		.av-shield-mark {
+			opacity: 0;
+			transform-origin: 32px 32px;
+		}
+	}
+
+	.baza-helper-av-ring {
+		position: absolute;
+		inset: 6px;
+		border-radius: 50%;
+		border: 1px solid color-mix(in srgb, var(--av-accent) 40%, transparent);
+		opacity: 0;
+
+		&.is-second {
+			inset: 0;
+		}
+	}
+
+	.baza-helper-av-hero[data-state='ok'] .av-mark-ok,
+	.baza-helper-av-hero[data-state='bad'] .av-mark-bad,
+	.baza-helper-av-hero[data-state='scan'] .av-mark-scan {
+		opacity: 1;
+	}
+
+	.baza-helper-av-hero[data-state='idle'] .av-shield-body {
+		stroke-dasharray: 3 5;
+	}
+
+	.baza-helper-av-hero[data-state='scan'] .av-mark-scan {
+		animation: baza-helper-av-turn 1.1s linear infinite;
+	}
+
+	.baza-helper-av-hero[data-state='scan'] .baza-helper-av-ring,
+	.baza-helper-av-hero[data-state='ok'] .baza-helper-av-ring {
+		animation: baza-helper-av-pulse 2.6s ease-out infinite;
+	}
+
+	.baza-helper-av-hero[data-state='scan'] .baza-helper-av-ring.is-second,
+	.baza-helper-av-hero[data-state='ok'] .baza-helper-av-ring.is-second {
+		animation-delay: 1.3s;
+	}
+
+	@keyframes baza-helper-av-turn {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	@keyframes baza-helper-av-pulse {
+		0% {
+			opacity: 0.7;
+			transform: scale(0.8);
+		}
+
+		100% {
+			opacity: 0;
+			transform: scale(1.25);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.baza-helper-av-hero .baza-helper-av-ring,
+		.baza-helper-av-hero .av-mark-scan {
+			animation: none;
+		}
+	}
+
+	// A narrow tab: the model above (smaller), the figures two by two, the buttons across the whole width.
+	@container (max-width: 720px) {
+		.baza-helper-av-hero {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 22px 18px;
+			gap: 18px;
+		}
+
+		.baza-helper-av-radar {
+			inline-size: min(100%, 200px);
+		}
+
+		.baza-helper-av-hero-info {
+			align-items: stretch;
+			text-align: center;
+
+			h3 {
+				font-size: 24px;
+			}
+		}
+
+		.baza-helper-av-stats {
+			text-align: start;
+		}
+
+		.baza-helper-av-stat,
+		.baza-helper-av-stat[data-stat='last'] {
+			flex-basis: calc(50% - 10px);
+		}
+
+		.baza-helper-av-buttons {
+			flex-direction: column;
+			align-items: stretch;
+
+			.bbc-button {
+				inline-size: 100%;
+				justify-content: center;
+				min-block-size: 44px;
+			}
+		}
+	}
+
+	.baza-helper-av-progress {
+		block-size: 6px;
+		border-radius: 3px;
+		background: rgba(255, 255, 255, 0.14);
+		overflow: hidden;
+
+		span {
+			display: block;
+			block-size: 100%;
+			inline-size: 0;
+			background: linear-gradient(90deg, var(--av-accent), #fff3b3, var(--av-accent));
+			background-size: 200% 100%;
+			animation: baza-helper-av-shine 1.6s linear infinite;
+			transition: inline-size 0.25s ease;
+		}
+	}
+
+	@keyframes baza-helper-av-shine {
+		to {
+			background-position: -200% 0;
+		}
+	}
+
+	.baza-helper-av-phase {
+		margin: 0;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: var(--baza-helper-ui-font-size-s);
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	// The figures share the row evenly; when they do not all fit, the last row stretches over the whole width (no lonely tile in a corner).
+	.baza-helper-av-stats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 0;
+	}
+
+	.baza-helper-av-stat {
+		flex: 1 1 118px;
+		min-inline-size: 0;
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		gap: 2px;
+		padding: 12px;
+		border-radius: var(--baza-helper-ui-core-radius);
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(255, 255, 255, 0.1);
+
+		dd {
+			margin: 0;
+			color: #fff;
+			font-size: 26px;
+			font-weight: 600;
+			line-height: 1.2;
+		}
+
+		dt {
+			color: rgba(255, 255, 255, 0.6);
+			font-size: var(--baza-helper-ui-font-size-caption);
+			line-height: 1.2;
+		}
+
+		// "5 minutes ago": the number is big, the words after it are a label; a date is one small line.
+		dd {
+			display: flex;
+			align-items: baseline;
+			gap: 5px;
+			white-space: nowrap;
+		}
+
+		dd .baza-helper-av-unit {
+			margin: 0;
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 11px;
+			font-weight: 500;
+			letter-spacing: 0;
+		}
+
+		dd.is-text {
+			font-size: 16px;
+			line-height: 1.5;
+		}
+	}
+
+	.baza-helper-av-note {
+		margin: 0;
+		color: rgba(255, 255, 255, 0.55);
+		font-size: var(--baza-helper-ui-font-size-caption);
+	}
+
+	.baza-helper-av-table {
+		inline-size: 100%;
+		table-layout: fixed;
+		border-collapse: collapse;
+		font-size: var(--baza-helper-ui-font-size-s);
+
+		th,
+		td {
+			padding: 10px 12px;
+			text-align: start;
+			vertical-align: top;
+			border-block-end: 1px solid var(--baza-helper-ui-core-border);
+		}
+
+		th {
+			color: var(--baza-helper-ui-core-muted);
+			font-weight: 500;
+		}
+
+		td small {
+			display: block;
+			color: var(--baza-helper-ui-core-muted);
+		}
+
+		code {
+			word-break: break-all;
+		}
+
+		.av-threat {
+			inline-size: 24%;
+		}
+
+		.av-file {
+			inline-size: 48%;
+		}
+
+		.av-when {
+			inline-size: 13%;
+		}
+
+		.av-act {
+			inline-size: 132px;
+		}
+
+		td {
+			overflow-wrap: anywhere;
+		}
+
+		tr[data-severity='high'] .baza-helper-av-sev {
+			background: #b32d2e;
+			color: #fff;
+		}
+
+		tr[data-severity='medium'] .baza-helper-av-sev {
+			background: #ffe050;
+			color: #111;
+		}
+
+		tr[data-severity='low'] .baza-helper-av-sev {
+			background: var(--baza-helper-ui-core-border);
+			color: var(--baza-helper-ui-core-text);
+		}
+	}
+
+	.baza-helper-av-sev {
+		display: inline-block;
+		margin-inline-end: 8px;
+		padding: 1px 8px;
+		border-radius: 10px;
+		font-size: var(--baza-helper-ui-font-size-xs);
+		font-weight: 600;
+	}
+
+	// Square icon buttons: the name is the tooltip.
+	.baza-helper-av-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 34px;
+		min-inline-size: 34px;
+		block-size: 34px;
+		min-block-size: 34px;
+		padding: 0;
+	}
+
+	.baza-helper-av-snippet {
+		margin: 6px 0 0;
+		padding: 6px 8px;
+		max-inline-size: 100%;
+		max-block-size: 58px;
+		overflow: auto;
+		white-space: pre-wrap;
+		word-break: break-all;
+		border-radius: var(--baza-helper-ui-core-radius);
+		background: var(--baza-helper-ui-core-border);
+		font-size: 11px;
+	}
+
+	.baza-helper-av-log {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			gap: 12px;
+			padding: 6px 0;
+			border-block-end: 1px solid var(--baza-helper-ui-core-border);
+		}
+
+		time {
+			flex: 0 0 auto;
+			color: var(--baza-helper-ui-core-muted);
+		}
+
+		li[data-type='block'] span,
+		li[data-type='watch'] span,
+		li[data-type='admin'] span {
+			color: var(--baza-helper-danger, #b32d2e);
+		}
+	}
+}
+
+// One responsive look for the tables of the admin. table-responsive.js adds the class and the column names (data-label) to the tables it knows.
+// Wide screen: the table as it is, the last column of buttons on the right. Narrow screen (a phone, or a tool in a narrow column): every row is a
+// card, each value with the name of its column in front of it; a table with the class "no-stack" keeps its columns and scrolls sideways.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui table.baza-helper-table {
+	max-inline-size: 100%;
+
+	td:last-child:has(> .baza-helper-av-row-actions, > .baza-helper-rd-row-actions, > .baza-helper-cr-row-actions) {
+		text-align: end;
+	}
+
+	// The heading row stays in view under the admin bar while a long table scrolls (a table inside a box that scrolls sideways keeps its own heading).
+	@media (min-width: 783px) {
+		thead th {
+			position: sticky;
+			top: var(--wp-admin--admin-bar--height, 32px);
+			z-index: 3;
+			background: var(--baza-helper-ui-core-surface, #fff);
+		}
+
+	}
+
+	@media (max-width: 782px) {
+		&:not(.no-stack) {
+			display: block;
+			inline-size: 100%;
+			overflow: visible;
+
+			thead {
+				display: none;
+			}
+
+			tbody,
+			tr,
+			td,
+			th {
+				display: block;
+				inline-size: auto;
+				max-inline-size: none;
+				box-sizing: border-box;
+			}
+
+			tr {
+				margin-block-end: var(--baza-helper-space-3);
+				padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+				border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+				border-radius: var(--baza-helper-ui-core-radius);
+			}
+
+			td,
+			th {
+				display: grid;
+				grid-template-columns: minmax(84px, 34%) minmax(0, 1fr);
+				gap: var(--baza-helper-space-2);
+				padding: var(--baza-helper-space-1-5, 6px) 0;
+				border: 0;
+				text-align: start;
+				white-space: normal;
+				overflow-wrap: anywhere;
+
+				&::before {
+					content: attr(data-label);
+					color: var(--baza-helper-ui-core-muted);
+					font-weight: 600;
+					font-size: var(--baza-helper-ui-font-size-caption);
+				}
+
+				// A cell without a column name (a checkbox, a row of buttons) takes the whole width.
+				&[data-label='']::before {
+					content: none;
+				}
+
+				&[data-label=''] {
+					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+
+			td.is-num {
+				text-align: start;
+			}
+
+			td:last-child {
+				text-align: start;
+			}
+
+			.baza-helper-av-row-actions,
+			.baza-helper-rd-row-actions,
+			.baza-helper-cr-row-actions {
+				justify-content: flex-start;
+			}
+		}
+	}
+}
+
+
+// The row actions of a table stay at the right edge while the table scrolls sideways (the class is put by theme-shell.js on the last cells of a table
+// whose last column holds buttons or links). The cell is aligned to the end, so the buttons sit at the right edge, and it has no hover colour of its own:
+// a colour on this one cell only would show as a grey block beside a white row.
+.baza-helper-wrap table {
+	th.is-sticky-end,
+	td.is-sticky-end {
+		position: sticky;
+		inset-inline-end: 0;
+		z-index: 2;
+		background-color: var(--baza-helper-raised, #fff) !important;
+		box-shadow: none;
+		text-align: end;
+		white-space: nowrap;
+
+		// A cell that keeps its buttons in a flex box (the row actions of a list) pushes them to the end as well.
+		> [class*='actions'],
+		> .baza-helper-actions {
+			justify-content: flex-end;
+		}
+	}
+}
+
+// Inside a box that scrolls sideways (the Search Insights tables) "sticky" is relative to that box, not to the window: the heading would be pushed down by the
+// height of the admin bar. There it stays where it is.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui :is(.baza-helper-si-scroll, .baza-helper-cr-scroll, .baza-helper-rd-scroll) table.baza-helper-table thead th {
+	position: static;
+}
+
+// The changes of the llms.txt list: one compact line for each (the page, what changed, the path, Accept), in a box that scrolls when there are many.
+.baza-helper-wrap .baza-helper-llms-changes {
+	display: grid;
+	max-block-size: 22rem;
+	margin: var(--baza-helper-space-3) var(--baza-helper-space-0);
+	padding: var(--baza-helper-space-0);
+	overflow-y: auto;
+	list-style: none;
+	border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+	border-radius: var(--baza-helper-ui-core-radius);
+	font-size: var(--baza-helper-ui-font-size-s);
+
+	li {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(7rem, 1fr) minmax(0, 2fr) auto;
+		align-items: center;
+		gap: var(--baza-helper-space-1) var(--baza-helper-space-4);
+		margin: var(--baza-helper-space-0);
+		padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+		border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+
+		&:first-child {
+			border-block-start: 0;
+		}
+	}
+
+	.baza-helper-llms-changes__title {
+		overflow: hidden;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.baza-helper-llms-changes__kind {
+		color: var(--baza-helper-ui-core-muted);
+	}
+
+	.baza-helper-llms-changes__path {
+		overflow: hidden;
+		background: none;
+		color: var(--baza-helper-ui-core-muted);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.bbc-button {
+		min-block-size: 0;
+		padding: var(--baza-helper-space-1) var(--baza-helper-space-3);
+	}
+
+	@media (max-width: 782px) {
+		li {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.baza-helper-llms-changes__kind,
+		.baza-helper-llms-changes__path {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+
+// The entries table of the llms.txt tool: air between the cells, and a long address wraps inside its column instead of touching the next one.
+@media (min-width: 783px) {
+    body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui table.baza-helper-llms-table {
+        th,
+        td {
+            padding: 10px 14px;
+            vertical-align: middle;
+        }
+
+        td:first-child,
+        th:first-child {
+            padding-inline-start: 0;
+            max-inline-size: 420px;
+            overflow-wrap: anywhere;
+        }
+
+        td:last-child,
+        th:last-child {
+            padding-inline-end: 0;
+        }
+    }
+}
+
+// Menu studio, the content of a mega panel: the blocks (text, image, links, halls) in the label-above-field form of the rest of the item panel. The
+// settings-row form `.baza-helper-field` (label on the left, field on the right) is not used here.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-menu-block {
+	.baza-helper-acc-body {
+		display: grid;
+		gap: var(--baza-helper-space-4);
+	}
+
+	// A picture with its buttons.
+	.baza-helper-menu-image-pick {
+		display: flex;
+		align-items: flex-end;
+		flex-wrap: wrap;
+		gap: var(--baza-helper-space-3);
+	}
+
+	.baza-helper-menu-block-image-preview {
+		display: block;
+		inline-size: 160px;
+		max-inline-size: 100%;
+		margin: 0;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+		border-radius: var(--baza-helper-ui-core-radius);
+	}
+
+	.baza-helper-menu-image-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--baza-helper-space-2);
+	}
+
+	// The fields of a block, one under the other (the alternative text and the link name side by side where there is room).
+	.baza-helper-menu-block-fields {
+		display: grid;
+		gap: var(--baza-helper-space-4);
+	}
+
+	.baza-helper-menu-field {
+		display: grid;
+		gap: var(--baza-helper-space-1-5, 6px);
+		min-inline-size: 0;
+	}
+
+	.baza-helper-menu-edit-label {
+		margin: 0;
+		color: var(--baza-helper-ui-core-muted);
+		font-size: var(--baza-helper-ui-font-size-caption);
+		font-weight: 600;
+	}
+
+	.baza-helper-menu-field input[type='text'] {
+		inline-size: 100%;
+	}
+
+	// Links of a link group: each one a quiet card (title with its language tabs, address, remove), apart from the next.
+	.baza-helper-menu-links {
+		display: grid;
+		gap: var(--baza-helper-space-3);
+
+		// No links yet: no empty gap above the "Add link" button.
+		&:empty {
+			display: none;
+		}
+	}
+
+	.baza-helper-menu-link-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--baza-helper-space-3);
+		padding: var(--baza-helper-space-3);
+		border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+		border-radius: var(--baza-helper-ui-core-radius);
+		background: var(--baza-helper-raised, var(--baza-helper-ui-core-surface));
+
+		.baza-helper-menu-link-title,
+		.baza-helper-menu-link-url {
+			min-inline-size: 0;
+		}
+
+		input[type='text'] {
+			inline-size: 100%;
+		}
+
+		.bbc-action {
+			align-self: end;
+		}
+
+		@media (max-width: 900px) {
+			grid-template-columns: minmax(0, 1fr) auto;
+
+			.baza-helper-menu-link-title {
+				grid-column: 1 / -1;
+			}
+		}
+	}
+
+	.baza-helper-menu-columns {
+		margin: 0;
+	}
+
+	.baza-helper-menu-hall-picker {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+		gap: var(--baza-helper-space-2) var(--baza-helper-space-4);
+	}
+}
+
+// Menu studio canvas: the language dots sit at the bottom right of a card; the line under the title (type and address) stops before them instead of
+// running under them.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-node:has(> .baza-helper-node-langs) .baza-helper-node-text i {
+	padding-inline-end: var(--baza-helper-space-12, 48px);
+}
+
+// Menu studio, "Where to show it": the places of the theme in a compact list (no empty note leaving a gap under each one), the snippets one under the other.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-place {
+	.baza-helper-place__locations {
+		gap: var(--baza-helper-space-3);
+	}
+
+	.baza-helper-place__locations li {
+		display: grid;
+		gap: var(--baza-helper-space-1);
+		margin: 0;
+	}
+
+	.baza-helper-place__locations label {
+		min-block-size: 0;
+		margin: 0;
+	}
+
+	.baza-helper-place__locations small:empty {
+		display: none;
+	}
+
+	.baza-helper-place__group > :last-child {
+		margin-block-end: 0;
+	}
+}

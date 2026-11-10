@@ -1,0 +1,145 @@
+// The Contact Form 7 tab: the matrix of translated {texts}, the failed mails and the check of the forms.
+.baza-helper-cf7 {
+    .baza-helper-cf7-bar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-block: 14px 10px;
+    }
+
+    .baza-helper-cf7-empty {
+        margin: 12px 0 0;
+        color: #787872;
+    }
+
+    .baza-helper-cf7-matrix {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    // A text and, under it, one cell per language: any number of languages fits the card.
+    .baza-helper-cf7-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1px solid #e5e5e1;
+        border-radius: 10px;
+        background: #fff;
+        min-inline-size: 0;
+    }
+
+    .baza-helper-cf7-cells {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+        gap: 8px 10px;
+    }
+
+    .baza-helper-cf7-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-inline-size: 0;
+
+        > span {
+            color: #787872;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        input[type='text'],
+        textarea {
+            inline-size: 100%;
+            min-inline-size: 0;
+        }
+    }
+
+    .baza-helper-cf7-source {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-inline-size: 0;
+
+        strong {
+            overflow-wrap: anywhere;
+        }
+
+        small {
+            color: #787872;
+        }
+    }
+
+    .baza-helper-cf7-failures,
+    .baza-helper-cf7-form {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-block-start: 12px;
+        padding: 12px 14px;
+        border: 1px solid #e5e5e1;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .baza-helper-cf7-failure {
+        display: grid;
+        grid-template-columns: minmax(120px, 1fr) auto;
+        gap: 2px 12px;
+
+        small {
+            grid-column: 1 / -1;
+            color: #a62b1f;
+        }
+
+        span {
+            color: #787872;
+        }
+    }
+
+    .baza-helper-cf7-form-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .baza-helper-cf7-health {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            position: relative;
+            padding-inline-start: 18px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset-inline-start: 0;
+                inset-block-start: .5em;
+                inline-size: 8px;
+                block-size: 8px;
+                border-radius: 50%;
+                background: #787872;
+            }
+
+            &.is-ok::before {
+                background: #2f9e5f;
+            }
+
+            &.is-error::before {
+                background: #c0392b;
+            }
+
+            &.is-warn::before {
+                background: #e0a100;
+            }
+        }
+    }
+
+}

@@ -1,0 +1,99 @@
+<?php
+/**
+ * llms.txt tab: the addresses, what is listed, what changed, the entries to edit, the owner's own links and a preview.
+ *
+ * @package BazaHelper
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+use BazaHelper\Llms;
+
+$baza_helper_ll      = Llms::settings();
+$baza_helper_changes = Llms::changes();
+$baza_helper_kinds   = array(
+	'gone' => __( 'Gone: deleted, unpublished or made private', 'baza-helper' ),
+	'url'  => __( 'Another address', 'baza-helper' ),
+	'text' => __( 'Another title or excerpt', 'baza-helper' ),
+	'new'  => __( 'New page, not in the list', 'baza-helper' ),
+);
+?>
+<div class="baza-helper-landing-admin baza-helper-site-tools baza-helper-llms" data-site-tools-section="llms" data-site-tools-action="baza_helper_llms_save">
+	<div class="baza-helper-ui-card">
+		<h3><?php esc_html_e( 'llms.txt and llms-full.txt', 'baza-helper' ); ?></h3>
+		<p class="description"><?php esc_html_e( 'Two plain text files for AI assistants: a short map of the site (a name, a summary, links with a line about each page) and the same pages with their full text. They are made from the content of the site, nothing is written to the disk, and you can edit every entry.', 'baza-helper' ); ?></p>
+		<ul class="baza-helper-hs__how">
+			<li><a href="<?php echo esc_url( Llms::url() ); ?>" target="_blank" rel="noopener"><?php echo esc_html( Llms::url() ); ?></a></li>
+			<li><a href="<?php echo esc_url( Llms::url( true ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( Llms::url( true ) ); ?></a></li>
+		</ul>
+		<div class="baza-helper-fields">
+			<?php
+			baza_helper_site_tool_field( 'baza_helper_llms', 'summary', __( 'Summary (one paragraph)', 'baza-helper' ), $baza_helper_ll['summary'], 'textarea', array(), __( 'Empty: the tagline of the site.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'menu', __( 'The pages of the main menu go first', 'baza-helper' ), $baza_helper_ll['menu'], 'checkbox' );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'per_type', __( 'How many entries of each type', 'baza-helper' ), $baza_helper_ll['per_type'], 'number' );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'exclude', __( 'Leave out these IDs', 'baza-helper' ), $baza_helper_ll['exclude'], 'text', array(), __( 'Post, page or product IDs separated by commas.', 'baza-helper' ) );
+			?>
+		</div>
+		<h4><?php esc_html_e( 'Post types', 'baza-helper' ); ?></h4>
+		<div class="baza-helper-order-list">
+			<?php foreach ( Llms::post_types() as $baza_helper_slug => $baza_helper_object ) : ?>
+				<div class="baza-helper-choice"><label class="baza-helper-choice__label"><input type="checkbox" name="baza_helper_llms[post_types][]" value="<?php echo esc_attr( (string) $baza_helper_slug ); ?>" <?php checked( in_array( $baza_helper_slug, (array) $baza_helper_ll['post_types'], true ) ); ?>><span><?php echo esc_html( $baza_helper_object->labels->name ); ?></span></label></div>
+			<?php endforeach; ?>
+		</div>
+	</div>
+
+	<?php if ( $baza_helper_changes ) : ?>
+		<div class="baza-helper-ui-card" id="baza-helper-llms-changes">
+			<h3><?php esc_html_e( 'The file needs fixing', 'baza-helper' ); ?></h3>
+			<p class="description"><?php esc_html_e( 'Since the list was last accepted these pages changed. The file already shows the new state; accepting a change tells the tool you have seen it.', 'baza-helper' ); ?></p>
+			<?php $baza_helper_short = static fn( string $url ): string => '' === $url ? '' : ( (string) wp_parse_url( $url, PHP_URL_PATH ) ?: $url ); ?>
+			<ul class="baza-helper-llms-changes">
+				<?php foreach ( $baza_helper_changes as $baza_helper_change ) : ?>
+					<li>
+						<strong class="baza-helper-llms-changes__title"><?php echo esc_html( $baza_helper_change['title'] ); ?></strong>
+						<span class="baza-helper-llms-changes__kind"><?php echo esc_html( $baza_helper_kinds[ $baza_helper_change['kind'] ] ?? $baza_helper_change['kind'] ); ?></span>
+						<code class="baza-helper-llms-changes__path" title="<?php echo esc_attr( trim( $baza_helper_change['old'] . ' → ' . $baza_helper_change['new'], ' →' ) ); ?>"><?php echo esc_html( trim( $baza_helper_short( $baza_helper_change['old'] ) . ( '' !== $baza_helper_change['old'] && '' !== $baza_helper_change['new'] ? ' → ' : '' ) . $baza_helper_short( $baza_helper_change['new'] ) ) ); ?></code>
+						<button type="button" class="bbc-button" data-llms-fix="<?php echo esc_attr( (string) $baza_helper_change['id'] ); ?>"><?php esc_html_e( 'Accept', 'baza-helper' ); ?></button>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<p><button type="button" class="bbc-button bbc-button-primary" data-llms-fix=""><?php esc_html_e( 'Accept all', 'baza-helper' ); ?></button></p>
+		</div>
+	<?php endif; ?>
+
+	<div class="baza-helper-ui-card">
+		<h3><?php esc_html_e( 'Entries', 'baza-helper' ); ?></h3>
+		<p class="description"><?php esc_html_e( 'Change the title or the line of a page for the file (empty: the title of the page and its excerpt), or hide it. Save to apply.', 'baza-helper' ); ?></p>
+		<table class="baza-helper-table baza-helper-sortable baza-helper-llms-table">
+			<thead><tr><th><?php esc_html_e( 'Page', 'baza-helper' ); ?></th><th><?php esc_html_e( 'Section', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Title in the file', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Line about it', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Hide', 'baza-helper' ); ?></th></tr></thead>
+			<tbody>
+				<?php foreach ( Llms::auto_entries( method_exists( '\BazaHelper\Translate\Content', 'default_language' ) && \BazaHelper\Translate\Content::is_multilingual() ? (string) \BazaHelper\Translate\Content::default_language() : '' ) as $baza_helper_entry ) : ?>
+					<?php $baza_helper_over = $baza_helper_ll['overrides'][ $baza_helper_entry['id'] ] ?? array(); ?>
+					<tr>
+						<td><a href="<?php echo esc_url( $baza_helper_entry['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ); ?></a></td>
+						<td><?php echo esc_html( $baza_helper_entry['section'] ); ?></td>
+						<td><input type="text" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][title]" value="<?php echo esc_attr( (string) ( $baza_helper_over['title'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['title'] ); ?>"></td>
+						<td><input type="text" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][desc]" value="<?php echo esc_attr( (string) ( $baza_helper_over['desc'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['desc'] ); ?>"></td>
+						<td><input type="checkbox" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][hide]" value="1" <?php checked( ! empty( $baza_helper_over['hide'] ) ); ?>></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="baza-helper-ui-card">
+		<h3><?php esc_html_e( 'Your own text and links', 'baza-helper' ); ?></h3>
+		<div class="baza-helper-fields">
+			<?php
+			baza_helper_site_tool_field( 'baza_helper_llms', 'notes', __( 'Text under the summary', 'baza-helper' ), $baza_helper_ll['notes'], 'textarea', array(), __( 'Free text for assistants: how to quote the site, what it is not, contact rules.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'custom', __( 'Extra links', 'baza-helper' ), $baza_helper_ll['custom'], 'textarea', array(), __( 'One per line: Title | https://address | a line about it', 'baza-helper' ) );
+			?>
+		</div>
+	</div>
+
+	<?php baza_helper_accordion_start( __( 'Preview of llms.txt', 'baza-helper' ) ); ?>
+	<pre class="baza-helper-cr-code"><?php echo esc_html( Llms::text() ); ?></pre>
+	<?php baza_helper_accordion_end(); ?>
+</div>

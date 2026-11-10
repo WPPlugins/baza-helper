@@ -1,0 +1,139 @@
+$gap: 14px;
+$radius: 8px;
+$yellow: #ffe050;
+
+.baza-helper-sr {
+    --baza-helper-search-replace-line: #e4e7ec;
+    --baza-helper-search-replace-soft: #f6f7f9;
+    --baza-helper-search-replace-muted: #667085;
+
+    .baza-helper-sr-form {
+        display: grid;
+        gap: $gap;
+        max-width: var(--baza-helper-size-760);
+
+        label > span {
+            display: block;
+            margin-bottom: var(--baza-helper-space-1-5);
+            font-weight: 600;
+        }
+
+        input[type=text] {
+            width: 100%;
+            min-height: var(--baza-helper-control-height);
+            padding: 0 var(--baza-helper-space-3);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-search-replace-line);
+            border-radius: $radius;
+        }
+    }
+
+    .baza-helper-sr-options {
+        display: grid;
+        gap: var(--baza-helper-space-2);
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: var(--baza-helper-space-2);
+        }
+    }
+
+    .baza-helper-sr-actions,
+    .baza-helper-sr-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--baza-helper-space-2-5);
+    }
+
+    .baza-helper-sr-summary {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $gap;
+        margin-bottom: $gap;
+    }
+
+    .baza-helper-sr-status {
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .baza-helper-sr-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .baza-helper-sr-item {
+        margin: 0;
+        border-top: var(--baza-helper-border-width) solid var(--baza-helper-search-replace-line);
+
+        > label {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--baza-helper-space-3);
+            padding: var(--baza-helper-space-3) var(--baza-helper-space-1);
+            cursor: pointer;
+        }
+
+        input[type=checkbox] {
+            flex: none;
+            margin-top: var(--baza-helper-space-1);
+        }
+    }
+
+    .baza-helper-sr-body {
+        display: grid;
+        gap: var(--baza-helper-space-1);
+        min-width: 0;
+    }
+
+    .baza-helper-sr-where {
+        font-weight: 600;
+
+        a {
+            color: inherit;
+        }
+    }
+
+    .baza-helper-sr-count {
+        color: var(--baza-helper-search-replace-muted);
+        font-weight: 400;
+    }
+
+    .baza-helper-sr-text {
+        color: var(--baza-helper-search-replace-muted);
+        overflow-wrap: anywhere;
+
+        del {
+            padding: 0 var(--baza-helper-space-0-5);
+            border-radius: var(--baza-helper-radius-xs);
+            background: var(--baza-helper-gray-200);
+            color: var(--baza-helper-ui-color-error);
+            text-decoration: line-through;
+        }
+
+        ins {
+            padding: 0 var(--baza-helper-space-0-5);
+            border-radius: var(--baza-helper-radius-xs);
+            background: var(--baza-helper-gray-200);
+            color: var(--baza-helper-ui-color-success);
+            text-decoration: none;
+        }
+    }
+
+    .baza-helper-si-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: $gap;
+        padding: var(--baza-helper-space-3) var(--baza-helper-space-1);
+    }
+
+    .baza-helper-si-sample {
+        padding: var(--baza-helper-space-3) var(--baza-helper-space-1);
+    }
+}

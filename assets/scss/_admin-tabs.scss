@@ -1,0 +1,121 @@
+@mixin group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--baza-helper-space-1);
+    padding: var(--baza-helper-space-1);
+    border-radius: var(--baza-helper-ui-core-radius-lg);
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+@mixin tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--baza-helper-space-2);
+    min-height: var(--baza-helper-control-height);
+    margin: var(--baza-helper-space-0);
+    padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+    border: var(--baza-helper-border-width) solid transparent;
+    border-radius: var(--baza-helper-ui-core-radius);
+    background: transparent;
+    color: var(--baza-helper-ui-core-text);
+    font-family: var(--baza-helper-font-family);
+    font-size: var(--baza-helper-ui-font-size-s);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: normal;
+
+    &:hover {
+        background: var(--baza-helper-ui-color-primary-a10);
+        color: var(--baza-helper-ui-core-text);
+    }
+
+    &:is(.is-active, .nav-tab-active, [aria-selected='true'], [aria-pressed='true']) {
+        background: var(--baza-helper-brand-yellow);
+        color: var(--baza-helper-brand-ink);
+        border-color: var(--baza-helper-brand-yellow);
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: var(--baza-helper-border-width-thick) solid var(--baza-helper-ui-core-text);
+        outline-offset: var(--baza-helper-space-0-5);
+    }
+}
+
+@mixin render {
+    .baza-helper-ui,
+    body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui,
+    #baza-helper-page-seo-panel.baza-helper-ui {
+        .baza-helper-landing-admin .nav-tab-wrapper {
+            @include group;
+        }
+
+        .baza-helper-landing-admin .nav-tab {
+            @include tab;
+        }
+
+        // The tabs inside a tool (Search Insights, Content Review, Internal links, Journey, the libraries) are drawn like these: a grey bar, the
+        // current tab yellow. One look for every tab of the plugin.
+        .baza-helper-cr-tabs,
+        .baza-helper-journey-tabs,
+        .baza-helper-library-tabs {
+            @include group;
+            background: var(--baza-helper-hover);
+            border: 0;
+        }
+
+        .baza-helper-cr-tabs > :is(a, button):not(.baza-helper-st-btn),
+        .baza-helper-cr-tabs .baza-helper-st-menu > :is(a, button),
+        .baza-helper-journey-tabs .baza-helper-journey-tab,
+        .baza-helper-library-tabs > button {
+            @include tab;
+            padding: 0 var(--baza-helper-space-3-5, 14px);
+            font-weight: 500;
+            // A tab label stays on one line (it used to wrap to three, which also made the strip look as if everything fitted); what does
+            // not fit goes into the "..." menu (theme-shell.js).
+            flex: none;
+            white-space: nowrap;
+
+            // The active tab is told by the yellow fill, not by a bolder weight (which also made the label wider and the strip jump).
+            &:is(.is-active, [aria-selected='true']) {
+                font-weight: 500;
+            }
+        }
+
+        .bbc-inner-tabs-nav {
+            @include group;
+
+            .bbc-inner-tab {
+                @include tab;
+                justify-content: flex-start;
+
+                .baza-helper-inner-tab-icon {
+                    flex: none;
+                    opacity: .85;
+                }
+
+                &.is-active .baza-helper-inner-tab-icon {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    body.baza-helper-settings-page #baza-helper-menu-builder {
+        .baza-helper-menu-lang-tabs {
+            @include group;
+            width: fit-content;
+        }
+
+        .baza-helper-menu-lang-tab {
+            @include tab;
+            min-height: var(--baza-helper-control-height);
+            padding: var(--baza-helper-space-1) var(--baza-helper-space-2);
+        }
+    }
+}

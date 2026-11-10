@@ -1,0 +1,228 @@
+@use 'sass:color';
+$toast-gap: 12px;
+$toast-padding: 14px 16px;
+$toast-radius: 12px;
+$toast-width: 360px;
+$toast-font-size: 14px;
+$toast-surface: #111;
+$toast-text: #fff;
+$toast-accent: #ffe050;
+$toast-error: #ff6b6b;
+$toast-icon-size: 28px;
+
+.baza-helper-toasts {
+    position: fixed;
+    inset-block-start: calc(var(--wp-admin--admin-bar--height, 0) + var(--baza-helper-space-4));
+    inset-inline-end: var(--baza-helper-space-4);
+    z-index: var(--baza-helper-layer-toast);
+    display: grid;
+    gap: $toast-gap;
+    inline-size: min($toast-width, calc(100vw - var(--baza-helper-space-8)));
+    pointer-events: none;
+
+    .baza-helper-toast {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: $toast-gap;
+        padding: $toast-padding;
+        border: var(--baza-helper-border-width) solid color-mix(in srgb, var(--baza-helper-color-white) 12%, transparent);
+        border-radius: $toast-radius;
+        color: $toast-text;
+        background: $toast-surface;
+        box-shadow: var(--baza-helper-shadow-lg);
+        font: 500 #{$toast-font-size}/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+        pointer-events: auto;
+        animation: baza-helper-toast-in var(--baza-helper-duration) ease both;
+
+        &.is-link {
+            cursor: pointer;
+        }
+
+        &.is-leaving {
+            animation: baza-helper-toast-out var(--baza-helper-duration) ease both;
+        }
+
+        .baza-helper-toast-icon {
+            display: grid;
+            place-items: center;
+            inline-size: $toast-icon-size;
+            block-size: $toast-icon-size;
+            color: $toast-accent;
+
+            svg {
+                inline-size: $toast-icon-size;
+                block-size: $toast-icon-size;
+            }
+
+            // The one round mark of every state: a ring that turns while a job runs (is-working), that closes into a drawn tick when it is done
+            // (is-success) or into a cross (is-error). Its size never changes, so the text beside it does not move.
+            .baza-helper-toast-svg {
+                overflow: visible;
+                fill: none;
+                stroke: currentcolor;
+                stroke-width: 2.2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .baza-helper-toast-ring {
+                stroke-dasharray: 1 0;
+                transform-box: fill-box;
+                transform-origin: center;
+            }
+
+            .baza-helper-toast-tick,
+            .baza-helper-toast-cross {
+                stroke-dasharray: 1;
+                stroke-dashoffset: 1;
+                opacity: 0;
+            }
+        }
+
+        // Working: an arc that grows and shrinks while it goes round.
+        &.is-working .baza-helper-toast-ring {
+            stroke-dasharray: .28 .72;
+            animation: baza-helper-toast-turn 1s linear infinite, baza-helper-toast-arc 1.6s ease-in-out infinite;
+        }
+
+        // Done at once (a message that needs no waiting): the ring is drawn, then the tick.
+        &.is-success .baza-helper-toast-ring,
+        &.is-error .baza-helper-toast-ring {
+            animation: baza-helper-toast-ring .45s ease-out both;
+        }
+
+        // Done after working: the turning arc closes into the ring, then the tick is drawn.
+        &.is-closing .baza-helper-toast-ring {
+            animation: baza-helper-toast-close .4s ease-out both;
+        }
+
+        &.is-success .baza-helper-toast-tick,
+        &.is-error .baza-helper-toast-cross {
+            opacity: 1;
+            animation: baza-helper-toast-draw .38s .4s ease-out both;
+        }
+
+        &.is-closing.is-success .baza-helper-toast-tick,
+        &.is-closing.is-error .baza-helper-toast-cross {
+            animation-delay: .32s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            &.is-working .baza-helper-toast-ring,
+            &.is-success .baza-helper-toast-ring,
+            &.is-error .baza-helper-toast-ring,
+            &.is-closing .baza-helper-toast-ring {
+                animation: none;
+            }
+
+            &.is-success .baza-helper-toast-tick,
+            &.is-error .baza-helper-toast-cross {
+                animation: none;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        &.is-error .baza-helper-toast-icon {
+            color: $toast-error;
+        }
+
+        .baza-helper-toast-text {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .baza-helper-toast-close {
+            display: inline-grid;
+            place-items: center;
+            inline-size: var(--baza-helper-space-6);
+            block-size: var(--baza-helper-space-6);
+            padding: 0;
+            border: 0;
+            border-radius: var(--baza-helper-radius-sm);
+            color: color-mix(in srgb, var(--baza-helper-color-white) 60%, transparent);
+            background: transparent;
+            cursor: pointer;
+
+            &:hover,
+            &:focus-visible {
+                color: $toast-text;
+                background: color-mix(in srgb, var(--baza-helper-color-white) 12%, transparent);
+            }
+        }
+    }
+}
+
+@keyframes baza-helper-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--baza-helper-space-2) * -1));
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes baza-helper-toast-out {
+    to {
+        opacity: 0;
+        transform: translateY(calc(var(--baza-helper-space-2) * -1));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-toasts .baza-helper-toast {
+        animation: none;
+    }
+}
+
+@keyframes baza-helper-toast-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes baza-helper-toast-arc {
+
+    0%,
+    100% {
+        stroke-dasharray: .1 .9;
+    }
+
+    50% {
+        stroke-dasharray: .55 .45;
+    }
+}
+
+@keyframes baza-helper-toast-ring {
+    from {
+        stroke-dasharray: 0 1;
+    }
+
+    to {
+        stroke-dasharray: 1 0;
+    }
+}
+
+@keyframes baza-helper-toast-close {
+    from {
+        stroke-dasharray: .3 .7;
+    }
+
+    to {
+        stroke-dasharray: 1 0;
+    }
+}
+
+@keyframes baza-helper-toast-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+}

@@ -1,0 +1,405 @@
+// The Keywords tab of Search Insights: the phrases followed, grouped by the page they should bring. Its own partial, included after
+// the Search Insights styles, so it uses their tokens and cards (.baza-helper-si-card, .baza-helper-si-count, .baza-helper-si-chip,
+// .baza-helper-si-delta, .baza-helper-si-tiles) and only adds what the list needs: the add form, the goal box, the gauge and the line.
+
+@mixin render {
+    .baza-helper-wrap {
+        .baza-helper-si {
+            // The parts of the Phrases tab (the form, the figures, one card for each page) stand one under the other with the same room between them.
+            [data-si-kwpanel]:not([hidden]),
+            .baza-helper-si-kw-groups {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-5);
+            }
+
+            // Add a phrase: four fields in one row; the phrase and the page take the room.
+            .baza-helper-si-kw-add {
+                h3 {
+                    margin: var(--baza-helper-space-0) var(--baza-helper-space-0) var(--baza-helper-space-3);
+                }
+            }
+
+            .baza-helper-si-kw-form {
+                display: grid;
+                grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) 9rem auto;
+                align-items: end;
+                gap: var(--baza-helper-space-3);
+
+                @media (max-width: 960px) {
+                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                }
+
+                @media (max-width: 520px) {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+            }
+
+            .baza-helper-si-kw-field {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-1);
+                min-inline-size: 0;
+
+                >span,
+                .baza-helper-si-kw-label {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                }
+
+                input {
+                    inline-size: 100%;
+                    min-inline-size: 0;
+                }
+            }
+
+            .baza-helper-si-kw-label {
+                margin: var(--baza-helper-space-0);
+                font-weight: 600;
+            }
+
+            // The queries of the copy that match what is typed: a small list under the form, each one a button that fills the phrase.
+            .baza-helper-si-kw-suggest {
+                margin-block-start: var(--baza-helper-space-3);
+                padding: var(--baza-helper-space-2);
+                border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                border-radius: var(--baza-helper-radius-sm);
+
+                >p {
+                    margin: var(--baza-helper-space-1) var(--baza-helper-space-2) var(--baza-helper-space-2);
+                }
+
+                ul {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--baza-helper-space-1);
+                    margin: var(--baza-helper-space-0);
+                    padding: var(--baza-helper-space-0);
+                    list-style: none;
+                }
+
+                .baza-helper-si-kw-pick {
+                    display: flex;
+                    align-items: baseline;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-3);
+                    inline-size: 100%;
+                    padding: var(--baza-helper-space-2);
+                    border: 0;
+                    border-radius: var(--baza-helper-radius-sm);
+                    background: transparent;
+                    color: var(--baza-helper-ui-core-text);
+                    font: inherit;
+                    text-align: start;
+                    cursor: pointer;
+
+                    &:hover,
+                    &:focus-visible {
+                        background: var(--baza-helper-hover);
+                    }
+
+                    small {
+                        color: var(--baza-helper-ui-core-muted);
+                        font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                        white-space: nowrap;
+                    }
+                }
+            }
+
+            // One page with its phrases.
+            .baza-helper-si-kw {
+                display: flex;
+                flex-direction: column;
+                gap: var(--baza-helper-space-3);
+
+                .baza-helper-si-kw-head {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: flex-start;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-3);
+                    min-inline-size: 0;
+
+                    >div {
+                        min-inline-size: 0;
+                    }
+
+                    h3 {
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: var(--baza-helper-space-2);
+                        margin: var(--baza-helper-space-0);
+                        overflow-wrap: anywhere;
+                    }
+                }
+
+                .baza-helper-si-kw-path {
+                    margin: var(--baza-helper-space-1) var(--baza-helper-space-0) var(--baza-helper-space-0);
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                    overflow-wrap: anywhere;
+                }
+
+                // The goal of the page: its focus keyword on the left, the goal and how far it is on the right.
+                .baza-helper-si-kw-goalbox {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: var(--baza-helper-space-3) var(--baza-helper-space-5);
+                    padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
+                    border-radius: var(--baza-helper-radius-sm);
+                    background: var(--baza-helper-hover);
+
+                    >div {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--baza-helper-space-1);
+                        min-inline-size: 0;
+                        overflow-wrap: anywhere;
+                    }
+
+                    .baza-helper-si-kw-goalinfo {
+                        flex-direction: row;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        gap: var(--baza-helper-space-3);
+                        min-inline-size: 14rem;
+                    }
+
+                    &.is-reached {
+                        box-shadow: inset 3px 0 0 var(--baza-helper-ui-color-success, #1a9d6c);
+                    }
+
+                    em {
+                        color: var(--baza-helper-ui-core-muted);
+                    }
+                }
+
+                // Journey's goals of the page's visits: one line for the visits, one line for each goal with its count and share.
+                .baza-helper-si-kw-goals {
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: var(--baza-helper-space-1) var(--baza-helper-space-4);
+                    margin: var(--baza-helper-space-0) var(--baza-helper-space-0) var(--baza-helper-space-3);
+                    padding: var(--baza-helper-space-0);
+                    list-style: none;
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    font-variant-numeric: tabular-nums;
+
+                    b {
+                        font-weight: 600;
+                    }
+                }
+
+                .baza-helper-si-chip.is-estimate {
+                    border-style: dashed;
+                    cursor: help;
+                }
+
+                .baza-helper-si-kw-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--baza-helper-space-1);
+                    margin: var(--baza-helper-space-0);
+                    padding: var(--baza-helper-space-0);
+                    list-style: none;
+                }
+
+                // A phrase: its name and trend, the goal (and a thin line of its clicks when it has any), the figures as a list of text, the button to stop following it.
+                .baza-helper-si-kw-row {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(9rem, 1fr) auto;
+                    align-items: start;
+                    gap: var(--baza-helper-space-3) var(--baza-helper-space-5);
+                    padding: var(--baza-helper-space-4) var(--baza-helper-space-3);
+                    border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-line);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    line-height: 1.5;
+                    transition: background-color .2s ease;
+
+                    &:first-child {
+                        border-block-start: 0;
+                    }
+
+                    &:hover {
+                        background: var(--baza-helper-hover);
+                    }
+
+                    &.is-focus {
+                        box-shadow: inset 2px 0 0 var(--baza-helper-accent, #ffe050);
+                    }
+
+                    &.is-reached .baza-helper-si-kw-goaltext {
+                        color: var(--baza-helper-ui-color-success, #1a9d6c);
+                    }
+
+                    @media (max-width: 960px) {
+                        grid-template-columns: minmax(0, 1fr) auto;
+                        grid-template-areas: 'main del' 'goal goal' 'stats stats';
+
+                        .baza-helper-si-kw-main { grid-area: main; }
+                        .baza-helper-si-kw-goalcol { grid-area: goal; }
+                        .baza-helper-si-kw-stats { grid-area: stats; }
+                        .baza-helper-si-icon { grid-area: del; }
+                    }
+                }
+
+                .baza-helper-si-kw-main {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: var(--baza-helper-space-1);
+                    min-inline-size: 0;
+                    overflow-wrap: anywhere;
+                }
+
+                // "Focus keyword": plain muted text under the phrase.
+                .baza-helper-si-kw-note {
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                }
+
+                .baza-helper-si-kw-trend {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--baza-helper-space-1);
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-xs, 11px);
+                    white-space: nowrap;
+
+                    .baza-helper-si-arrow {
+                        inline-size: 1em;
+                        block-size: 1em;
+                    }
+
+                    &.is-up {
+                        color: var(--baza-helper-ui-color-success, #1a9d6c);
+
+                        .baza-helper-si-arrow {
+                            transform: rotate(-90deg);
+                        }
+                    }
+
+                    &.is-falling,
+                    &.is-down {
+                        color: var(--baza-helper-ui-color-danger, #d63638);
+
+                        .baza-helper-si-arrow {
+                            transform: rotate(90deg);
+                        }
+                    }
+                }
+
+                // The daily clicks as one thin line, drawn with the colour of the text.
+                .baza-helper-si-spark {
+                    display: block;
+                    inline-size: 100%;
+                    block-size: 36px;
+                    overflow: visible;
+                    color: var(--baza-helper-ui-core-muted);
+
+                    polyline {
+                        fill: none;
+                        stroke: currentColor;
+                        stroke-width: 1.5;
+                        stroke-linejoin: round;
+                        stroke-linecap: round;
+                        vector-effect: non-scaling-stroke;
+                    }
+                }
+
+                .baza-helper-si-kw-goalcol {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--baza-helper-space-2);
+                    min-inline-size: 0;
+                }
+
+                .baza-helper-si-kw-goaltext {
+                    color: var(--baza-helper-ui-core-text);
+                    font-size: var(--baza-helper-ui-font-size-s);
+                    font-variant-numeric: tabular-nums;
+                }
+
+                // The figures: one line of text each (the name muted, the value bold).
+                .baza-helper-si-kw-stats {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--baza-helper-space-1);
+                    margin: var(--baza-helper-space-0);
+                    padding: var(--baza-helper-space-0);
+                    list-style: none;
+                    font-variant-numeric: tabular-nums;
+
+                    li {
+                        display: flex;
+                        gap: var(--baza-helper-space-2);
+                        margin: var(--baza-helper-space-0);
+                    }
+
+                    li > span:not(.baza-helper-si-delta) {
+                        color: var(--baza-helper-ui-core-muted);
+                    }
+
+                    li[title] {
+                        cursor: help;
+                    }
+                }
+
+            }
+
+            // The focus phrases of the pages: the status of each page, coloured by how the copy judges it.
+            .baza-helper-si-focus {
+                margin-block-end: var(--baza-helper-space-4);
+
+                h4 {
+                    margin: var(--baza-helper-space-0) var(--baza-helper-space-0) var(--baza-helper-space-2);
+                }
+            }
+
+            // Icon buttons of the keywords and focus tables: the delete of a phrase, the follow of a suggestion.
+            .baza-helper-si-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                inline-size: var(--baza-helper-control-height);
+                padding: 0;
+
+                svg {
+                    inline-size: 16px;
+                    block-size: 16px;
+                }
+            }
+
+            .baza-helper-si-focus-act {
+                inline-size: 1%;
+                white-space: nowrap;
+            }
+
+            .baza-helper-si-focus-status {
+                display: inline-block;
+                padding: 1px var(--baza-helper-space-2);
+                border-radius: var(--baza-helper-radius-pill, 999px);
+                background: var(--baza-helper-hover);
+                font-size: var(--baza-helper-ui-font-size-s);
+                white-space: nowrap;
+
+                &.is-shown {
+                    color: var(--baza-helper-ui-color-success, #1a9d6c);
+                }
+
+                &.is-weak {
+                    color: var(--baza-helper-ui-color-warning, #b26a00);
+                }
+
+                &.is-replace,
+                &.is-nothing {
+                    color: var(--baza-helper-ui-color-danger, #d63638);
+                }
+            }
+        }
+    }
+}

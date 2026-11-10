@@ -1,0 +1,214 @@
+// Journey: mouse movement. The switch, the list, the replay and the heat view (assets/js/admin/journey-mouse.js).
+
+.baza-helper-mouse-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    font: inherit;
+}
+
+.baza-helper-mouse-dot {
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: #8c8f94;
+    flex: none;
+}
+
+.baza-helper-mouse-switch.is-on .baza-helper-mouse-dot {
+    background: #46b450;
+}
+
+.baza-helper-mouse-intro,
+.baza-helper-mouse-note {
+    max-inline-size: 72ch;
+    color: var(--baza-helper-entries-muted, #6b6b66);
+}
+
+.baza-helper-mouse-heatbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-block: 12px;
+}
+
+.baza-helper-mouse-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+
+    td {
+        padding: 8px 10px;
+        border-block-start: 1px solid var(--baza-helper-entries-line, #e5e5e1);
+        vertical-align: middle;
+    }
+
+    td:last-child {
+        text-align: end;
+    }
+}
+
+.baza-helper-mouse-paths {
+    max-inline-size: 360px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.baza-helper-mouse-entry {
+    margin-block: 12px 0;
+}
+
+// The modal: the plugin's own dark palette in any colour scheme.
+.baza-helper-mouse-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100050;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.baza-helper-mouse-panel {
+    display: flex;
+    flex-direction: column;
+    inline-size: min(1400px, 100%);
+    border: 1px solid #2c2c2c;
+    border-radius: 12px;
+    background: #111;
+    color: #ededea;
+    overflow: hidden;
+}
+
+.baza-helper-mouse-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-block-end: 1px solid #2c2c2c;
+
+    strong {
+        max-inline-size: 40ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.baza-helper-mouse-bar {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+
+    .baza-helper-mouse-range {
+        flex: 1 1 160px;
+        min-inline-size: 120px;
+        accent-color: #ffe050;
+    }
+
+    select {
+        max-inline-size: 240px;
+    }
+}
+
+.baza-helper-mouse-time {
+    color: #9a9a95;
+    font-variant-numeric: tabular-nums;
+}
+
+.baza-helper-mouse-btn,
+.baza-helper-mouse-close {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #ffe050;
+    color: #111;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.baza-helper-mouse-close {
+    background: #2c2c2c;
+    color: #ededea;
+}
+
+.baza-helper-mouse-body {
+    flex: 1;
+    overflow: auto;
+    padding: 16px;
+
+    .baza-helper-mouse-note {
+        color: #9a9a95;
+    }
+}
+
+.baza-helper-mouse-stagewrap {
+    inline-size: 100%;
+}
+
+.baza-helper-mouse-stage {
+    position: relative;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.baza-helper-mouse-inner {
+    position: relative;
+    transform-origin: 0 0;
+}
+
+.baza-helper-mouse-frame {
+    display: block;
+    border: 0;
+    background: #fff;
+    pointer-events: none;
+}
+
+.baza-helper-mouse-trail,
+.baza-helper-mouse-heat {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.baza-helper-mouse-cursor {
+    position: absolute;
+    inset: 0 auto auto 0;
+    inline-size: 0;
+    block-size: 0;
+    pointer-events: none;
+    will-change: transform;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset-block-start: -2px;
+        inset-inline-start: -2px;
+        inline-size: 22px;
+        block-size: 22px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l7 19 3-8 8-3z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    }
+}
+
+// In the header the switch stands among round icon buttons (.bbc-action, a fixed square): it is a button with a text, so it takes the width of its text and
+// does not run over the filters beside it.
+.baza-helper-wrap .baza-helper-header .bbc-action.baza-helper-mouse-switch,
+body.baza-helper-settings-page .baza-helper-wrap .bbc-action.baza-helper-mouse-switch {
+    inline-size: auto !important;
+    width: auto !important;
+    min-inline-size: 0;
+    max-inline-size: none;
+    flex: none;
+    padding-inline: 14px !important;
+    overflow: visible;
+}

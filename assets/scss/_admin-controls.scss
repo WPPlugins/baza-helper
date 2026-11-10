@@ -1,0 +1,28 @@
+$page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
+
+@mixin render {
+    #{$page} {
+        :is(.bbc-button, .button, .baza-helper-button) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--baza-helper-space-2);
+            box-sizing: border-box;
+            min-block-size: var(--baza-helper-control-height);
+            padding-block: 0;
+            padding-inline: var(--baza-helper-space-4);
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        :is(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file'], [type='range'], [type='color']), select) {
+            box-sizing: border-box;
+            block-size: var(--baza-helper-control-height);
+            min-block-size: var(--baza-helper-control-height);
+        }
+
+        .is-compact {
+            min-block-size: var(--baza-helper-control-height-sm);
+        }
+    }
+}

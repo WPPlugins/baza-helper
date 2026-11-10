@@ -1,0 +1,144 @@
+@use 'mixins' as *;
+$page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
+
+@mixin render {
+    :where(#{$page}) {
+        --baza-helper-field-label-width: var(--baza-helper-ui-core-label-width);
+        --baza-helper-field-width: var(--baza-helper-size-600);
+        --baza-helper-field-gap: var(--baza-helper-space-4);
+        --baza-helper-field-line: calc(var(--baza-helper-ui-font-size-s) * 1.5);
+
+        .description,
+        .baza-helper-widget-description,
+        .baza-helper-logo-hint {
+            max-inline-size: 72ch;
+            margin: 0;
+            color: var(--baza-helper-ui-core-muted);
+            font-size: var(--baza-helper-ui-font-size-caption);
+            line-height: 1.5;
+        }
+
+        ol.description,
+        ul.description {
+            padding-inline-start: var(--baza-helper-space-5);
+
+            li {
+                list-style-position: outside;
+            }
+
+            li + li {
+                margin-block-start: var(--baza-helper-space-1);
+            }
+        }
+
+        .baza-helper-fields {
+            display: grid;
+            gap: 0;
+            inline-size: 100%;
+            min-inline-size: 0;
+        }
+
+        .baza-helper-field {
+            --baza-helper-field-col: 2;
+            display: grid;
+            grid-template-columns: minmax(0, var(--baza-helper-field-label-width)) minmax(0, 1fr);
+            align-items: start;
+            column-gap: var(--baza-helper-field-gap);
+            row-gap: var(--baza-helper-space-1);
+            inline-size: 100%;
+            margin: 0;
+            padding-block: var(--baza-helper-space-3);
+            border-block-end: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+
+            &:last-child {
+                border-block-end: 0;
+            }
+
+            > label {
+                display: block;
+                min-inline-size: 0;
+                margin: 0;
+                padding-block: calc((var(--baza-helper-ui-core-control-height) - var(--baza-helper-field-line)) / 2);
+                padding-inline: 0;
+                font-size: var(--baza-helper-ui-font-size-s);
+                font-weight: 500;
+                line-height: var(--baza-helper-field-line);
+                overflow-wrap: anywhere;
+            }
+
+            > :not(label) {
+                grid-column: var(--baza-helper-field-col);
+                min-inline-size: 0;
+            }
+        }
+
+        // A wrapper of controls. A control that carries the class itself (select.baza-helper-field-input) keeps its own look: grid, no padding and no
+        // border would push its text to the top-left of the box.
+        .baza-helper-field-input:not(select, input, textarea) {
+            display: grid;
+            justify-items: start;
+            gap: var(--baza-helper-space-2);
+            inline-size: 100%;
+            min-inline-size: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: none;
+
+        }
+
+        :is(.baza-helper-field, .baza-helper-field-input) {
+            > :is(input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='file']), select, textarea) {
+                inline-size: 100%;
+                box-sizing: border-box;
+            }
+
+            > textarea {
+                resize: vertical;
+            }
+
+            > :is(input[type='checkbox'], input[type='radio']) {
+                justify-self: start;
+            }
+
+            > .clr-field {
+                --baza-helper-ui-field-width: var(--baza-helper-space-20);
+                --baza-helper-ui-field-height: var(--baza-helper-ui-core-control-height);
+            }
+        }
+
+        .baza-helper-field.is-stacked {
+            --baza-helper-field-col: 1;
+            grid-template-columns: minmax(0, 1fr);
+
+            > label {
+                padding-block: 0;
+            }
+
+            .baza-helper-field-input {
+                max-inline-size: none;
+            }
+        }
+
+        @include mobile {
+            .baza-helper-field {
+                --baza-helper-field-col: 1;
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: var(--baza-helper-space-1);
+                padding-block: var(--baza-helper-space-4);
+
+                > label {
+                    min-block-size: 0;
+                }
+            }
+
+            .baza-helper-field-input {
+                max-inline-size: none;
+            }
+        }
+    }
+
+    #{$page} :is(.baza-helper-field, .baza-helper-field-input) > :is(input[type='checkbox'], input[type='radio']) {
+        margin: calc((var(--baza-helper-ui-core-control-height) - var(--baza-helper-switch-height)) / 2) 0 0;
+    }
+}

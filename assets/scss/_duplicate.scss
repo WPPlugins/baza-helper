@@ -1,0 +1,74 @@
+// Duplicate: the link in the classic Publish box, the link inside a notice and the progress bar of the bulk action.
+
+.baza-helper-duplicate-misc {
+    display: flex;
+    align-items: center;
+}
+
+.baza-helper-duplicate-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--baza-helper-space-1-5);
+    min-block-size: var(--baza-helper-space-6);
+    border-radius: var(--baza-helper-radius-sm);
+    color: var(--wp-admin-theme-color, var(--baza-helper-ui-color-info));
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--wp-admin-theme-color-darker-20, var(--wp-admin-theme-color, var(--baza-helper-ui-color-info)));
+        text-decoration: underline;
+    }
+}
+
+.baza-helper-duplicate-icon {
+    display: inline-flex;
+    color: currentColor;
+
+    svg {
+        display: block;
+    }
+}
+
+.baza-helper-toast-text .baza-helper-duplicate-toast-link {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: var(--baza-helper-space-0-5);
+
+    &:hover,
+    &:focus-visible {
+        text-decoration-thickness: var(--baza-helper-border-width-thick);
+    }
+}
+
+.baza-helper-duplicate-bar {
+    --baza-helper-duplicate-progress: 0;
+    display: block;
+    margin-block-start: var(--baza-helper-space-1-5);
+    block-size: var(--baza-helper-space-1);
+    border-radius: var(--baza-helper-radius-sm);
+    background: color-mix(in srgb, currentColor 25%, transparent);
+    overflow: hidden;
+
+    i {
+        display: block;
+        block-size: 100%;
+        inline-size: calc(var(--baza-helper-duplicate-progress) * 1%);
+        background: currentColor;
+        transition: inline-size var(--baza-helper-duration-fast) ease;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-duplicate-bar i {
+        transition: none;
+    }
+}
+
+.baza-helper-duplicate-ask {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--baza-helper-space-2);
+    margin-block-start: var(--baza-helper-space-2);
+}
