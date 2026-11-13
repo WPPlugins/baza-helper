@@ -23,6 +23,15 @@ $baza_helper_hl_set = Helpers::settings();
 					<?php continue; ?>
 				<?php endif; ?>
 				<?php baza_helper_site_tool_field( 'baza_helper_helpers', $baza_helper_hl_id, $baza_helper_hl['title'], (bool) ( $baza_helper_hl_set[ $baza_helper_hl_id ] ?? 1 ), 'checkbox', array(), $baza_helper_hl['text'] ); ?>
+				<?php if ( 'draft-notice' === $baza_helper_hl_id ) : ?>
+				<div class="baza-helper-field"><label><?php esc_html_e( 'Warn about drafts of these post types', 'baza-helper' ); ?></label><div class="baza-helper-field-input">
+					<div class="baza-helper-order-list">
+						<?php foreach ( \BazaHelper\DraftNotice::available_types() as $baza_helper_dn_slug => $baza_helper_dn_object ) : ?>
+							<div class="baza-helper-choice"><label class="baza-helper-choice__label"><input type="checkbox" name="baza_helper_helpers[draft_types][]" value="<?php echo esc_attr( (string) $baza_helper_dn_slug ); ?>" <?php checked( in_array( $baza_helper_dn_slug, \BazaHelper\DraftNotice::types(), true ) ); ?>><span><?php echo esc_html( $baza_helper_dn_object->labels->name ); ?></span></label></div>
+						<?php endforeach; ?>
+					</div>
+				</div></div>
+			<?php endif; ?>
 			<?php endforeach; ?>
 		</div>
 	</div>

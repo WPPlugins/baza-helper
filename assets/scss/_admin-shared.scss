@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 @mixin render {
     .baza-helper-wrap {
 
@@ -1068,6 +1070,7 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui :is(.baza-helper
 	margin: var(--baza-helper-space-3) var(--baza-helper-space-0);
 	padding: var(--baza-helper-space-0);
 	overflow-y: auto;
+	@include scrollbar;
 	list-style: none;
 	border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
 	border-radius: var(--baza-helper-ui-core-radius);

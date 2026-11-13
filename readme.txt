@@ -4,7 +4,7 @@ Tags: seo, images, performance, cache, redirect
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,14 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 
 == Changelog ==
 
+= 1.1.2 =
+* New: a Data & storage tab: every store of the plugin that grows (form entries, the 404 log and, in the full version, goal clicks, mouse recordings and the Content Review journal) with its size, a retention period or limit you can change, and a button to clear it. Old data is removed every day.
+* New: one picture field for the whole plugin: the Open Graph and Twitter/X images (and the Coming soon background) show the picture, can be chosen from the media library or dropped on the field, and are checked for type, size and weight before they are saved. No more picture numbers to type.
+* New: Translation links also for categories, tags and other terms: a Languages column in the term lists, a manager to link, replace and unlink translations, and "Delete with translations". Works with Polylang, WPML, a translation plugin told to the Helper and the Helper's own link.
+* New: the Background tasks of the Activity tab are named in words ("Every five minutes", "Page cache: remove expired pages") instead of hook names.
+* Fix: form entries show a consent or acceptance checkbox as Yes (or No) instead of 1, for Contact Form 7, Elementor, Gravity Forms and, by the name of the field, entries that were saved before.
+* Fix: Content order - dragging also works in filtered lists (a status, a category, a language, "Not linked").
+
 = 1.1.1 =
 * Fix: WordPress.org Plugin Check findings (the translation candidates query no longer uses an exclusion parameter; no CDN-like host literal in the list of known crawlers).
 * New: read-only access to the 404 list for administrators (REST route baza-helper/v1/missing-urls: address, hits, first and last visit, referrer, visitor type and the redirect that already catches it).
@@ -200,6 +208,9 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * First release: moved out of Baza Theme into a separate plugin, native motion toolkit, new dashboard.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Translation links for categories and tags, and fixes for sorting by dragging. Your saved settings are kept.
 
 = 1.1.1 =
 Small fixes for the WordPress.org review and a read-only list of missing addresses for administrators. Your saved settings are kept.

@@ -203,6 +203,14 @@
             }
         });
 
+        // Enter in a search or filter box is not a request to save. A box that is no setting (a search field, a field with no name, a field of a tab that
+        // saves nothing) never sends the form; a setting field and the Save button keep Enter as they were.
+        $form.on('keydown', 'input:not([type="submit"], [type="button"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"], [type="file"])', function (e) {
+            if (e.key !== 'Enter') return;
+            var $field = $(this);
+            if ($field.is('[type="search"]') || !$field.attr('name') || $field.closest('.baza-helper-search, [data-no-save]').length) e.preventDefault();
+        });
+
         $form.on('submit', function (e) {
             e.preventDefault();
             if ($form.find('[data-theme-media-upload][aria-busy="true"]').length) { say(cfg.saving); return; }
@@ -323,26 +331,13 @@
             if (!button) return;
             var row = button.closest('.baza-helper-social-row');
             if (button.dataset.socialAction === 'choose-icon') {
-                if (!window.wp || !window.wp.media) return;
-                iconRow = row;
-                iconButton = button;
-                if (!iconFrame) {
-                    iconFrame = window.wp.media({
-                        title: button.textContent.trim(),
-                        button: {text: button.textContent.trim()},
-                        library: {type: 'image/svg+xml'},
-                        multiple: false
-                    });
-                    iconFrame.on('select', function () {
-                        var selection = iconFrame.state().get('selection').first();
-                        if (!selection || !iconRow || !iconRow.isConnected) return;
-                        var attachment = selection.toJSON();
-                        if (attachment.mime !== 'image/svg+xml' || !attachment.url) return;
-                        setIcon(iconRow, attachment.id, attachment.url);
-                        if (iconButton && iconButton.isConnected) iconButton.focus();
-                    });
-                }
-                iconFrame.open();
+                // The one picture picker of the plugin (assets/js/admin/media-field.js), for SVG pictures only.
+                var label = button.textContent.trim();
+                BazaHelperMediaField.pick({ title: label, button: label, mimes: ['image/svg+xml'] }).then(function (attachment) {
+                    if (!attachment || !row.isConnected || attachment.mime !== 'image/svg+xml' || !attachment.url) return;
+                    setIcon(row, attachment.id, attachment.url);
+                    if (button.isConnected) button.focus();
+                });
                 return;
             }
             if (button.dataset.socialAction === 'clear-icon') {

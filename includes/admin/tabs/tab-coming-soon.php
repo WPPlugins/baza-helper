@@ -77,24 +77,31 @@ $baza_helper_cs_color = static function ( string $key, string $label, string $va
 			$baza_helper_cs_color( 'bg', __( 'Background', 'baza-helper' ), (string) $baza_helper_cs['bg'] );
 			$baza_helper_cs_color( 'text', __( 'Text', 'baza-helper' ), (string) $baza_helper_cs['text'] );
 			$baza_helper_cs_color( 'accent', __( 'Button', 'baza-helper' ), (string) $baza_helper_cs['accent'] );
-			baza_helper_site_tool_field( 'baza_helper_coming_soon', 'bg_image', __( 'Background picture (address, optional)', 'baza-helper' ), (string) $baza_helper_cs['bg_image'], 'url', array(), __( 'The address of a picture from the media library. With a picture the text is white on a darkened picture.', 'baza-helper' ) );
-			wp_enqueue_media();
 			?>
-			<div class="baza-helper-cs-pick">
-				<button type="button" class="bbc-button" data-cs-pick><?php esc_html_e( 'Choose from the media library', 'baza-helper' ); ?></button>
-				<button type="button" class="bbc-button" data-cs-clear><?php esc_html_e( 'Remove the picture', 'baza-helper' ); ?></button>
+			<div class="baza-helper-field">
+				<label for="baza-helper-tool-baza_helper_coming_soon-bg_image"><?php esc_html_e( 'Background picture (optional)', 'baza-helper' ); ?></label>
+				<div class="baza-helper-field-input">
+					<?php
+					// The picture field of the plugin (assets/js/admin/media-field.js): the address is stored, the picture is chosen from the library or dropped here.
+					baza_helper_media_field(
+						array(
+							'name'       => 'baza_helper_coming_soon[bg_image]',
+							'id'         => 'baza-helper-tool-baza_helper_coming_soon-bg_image',
+							'value'      => (string) $baza_helper_cs['bg_image'],
+							'store'      => 'url',
+							'shape'      => 'wide',
+							'mimes'      => array( 'image/jpeg', 'image/png', 'image/webp' ),
+							'min_width'  => 1280,
+							'min_height' => 720,
+							'max_bytes'  => 8 * MB_IN_BYTES,
+							'title'      => __( 'Background picture', 'baza-helper' ),
+							'button'     => __( 'Use this picture', 'baza-helper' ),
+						)
+					);
+					?>
+					<p class="description"><?php esc_html_e( 'With a picture the text is white on a darkened picture.', 'baza-helper' ); ?></p>
+				</div>
 			</div>
-			<?php
-			wp_enqueue_script( 'baza-helper-coming-soon', BAZA_HELPER_URL . 'assets/js/admin/coming-soon.js', array( 'media-editor' ), BAZA_HELPER_VERSION, true );
-			wp_localize_script(
-				'baza-helper-coming-soon',
-				'bazaHelperComingSoon',
-				array(
-					'title'  => __( 'Background picture', 'baza-helper' ),
-					'button' => __( 'Use this picture', 'baza-helper' ),
-				)
-			);
-			?>
 		</div>
 	</div>
 </div>

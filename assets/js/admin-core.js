@@ -2016,7 +2016,9 @@ try {
             $menu.prop('hidden', !open);
             $btn.attr('aria-expanded', open ? 'true' : 'false');
         });
-        $menu.on('click', function (event) { event.stopPropagation(); if ($(event.target).closest('a, button').length) setTimeout(close, 0); });
+        // A click on a tab in the menu goes on to the handlers of the screen (they listen on a parent: stopping it here made a tab in the "..." menu do
+        // nothing); only a click on the menu itself is kept from reaching the document, which would close it.
+        $menu.on('click', function (event) { if ($(event.target).closest('a, button').length) setTimeout(close, 0); else event.stopPropagation(); });
         $(document).on('click', close).on('keydown', function (event) { if (event.key === 'Escape') close(); });
 
         // The current tab changes (a click, or the script of the tool): the label and the visible set follow it.
@@ -2304,8 +2306,14 @@ try {
         if (table.getAttribute('data-sort-ready') || !table.tHead || !table.tHead.rows.length || !table.tBodies.length) return;
         table.setAttribute('data-sort-ready', '1');
         var heads = Array.prototype.slice.call(table.tHead.rows[table.tHead.rows.length - 1].cells);
+        // The text a person sees in a heading: a heading that holds only a screen-reader label (an action column) has none and is not sortable.
+        function visibleText(th) {
+            var clone = th.cloneNode(true);
+            Array.prototype.forEach.call(clone.querySelectorAll('.screen-reader-text'), function (n) { n.remove(); });
+            return (clone.textContent || '').trim();
+        }
         heads.forEach(function (th, index) {
-            if (th.hasAttribute('data-nosort') || th.classList.contains('is-check') || th.classList.contains('check-column') || !(th.textContent || '').trim()) return;
+            if (th.hasAttribute('data-nosort') || th.classList.contains('is-check') || th.classList.contains('check-column') || !visibleText(th)) return;
             th.classList.add('baza-helper-sortable-head');
             th.setAttribute('tabindex', '0');
             th.setAttribute('role', 'columnheader');

@@ -414,9 +414,12 @@ final class Report {
 		$row  = static function ( bool $on, string $title, string $text, string $tab = '' ) use ( &$rows ): void {
 			$rows[] = array( 'state' => $on ? 'on' : 'off', 'title' => $title, 'text' => $text, 'tab' => $tab );
 		};
+		$slide_title        = __( 'WebP for slideshow backgrounds', 'baza-helper' );
+		$slide_off          = __( 'Turn on the image manager and "rewrite CSS backgrounds" in WebP.', 'baza-helper' );
+		$slide_preload_text = __( 'One preload (WebP) with high priority, so the first picture is requested while the head is read.', 'baza-helper' );
 		$converted = ! empty( $img['enabled'] ) && ! empty( $img['rewrite_css'] );
-		$row( $converted, __( 'AVIF / WebP for slideshow backgrounds', 'baza-helper' ), $converted ? __( 'Elementor builds the slides in the browser; a style rule printed in the head makes the browser fetch the converted copy, never the original JPG.', 'baza-helper' ) : __( 'Turn on the image manager and "rewrite CSS backgrounds" in WebP / AVIF.', 'baza-helper' ), 'image-formats' );
-		$row( $converted && $set['slide_preload'], __( 'First slide preloaded', 'baza-helper' ), __( 'One preload (AVIF, else WebP) with high priority, so the first picture is requested while the head is read.', 'baza-helper' ) );
+		$row( $converted, $slide_title, $converted ? __( 'Elementor builds the slides in the browser; a style rule printed in the head makes the browser fetch the converted copy, never the original JPG.', 'baza-helper' ) : $slide_off, 'image-formats' );
+		$row( $converted && $set['slide_preload'], __( 'First slide preloaded', 'baza-helper' ), $slide_preload_text );
 		$row( $converted && $set['slide_hold'], __( 'Later slides wait for the first', 'baza-helper' ), __( 'Slides after the first are fetched once the first one has arrived, so they do not compete with it.', 'baza-helper' ) );
 		$row( $converted && $set['slide_instant'], __( 'No fade-in of the first slide', 'baza-helper' ), __( 'The first slide appears at once instead of fading in over the slider\'s transition time, which would delay the largest-paint measurement.', 'baza-helper' ) );
 		$row( $set['slide_mobile'], __( 'Static background on phones', 'baza-helper' ), __( 'On screens up to 767 px wide only the first background is built: no slider, no automatic change, the later pictures are never requested.', 'baza-helper' ) );

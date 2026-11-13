@@ -131,12 +131,23 @@ final class Tips {
 		return is_array( $closed ) ? array_map( 'strval', $closed ) : array();
 	}
 
+	/**
+	 * Whether the tool a note opens was switched off: its tab is gone, so the button would lead nowhere and the note is left out. Only tools
+	 * with a switch of their own count (a tool that is merely locked for want of a licence keeps its tab with the Pro offer).
+	 *
+	 * @param array<string,mixed> $item A note.
+	 */
+	private static function tool_off( array $item ): bool {
+		$key = (string) ( $item['module'] ?? $item['section'] ?? '' );
+		return '' !== $key && in_array( $key, Modules::TOGGLEABLE, true ) && ! Modules::locked( $key ) && ! Modules::enabled( $key );
+	}
+
 	/** The note for today: the same one all day, a different one tomorrow; closed notes and, on a Pro site, notes about Pro tools are left out. */
 	private static function today(): string {
 		$pool   = array();
 		$closed = self::closed();
 		foreach ( self::items() as $id => $item ) {
-			if ( in_array( (string) $id, $closed, true ) || ( ! empty( $item['pro'] ) && License::active() ) ) {
+			if ( in_array( (string) $id, $closed, true ) || ( ! empty( $item['pro'] ) && License::active() ) || self::tool_off( (array) $item ) ) {
 				continue;
 			}
 			$pool[] = (string) $id;
@@ -175,7 +186,7 @@ final class Tips {
 		}
 		$id    = self::today();
 		$items = self::items();
-		if ( '' === $id || empty( $items[ $id ] ) ) {
+		if ( '' === $id || empty( $items[ $id ] ) || self::tool_off( (array) $items[ $id ] ) ) {
 			return;
 		}
 		$item = $items[ $id ];

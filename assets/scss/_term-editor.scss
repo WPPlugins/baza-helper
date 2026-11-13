@@ -1,0 +1,177 @@
+// The visual editor of the helper `term-editor` (the description of a category, a tag or another term; includes/helpers/term-editor.php), drawn in the
+// plugin's UI instead of WordPress's own buttons: the media button as one of our buttons, Visual / Code as a small switch, the toolbars of the two
+// editors and the frame as one hairline card. Only the chrome is styled; the text area and TinyMCE keep their own behaviour.
+.baza-helper-term-editor {
+    .wp-editor-wrap {
+        display: grid;
+        gap: var(--baza-helper-space-2);
+        max-inline-size: 100%;
+    }
+
+    // The row above the editor: the media button on one side, the switch at the right edge, the gap as the only spacing.
+    .wp-editor-tools {
+        position: static;
+        box-sizing: border-box;
+        inline-size: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--baza-helper-space-2);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+    }
+
+    .wp-media-buttons {
+        float: none;
+        order: 1;
+        margin: 0;
+        padding: 0;
+    }
+
+    .wp-media-buttons .button {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--baza-helper-space-2);
+        min-height: var(--baza-helper-space-9);
+        margin: 0;
+        padding: 0 var(--baza-helper-space-3);
+        border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+        border-radius: var(--baza-helper-radius);
+        background: var(--baza-helper-color-white);
+        color: var(--baza-helper-ui-core-text);
+        font-size: var(--baza-helper-ui-font-size-s);
+        font-weight: 500;
+        line-height: 1;
+        box-shadow: none;
+        transition: background-color var(--baza-helper-duration-fast) ease;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--baza-helper-hover);
+            color: var(--baza-helper-ui-core-text);
+        }
+
+        .wp-media-buttons-icon {
+            margin: 0;
+            color: inherit;
+        }
+    }
+
+    .wp-editor-tabs {
+        float: none;
+        order: 2;
+        margin-inline-start: auto;
+        display: inline-flex;
+        gap: var(--baza-helper-space-0-5);
+        margin-block: 0;
+        padding: var(--baza-helper-space-0-5);
+        border-radius: var(--baza-helper-radius);
+        background: var(--baza-helper-gray-100);
+    }
+
+    .wp-switch-editor {
+        float: none;
+        position: static;
+        block-size: auto;
+        margin: 0;
+        padding: var(--baza-helper-space-1) var(--baza-helper-space-3);
+        border: 0;
+        border-radius: var(--baza-helper-radius-sm);
+        background: transparent;
+        color: var(--baza-helper-ui-core-text);
+        font-size: var(--baza-helper-ui-font-size-s);
+        font-weight: 500;
+        line-height: 1.4;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--baza-helper-hover);
+        }
+    }
+
+    .tmce-active .switch-tmce,
+    .html-active .switch-html {
+        background: var(--baza-helper-brand-yellow);
+        color: var(--baza-helper-brand-ink);
+    }
+
+    // Focus is the plugin's soft yellow ring, never WordPress's blue outline: none after a click, the ring for the keyboard.
+    .wp-media-buttons .button,
+    .wp-switch-editor,
+    .quicktags-toolbar .button {
+        &:focus,
+        &:active {
+            outline: 0;
+            box-shadow: none;
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 var(--baza-helper-border-width-thick) color-mix(in srgb, var(--baza-helper-brand-yellow) 55%, transparent);
+        }
+    }
+
+    // The frame: one card around both toolbars and the text.
+    .wp-editor-container {
+        overflow: hidden;
+        border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+        border-radius: var(--baza-helper-radius);
+        background: var(--baza-helper-color-white);
+        box-shadow: none;
+    }
+
+    // The toolbar of the Code editor (b, i, link ...): small buttons in a row.
+    .quicktags-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--baza-helper-space-1);
+        padding: var(--baza-helper-space-2);
+        border: 0;
+        border-bottom: var(--baza-helper-border-width) solid var(--baza-helper-line);
+        background: var(--baza-helper-gray-100);
+
+        .button {
+            min-height: 0;
+            margin: 0;
+            padding: var(--baza-helper-space-0-5) var(--baza-helper-space-2);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-line);
+            border-radius: var(--baza-helper-radius-sm);
+            background: var(--baza-helper-color-white);
+            color: var(--baza-helper-ui-core-text);
+            font-size: var(--baza-helper-ui-font-size-xs);
+            line-height: 1.6;
+            box-shadow: none;
+
+            &:hover,
+            &:focus-visible {
+                background: var(--baza-helper-hover);
+                color: var(--baza-helper-ui-core-text);
+            }
+        }
+    }
+
+    // The visual editor (TinyMCE): no frame of its own, its toolbar in the same grey.
+    .mce-tinymce {
+        border: 0;
+        box-shadow: none;
+    }
+
+    .mce-toolbar-grp,
+    .mce-statusbar {
+        border-color: var(--baza-helper-line);
+        background: var(--baza-helper-gray-100);
+    }
+
+    textarea.wp-editor-area {
+        box-sizing: border-box;
+        padding: var(--baza-helper-space-3);
+        border: 0;
+        color: var(--baza-helper-ui-core-text);
+        font-size: var(--baza-helper-ui-font-size-s);
+        line-height: 1.6;
+        box-shadow: none;
+    }
+}

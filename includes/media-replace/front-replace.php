@@ -39,6 +39,8 @@ final class FrontReplace {
 			return;
 		}
 
+		$fr_formats = __( 'Making WebP copies…', 'baza-helper' );
+		$fr_done    = __( 'Image replaced, WebP copies are ready.', 'baza-helper' );
 		wp_localize_script(
 			Assets::handle( 'front-replace' ),
 			'bazaHelperFrontReplace',
@@ -52,9 +54,9 @@ final class FrontReplace {
 				'i18n'    => array(
 					'title'    => __( 'Replace this image', 'baza-helper' ),
 					'busy'     => __( 'Uploading and rebuilding sizes…', 'baza-helper' ),
-					'formats'  => __( 'Making WebP/AVIF copies…', 'baza-helper' ),
+					'formats'  => $fr_formats,
 					'done'     => __( 'Image replaced.', 'baza-helper' ),
-					'doneFmt'  => __( 'Image replaced, WebP/AVIF copies are ready.', 'baza-helper' ),
+					'doneFmt'  => $fr_done,
 					'failed'   => __( 'Request failed.', 'baza-helper' ),
 					'timeout'  => __( 'The server did not answer in time. Check the picture in the media library.', 'baza-helper' ),
 					'badType'  => __( 'Choose a JPEG, PNG, GIF, WebP or AVIF image.', 'baza-helper' ),

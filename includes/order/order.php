@@ -361,31 +361,20 @@ final class Order {
 		wp_send_json_success( array( 'message' => __( 'The order is back to the default.', 'baza-helper' ) ) );
 	}
 
-	/** Query parameters of a list that are not filters (messages after a bulk action, paging, the language of Polylang and WPML: `lang`). */
-	private const QUIET = array( 'post_type', 'taxonomy', 'mode', 'lang', 'paged', 'post_status', 'orderby', 'order', 'updated', 'trashed', 'untrashed', 'deleted', 'ids', 'locked', 'message', 'page', 'post_mime_type', 'filter_action', 'action', 'action2', 'wp_http_referer', '_wpnonce', '_wp_http_referer' );
-
-	/** The list can be reordered by hand: no search, no filter, no other sort. */
+	/**
+	 * Whether the rows of the list on screen are in the order that is saved, so they can be dragged. Any filter keeps that (a category, an author, a
+	 * language, a month, "Not linked", a status, a filter of another plugin: the rows that are shown swap the numbers they already have, so the rows
+	 * that are not shown keep theirs, see `save_posts()` and `save_terms()`), so none of them stops the dragging. What does: a search (WordPress then
+	 * lists the posts by relevance, not by the saved order), a list sorted by something else, and the Trash (its posts are not part of the order).
+	 */
 	private static function plain_list(): bool {
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only looks at which filters the list has.
-		// A taxonomy filter (the drop-downs above the list) does not stop the dragging: the rows swap the numbers they already have, so the others keep theirs.
-		$quiet = self::QUIET;
-		foreach ( get_taxonomies( array(), 'objects' ) as $tax ) {
-			$quiet[] = $tax->name;
-			if ( is_string( $tax->query_var ) && '' !== $tax->query_var ) {
-				$quiet[] = $tax->query_var;
-			}
-		}
-		foreach ( $_GET as $param => $value ) {
-			if ( is_scalar( $value ) && in_array( (string) $value, array( '', '0', '-1' ), true ) ) {
-				continue; } // An empty drop-down ("All") or a month "all dates" is no filter.
-			if ( 'baza_helper_tl' === $param || ( ! in_array( $param, $quiet, true ) && 0 !== strpos( (string) $param, 'baza_' ) ) ) {
-				return false;
-			}
-		}
-		$status  = isset( $_GET['post_status'] ) ? sanitize_key( wp_unslash( $_GET['post_status'] ) ) : 'all';
-		$orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only looks at how the list is sorted and searched.
+		$search  = isset( $_GET['s'] ) && is_string( $_GET['s'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ) : '';
+		$status  = isset( $_GET['post_status'] ) && is_string( $_GET['post_status'] ) ? sanitize_key( wp_unslash( $_GET['post_status'] ) ) : '';
+		$orderby = isset( $_GET['orderby'] ) && is_string( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : '';
 		// phpcs:enable
-		return in_array( $status, array( '', 'all' ), true ) && in_array( $orderby, array( '', 'menu_order' ), true );
+
+		return '' === $search && 'trash' !== $status && in_array( $orderby, array( '', 'menu_order' ), true );
 	}
 
 	public static function assets( string $hook ): void {

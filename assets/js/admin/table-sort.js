@@ -28,8 +28,14 @@
         if (table.getAttribute('data-sort-ready') || !table.tHead || !table.tHead.rows.length || !table.tBodies.length) return;
         table.setAttribute('data-sort-ready', '1');
         var heads = Array.prototype.slice.call(table.tHead.rows[table.tHead.rows.length - 1].cells);
+        // The text a person sees in a heading: a heading that holds only a screen-reader label (an action column) has none and is not sortable.
+        function visibleText(th) {
+            var clone = th.cloneNode(true);
+            Array.prototype.forEach.call(clone.querySelectorAll('.screen-reader-text'), function (n) { n.remove(); });
+            return (clone.textContent || '').trim();
+        }
         heads.forEach(function (th, index) {
-            if (th.hasAttribute('data-nosort') || th.classList.contains('is-check') || th.classList.contains('check-column') || !(th.textContent || '').trim()) return;
+            if (th.hasAttribute('data-nosort') || th.classList.contains('is-check') || th.classList.contains('check-column') || !visibleText(th)) return;
             th.classList.add('baza-helper-sortable-head');
             th.setAttribute('tabindex', '0');
             th.setAttribute('role', 'columnheader');

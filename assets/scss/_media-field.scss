@@ -1,0 +1,222 @@
+// The picture field (baza_helper_media_field() in PHP, assets/js/admin/media-field.js): a drop zone with the preview, then the file name, its size, the
+// rules and the buttons. One look for every screen that asks for a picture, on the screens of WordPress as well as in the plugin's own: it does not
+// depend on the settings skin. The shape (square, round, wide) and the size are set by the variables on the field.
+.baza-helper-mf {
+    --baza-helper-mf-width: var(--baza-helper-size-100);
+    --baza-helper-mf-height: var(--baza-helper-size-100);
+    --baza-helper-mf-radius: var(--baza-helper-radius);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--baza-helper-space-4);
+    min-inline-size: 0;
+
+    &.is-wide {
+        --baza-helper-mf-width: calc(var(--baza-helper-size-100) * 1.91);
+    }
+
+    &.is-round {
+        --baza-helper-mf-radius: 50%;
+    }
+
+    .baza-helper-mf-drop {
+        position: relative;
+        flex: none;
+        box-sizing: border-box;
+        inline-size: var(--baza-helper-mf-width);
+        block-size: var(--baza-helper-mf-height);
+        border: var(--baza-helper-border-width) dashed color-mix(in srgb, var(--baza-helper-gray-900) 24%, transparent);
+        border-radius: var(--baza-helper-mf-radius);
+        background: var(--baza-helper-gray-100);
+        color: var(--baza-helper-gray-700);
+        cursor: pointer;
+        overflow: hidden;
+        transition: border-color var(--baza-helper-duration-fast) ease, background-color var(--baza-helper-duration-fast) ease;
+
+        &:hover {
+            border-color: var(--baza-helper-gray-900);
+        }
+
+        &:focus,
+        &:focus-visible {
+            outline: 0;
+            border-color: var(--baza-helper-ui-color-warning);
+            box-shadow: 0 0 0 var(--baza-helper-border-width-thick) color-mix(in srgb, var(--baza-helper-brand-yellow) 55%, transparent);
+        }
+    }
+
+    .baza-helper-mf-preview {
+        position: absolute;
+        inset: 0;
+        display: block;
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+        }
+    }
+
+    // The mark that says "put a picture here"; over a picture it only shows when the zone is pointed at, as a veil with the same mark.
+    .baza-helper-mf-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transition: opacity var(--baza-helper-duration-fast) ease;
+
+        svg {
+            inline-size: var(--baza-helper-space-5);
+            block-size: var(--baza-helper-space-5);
+        }
+    }
+
+    &.has-file .baza-helper-mf-overlay {
+        opacity: 0;
+        background: color-mix(in srgb, var(--baza-helper-gray-900) 55%, transparent);
+        color: var(--baza-helper-color-white);
+    }
+
+    &.has-file .baza-helper-mf-drop {
+        border-style: solid;
+        border-color: color-mix(in srgb, var(--baza-helper-gray-900) 14%, transparent);
+    }
+
+    &.has-file .baza-helper-mf-drop:is(:hover, :focus-visible) .baza-helper-mf-overlay {
+        opacity: 1;
+    }
+
+    &.is-dragging .baza-helper-mf-drop {
+        border-style: solid;
+        border-color: var(--baza-helper-ui-color-warning);
+        background: color-mix(in srgb, var(--baza-helper-brand-yellow) 22%, transparent);
+    }
+
+    &.is-dragging .baza-helper-mf-overlay {
+        opacity: 1;
+        background: none;
+        color: var(--baza-helper-gray-900);
+    }
+
+    // A wait: the ring turns on the zone (the notice says nothing: the picture appears when it is there).
+    .baza-helper-mf-spinner {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        inline-size: var(--baza-helper-space-6);
+        block-size: var(--baza-helper-space-6);
+        border: var(--baza-helper-border-width-thick) solid color-mix(in srgb, var(--baza-helper-gray-900) 14%, transparent);
+        border-block-start-color: var(--baza-helper-brand-yellow);
+        border-radius: 50%;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &.is-saving .baza-helper-mf-spinner {
+        opacity: 1;
+        animation: baza-helper-mf-spin var(--baza-helper-duration-slow) linear infinite;
+    }
+
+    &.is-saving .baza-helper-mf-drop {
+        opacity: .7;
+        pointer-events: none;
+    }
+
+    .baza-helper-mf-side {
+        display: grid;
+        flex: 1 1 var(--baza-helper-size-100);
+        gap: var(--baza-helper-space-1);
+        min-inline-size: 0;
+        align-content: center;
+    }
+
+    .baza-helper-mf-name {
+        color: var(--baza-helper-gray-900);
+        font-size: var(--baza-helper-ui-font-size-s);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .baza-helper-mf-meta,
+    .baza-helper-mf-hint {
+        color: var(--baza-helper-gray-700);
+        font-size: var(--baza-helper-ui-font-size-caption);
+        line-height: 1.5;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .baza-helper-mf-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--baza-helper-space-2);
+        margin-block-start: var(--baza-helper-space-1);
+    }
+
+    .baza-helper-mf-btn {
+        box-sizing: border-box;
+        min-block-size: var(--baza-helper-space-9);
+        margin: 0;
+        padding: 0 var(--baza-helper-space-3);
+        border: var(--baza-helper-border-width) solid color-mix(in srgb, var(--baza-helper-gray-900) 14%, transparent);
+        border-radius: var(--baza-helper-radius);
+        background: var(--baza-helper-color-white);
+        color: var(--baza-helper-gray-900);
+        font: inherit;
+        font-size: var(--baza-helper-ui-font-size-s);
+        font-weight: 500;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color var(--baza-helper-duration-fast) ease;
+
+        &:hover {
+            background: var(--baza-helper-gray-100);
+        }
+
+        &:focus,
+        &:active {
+            outline: 0;
+            box-shadow: none;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 var(--baza-helper-border-width-thick) color-mix(in srgb, var(--baza-helper-brand-yellow) 55%, transparent);
+        }
+
+        &.is-quiet {
+            border-color: transparent;
+            background: none;
+            color: var(--baza-helper-gray-700);
+
+            &:hover {
+                background: var(--baza-helper-gray-100);
+                color: var(--baza-helper-gray-900);
+            }
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+@keyframes baza-helper-mf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-mf.is-saving .baza-helper-mf-spinner {
+        animation-duration: 2.4s;
+    }
+}

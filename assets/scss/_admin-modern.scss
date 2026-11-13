@@ -4048,10 +4048,11 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
                 gap: var(--baza-helper-space-2);
             }
 
+            // A switch in a column stands first and its words beside it (the rule of the switches of the plugin), not pushed to the far edge.
             .baza-helper-field:has(input[type='checkbox']) {
                 display: flex;
                 align-items: center;
-                justify-content: space-between;
+                justify-content: flex-start;
                 gap: var(--baza-helper-space-3);
 
                 > label {
@@ -4060,8 +4061,14 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
             }
 
             .baza-helper-field:has(input[type='checkbox']) .baza-helper-field-input {
+                order: -1;
                 width: auto;
                 flex: none;
+            }
+
+            // A colour that does not apply (no SVG icon, or the recolouring is off) is not shown at all, instead of a grey field with no reason.
+            .baza-helper-field[hidden] {
+                display: none;
             }
         }
 
@@ -4848,7 +4855,7 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
                 position: relative;
                 display: flex;
                 flex-direction: column;
-                gap: var(--baza-helper-space-1);
+                gap: var(--baza-helper-space-2);
                 padding-inline-start: var(--baza-helper-space-8);
                 counter-increment: baza-helper-cr-step;
                 min-inline-size: 0;
@@ -4877,6 +4884,44 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
 
             span {
                 color: var(--baza-helper-ui-core-muted);
+            }
+
+            // The fields, the button and the result of "Make the key": one column, the gap is the only spacing, the button as wide as its words.
+            .baza-helper-cr-field-row {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--baza-helper-space-3);
+                justify-items: start;
+
+                > .baza-helper-codebox,
+                > .baza-helper-cr-field {
+                    justify-self: stretch;
+                }
+            }
+
+            // The panel of a schema (the copy box, then Download): one column, the gap is the only spacing, the button as wide as its words.
+            .baza-helper-cr-atab[data-cr-gpanel] {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: var(--baza-helper-space-3);
+                justify-items: start;
+
+                &[hidden] {
+                    display: none;
+                }
+
+                > .baza-helper-codebox {
+                    justify-self: stretch;
+                }
+            }
+
+            // A one-line value (the header name) is as tall as its line, not as the minimum height of a text area.
+            .baza-helper-codebox > textarea[rows="1"] {
+                min-block-size: 0 !important;
+                block-size: auto;
+                field-sizing: content;
+                padding-block: var(--baza-helper-space-2) !important;
+                line-height: 1.6 !important;
             }
         }
 

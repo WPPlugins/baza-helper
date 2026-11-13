@@ -78,7 +78,7 @@ final class TranslationLinks {
 	}
 
 	/** The flag of a language (its own address), '' when the plugin has none. */
-	private static function flags(): array {
+	public static function flags(): array {
 		static $flags = null;
 		if ( null !== $flags ) {
 			return $flags;
@@ -633,6 +633,7 @@ final class TranslationLinks {
 				'loading'     => __( 'Loading…', 'baza-helper' ),
 				'error'       => __( 'Request failed.', 'baza-helper' ),
 				'thisPost'    => __( 'This post', 'baza-helper' ),
+				'thisTerm'    => __( 'This term', 'baza-helper' ),
 				'linked'      => __( 'Linked', 'baza-helper' ),
 				'missing'     => __( 'Not created', 'baza-helper' ),
 				'noLang'      => __( 'This post has no language', 'baza-helper' ),
@@ -685,6 +686,12 @@ final class TranslationLinks {
 			}
 		}
 		\BazaHelper\Assets::script( 'translation-links', $on_tab );
+		\BazaHelper\Assets::data( 'translation-links', 'bazaHelperTL', self::data() );
+	}
+
+	/** The script and its data on a list of terms (`TermTranslationLinks`): the same renderer as the lists of posts. */
+	public static function enqueue_list_assets(): void {
+		\BazaHelper\Assets::script( 'translation-links', false );
 		\BazaHelper\Assets::data( 'translation-links', 'bazaHelperTL', self::data() );
 	}
 

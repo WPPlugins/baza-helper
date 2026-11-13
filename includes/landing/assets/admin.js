@@ -79,7 +79,6 @@
         document.getElementById('baza-helper-landing-serp-title').textContent=title;document.getElementById('baza-helper-landing-serp-description').textContent=description;document.getElementById('baza-helper-landing-serp-url').textContent=document.getElementById('baza-helper-landing-canonical').value || cfg.pageUrl;
     }
     window.bazaHelperLandingSeoPreview=preview;['title','description','canonical'].forEach(key=>document.getElementById('baza-helper-landing-'+key)?.addEventListener('input',preview));preview();
-    document.querySelectorAll('.baza-helper-landing-media').forEach(button=>button.addEventListener('click',()=>{if(!window.wp?.media)return;const frame=window.wp.media({multiple:false,library:{type:'image'}});frame.on('select',()=>document.getElementById(button.dataset.input).value=frame.state().get('selection').first().id);frame.open();}));
     const tabs=Array.from(document.querySelectorAll('.baza-helper-landing-admin .nav-tab'));
     function activate(hash){if(!tabs.some(tab=>tab.hash===hash))hash=tabs[0].hash;tabs.forEach(tab=>{const active=tab.hash===hash;tab.classList.toggle('nav-tab-active',active);tab.setAttribute('aria-current',active?'page':'false');document.querySelector(tab.hash).hidden=!active;});}
     tabs.forEach(tab=>tab.addEventListener('click',event=>{event.preventDefault();activate(tab.hash);}));activate(location.hash);

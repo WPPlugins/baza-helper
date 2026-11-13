@@ -118,6 +118,48 @@ final class Activity {
 		return $rows;
 	}
 
+	/** The words for how often a task repeats: WordPress's own name for the schedule (`Once Daily`, `Every five minutes`), never the key. */
+	public static function schedule_label( string $key ): string {
+		if ( '' === $key || 'once' === $key ) {
+			return __( 'Once', 'baza-helper' );
+		}
+
+		$known = function_exists( 'wp_get_schedules' ) ? wp_get_schedules() : array();
+
+		if ( ! empty( $known[ $key ]['display'] ) ) {
+			return (string) $known[ $key ]['display'];
+		}
+
+		return self::words( $key );
+	}
+
+	/** What a background task does, in words (the hook name is the tooltip). Unknown hooks of the plugin are made readable from their name. */
+	public static function task_label( string $hook ): string {
+		$names = array(
+			'baza_helper_entries_cleanup'    => __( 'Form entries: remove the old ones', 'baza-helper' ),
+			'baza_helper_storage_cleanup'    => __( 'Data and storage: apply the retention periods', 'baza-helper' ),
+			'baza_helper_image_css_prune'    => __( 'Images: remove unused stylesheet copies', 'baza-helper' ),
+			'baza_helper_image_css'          => __( 'Images: make a stylesheet copy', 'baza-helper' ),
+			'baza_helper_image_formats_batch' => __( 'Images: convert a batch of pictures', 'baza-helper' ),
+			'baza_helper_images_parent_ready' => __( 'Images: convert the pictures of a saved post', 'baza-helper' ),
+			'baza_helper_translate_tick'     => __( 'Translation: work through the queue', 'baza-helper' ),
+			'baza_helper_redirects_prune'    => __( 'Redirects: remove old records of missing pages', 'baza-helper' ),
+			'baza_helper_cache_cleanup'      => __( 'Page cache: remove expired pages', 'baza-helper' ),
+			'baza_helper_cache_warm_batch'   => __( 'Page cache: warm the next pages', 'baza-helper' ),
+			'baza_helper_fonts_local_build'  => __( 'Google Fonts: save the fonts on this site', 'baza-helper' ),
+			'baza_helper_woo_clean'          => __( 'WooCommerce: clean up', 'baza-helper' ),
+		);
+
+		return $names[ $hook ] ?? self::words( $hook );
+	}
+
+	/** `baza_helper_some_task_name` as "Some task name". */
+	private static function words( string $key ): string {
+		$text = trim( str_replace( '_', ' ', (string) preg_replace( '/^baza_helper_/', '', $key ) ) );
+
+		return '' === $text ? $key : ucfirst( $text );
+	}
+
 	/** The scheduled tasks of Baza Helper. @return array<int,array<string,string>> */
 	private static function tasks(): array {
 		$out  = array();
@@ -131,7 +173,7 @@ final class Activity {
 				foreach ( (array) $events as $event ) {
 					$out[ $hook ] = array(
 						'hook'     => (string) $hook,
-						'schedule' => ! empty( $event['schedule'] ) ? (string) $event['schedule'] : __( 'once', 'baza-helper' ),
+						'schedule' => self::schedule_label( ! empty( $event['schedule'] ) ? (string) $event['schedule'] : 'once' ),
 						'next'     => (int) $time <= $now ? __( 'due now', 'baza-helper' ) : /* translators: %s: time until the task runs. */ sprintf( __( 'in %s', 'baza-helper' ), human_time_diff( $now, (int) $time ) ),
 					);
 				}
@@ -145,9 +187,10 @@ final class Activity {
 		global $wpdb;
 		$out     = array();
 		$uploads = wp_get_upload_dir();
+		$formats_label = __( 'Lighter copies of pictures (WebP)', 'baza-helper' );
 		$dirs    = array(
 			'baza-helper-cache'         => __( 'Page cache and merged stylesheets', 'baza-helper' ),
-			'baza-helper-image-formats' => __( 'Lighter copies of pictures (WebP, AVIF)', 'baza-helper' ),
+			'baza-helper-image-formats' => $formats_label,
 			'baza-helper-fonts'         => __( 'Google Fonts files kept on this site', 'baza-helper' ),
 		);
 		foreach ( $dirs as $dir => $label ) {
@@ -263,7 +306,7 @@ final class Activity {
 		if ( $tasks ) {
 			echo '<div class="baza-helper-ui-card"><h3>' . esc_html__( 'Background tasks', 'baza-helper' ) . '</h3><p class="description">' . esc_html__( 'Scheduled with WP-Cron; they run when the site is visited.', 'baza-helper' ) . '</p><ul class="baza-helper-act-list">';
 			foreach ( $tasks as $task ) {
-				echo '<li class="baza-helper-act-row is-on" data-act-state="on"' . ( $is_hidden( 'on' ) ? ' hidden' : '' ) . '><span class="baza-helper-act-state">' . esc_html( $task['schedule'] ) . '</span><div class="baza-helper-act-text"><strong>' . esc_html( $task['hook'] ) . '</strong><span>' . esc_html( $task['next'] ) . '</span></div></li>';
+				echo '<li class="baza-helper-act-row is-on" data-act-state="on"' . ( $is_hidden( 'on' ) ? ' hidden' : '' ) . '><span class="baza-helper-act-state">' . esc_html( $task['schedule'] ) . '</span><div class="baza-helper-act-text"><strong title="' . esc_attr( $task['hook'] ) . '">' . esc_html( self::task_label( $task['hook'] ) ) . '</strong><span>' . esc_html( $task['next'] ) . '</span></div></li>';
 			}
 			echo '</ul></div>';
 		}

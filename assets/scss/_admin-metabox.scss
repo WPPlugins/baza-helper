@@ -99,6 +99,13 @@
         font-size: var(--baza-helper-ui-font-size-s);
         color: var(--baza-helper-metabox-ink);
 
+        // The same size on every screen that holds the box. On the screens of terms the box sits in a table of WordPress's forms, whose rules give
+        // the labels a size of their own, larger than the 13 px a field has in the box of a post; a rule on the element itself beats what the box
+        // would inherit, so the labels say it themselves (only labels: the notes and the small print keep their own, smaller sizes).
+        :is(label, legend):not(#baza-helper-x) {
+            font-size: var(--baza-helper-ui-font-size-s);
+        }
+
         .baza-helper-landing-admin:not(#baza-helper-x) {
             max-width: var(--baza-helper-size-960);
             margin-inline: auto;

@@ -23,10 +23,11 @@ final class Helpers {
 	 * @return array<string,array{title:string,text:string,available:bool,default?:int}>
 	 */
 	public static function all(): array {
+		$replace_text = __( 'A pencil in the corner of a picture of the media library while the pointer is over it. It picks a new file, replaces the picture at once, makes the WebP copies and updates the page without a reload.', 'baza-helper' );
 		$list = array(
 			'replace-image' => array(
 				'title'     => __( 'Replace image button', 'baza-helper' ),
-				'text'      => __( 'A pencil in the corner of a picture of the media library while the pointer is over it. It picks a new file, replaces the picture at once, makes the WebP/AVIF copies and updates the page without a reload.', 'baza-helper' ),
+				'text'      => $replace_text,
 				'available' => class_exists( '\\BazaHelper\\FrontReplace' ),
 			),
 			'list-filters'  => array(
@@ -60,6 +61,9 @@ final class Helpers {
 		}
 		if ( class_exists( '\\BazaHelper\\ProtectHelpers' ) ) {
 			$list += ProtectHelpers::rows();
+		}
+		if ( class_exists( '\\BazaHelper\\DraftNotice' ) ) {
+			$list += DraftNotice::rows();
 		}
 		if ( class_exists( '\\BazaHelper\\WooHelpers' ) && class_exists( 'WooCommerce' ) ) {
 			$list += WooHelpers::rows();
@@ -111,6 +115,8 @@ final class Helpers {
 		foreach ( array_keys( self::all() ) as $id ) {
 			$out[ $id ] = empty( $input[ $id ] ) ? 0 : 1;
 		}
+		// Not a helper: the post types the draft warning looks at.
+		$out['draft_types'] = array_values( array_filter( array_map( 'sanitize_key', isset( $input['draft_types'] ) && is_array( $input['draft_types'] ) ? $input['draft_types'] : array() ), 'post_type_exists' ) );
 
 		return $out;
 	}

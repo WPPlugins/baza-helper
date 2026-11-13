@@ -37,11 +37,12 @@ final class Assets {
 		$tool = array( 'site-tools' );
 		return array(
 			'coloris'                => array( 'assets/vendor/coloris/coloris.min.js', array() ),
-			'settings'               => array( 'assets/js/admin/theme-settings.js', array( 'core', 'coloris', 'wp-color-picker' ) ),
+			'settings'               => array( 'assets/js/admin/theme-settings.js', array( 'core', 'coloris', 'wp-color-picker', 'media-field' ) ),
 			'menu'                   => array( 'assets/js/admin/theme-menu.js', array( 'settings' ) ),
 			'site-tools'             => array( 'assets/js/admin/site-tools.js', array( 'settings' ) ),
 			'dashboard'              => array( 'assets/js/admin/dashboard.js', $tool ),
 			'db-cleanup'             => array( 'assets/js/admin/db-cleanup.js', $tool ),
+			'storage'                => array( 'assets/js/admin/storage.js', $tool ),
 			'antivirus'              => array( 'assets/js/admin/antivirus.js', $tool ),
 			'unused-images'          => array( 'assets/js/admin/unused-images.js', $tool ),
 			'backup'                 => array( 'assets/js/admin/backup.js', $tool ),
@@ -65,6 +66,7 @@ final class Assets {
 			'translation-links-editor' => array( 'assets/js/translation-links-editor.js', array( 'translation-links', 'wp-plugins', 'wp-element', 'wp-data', 'wp-editor', 'wp-edit-post' ) ),
 			'cf7'                    => array( 'assets/js/admin/cf7.js', $tool ),
 			'family'                 => array( 'assets/js/admin/family.js', array( 'toast' ) ),
+			'media-field'            => array( 'assets/js/admin/media-field.js', array( 'toast' ) ),
 			'duplicate-editor'       => array( 'assets/js/duplicate-editor.js', array( 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components' ) ),
 			'order-settings'         => array( 'assets/js/admin/order-settings.js', $tool ),
 			'cyr-to-lat'             => array( 'assets/js/admin/cyr-to-lat.js', $tool ),
@@ -86,7 +88,7 @@ final class Assets {
 			'critical-collector'     => array( 'tools/critical-css/collector.js', array() ),
 			'critical-assemble'      => array( 'tools/critical-css/assemble.js', array() ),
 			'critical-css'           => array( 'assets/js/admin/critical-css.js', array( 'critical-collector', 'critical-assemble' ) ),
-			'content-review'         => array( 'assets/js/admin/content-review.js', array( 'jquery', 'core', 'media-editor' ) ),
+			'content-review'         => array( 'assets/js/admin/content-review.js', array( 'jquery', 'core', 'media-editor', 'media-field' ) ),
 			'internal-links'         => array( 'assets/js/admin/internal-links.js', array( 'jquery', 'core' ) ),
 			'search-insights'        => array( 'assets/js/admin/search-insights.js', array( 'jquery', 'core', 'apexcharts' ) ),
 			'tooltip'                => array( 'assets/js/admin/tooltip.js', array() ),
@@ -196,6 +198,10 @@ final class Assets {
 			if ( $file ) {
 				wp_register_script( self::handle( $key ), $file[0], self::handles( $module[1] ), 'apexcharts' === $key ? '3.54.1' : $file[2], true );
 			}
+		}
+		// The words of the picture picker go with its script wherever it is loaded (also as a dependency of another script).
+		if ( function_exists( 'baza_helper_media_field_i18n' ) && wp_script_is( self::handle( 'media-field' ), 'registered' ) ) {
+			wp_localize_script( self::handle( 'media-field' ), 'bazaHelperMedia', array( 'i18n' => baza_helper_media_field_i18n() ) );
 		}
 		foreach ( self::front_scripts() as $key => $module ) {
 			$file = self::file( $module[0] );

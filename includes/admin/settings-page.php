@@ -585,6 +585,12 @@ function baza_helper_settings_tabs(): array {
 		'title'    => __( 'Dev / staging', 'baza-helper' ),
 		'includes' => array( 'tab-environment.php' ),
 	);
+	$baza_helper_inner_tabs['storage']       = array(
+		'group'    => 'developer',
+		'title'    => __( 'Data & storage', 'baza-helper' ),
+		'heading'  => __( 'Data and storage', 'baza-helper' ),
+		'includes' => array( 'tab-storage.php' ),
+	);
 	$baza_helper_inner_tabs['access']        = array(
 		'group'    => 'developer',
 		'title'    => __( 'Access & data', 'baza-helper' ),

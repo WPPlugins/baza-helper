@@ -30,6 +30,7 @@ $baza_helper_options = array(
 	'ulp_settings',
 	'baza_helper_modules',
 	'baza_helper_access',
+	'baza_helper_storage',
 	'baza_helper_environment',
 	'baza_helper_environment_log',
 	'baza_helper_security',
@@ -100,6 +101,7 @@ $baza_helper_delete = static function ( $site_id = 0 ) use ( $baza_helper_option
 	delete_metadata( 'term', 0, '_baza_helper_seo', '', true ); // The SEO title and description of terms.
 
 	wp_clear_scheduled_hook( 'baza_helper_redirects_prune' );
+	wp_clear_scheduled_hook( 'baza_helper_storage_cleanup' );
 	wp_clear_scheduled_hook( 'baza_helper_image_css_prune' );
 	wp_clear_scheduled_hook( 'baza_helper_woo_clean' );
 	foreach ( array( 'baza_helper_av_sync', 'baza_helper_av_scheduled', 'baza_helper_av_continue', 'baza_helper_av_watch' ) as $baza_helper_av_hook ) {

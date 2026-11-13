@@ -28,7 +28,7 @@ final class Admin {
 				global $post;
 				if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) && $post instanceof \WP_Post && PageSEO::supports( $post->post_type ) ) {
 					$GLOBALS['baza_helper_seo_page_id'] = $post->ID; } // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Local variable in an included template.
-				wp_enqueue_media();
+				baza_helper_media_field_assets();
 				\BazaHelper\Assets::style();
 				// The mark before the metabox title (a title made of markup would leak into every label that repeats it).
 				wp_add_inline_style( \BazaHelper\Assets::ADMIN, '#baza-helper-page-seo .hndle::before{content:"";display:inline-block;width:22px;height:22px;margin-inline-end:8px;vertical-align:-6px;border-radius:5px;background:url("' . esc_url( BAZA_HELPER_URL . 'assets/images/logo-mark.svg' ) . '") center/contain no-repeat}' );
@@ -184,7 +184,22 @@ final class Admin {
 			} echo '</select>'; } elseif ( 'textarea' === $type ) {
 				echo '<textarea class="baza-helper-field-input" rows="3" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">' . esc_textarea( $value ) . '</textarea>'; } elseif ( 'events' === $type ) {
 				echo '<input type="text" id="' . esc_attr( $id ) . '" data-baza-helper-landing-event-map name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', $value ) ) . '">'; } elseif ( 'media' === $type ) {
-					echo '<input class="baza-helper-field-input" type="number" min="0" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . absint( $value ) . '"><button type="button" class="button baza-helper-landing-media" data-input="' . esc_attr( $id ) . '">' . esc_html__( 'Choose image', 'baza-helper' ) . '</button>'; } else {
+					// A picture for sharing: Facebook and others show 1200 x 630 px best and refuse very small ones.
+					baza_helper_media_field(
+						array(
+							'name'       => $name,
+							'id'         => $id,
+							'value'      => $value,
+							'store'      => 'id',
+							'shape'      => 'wide',
+							'mimes'      => array( 'image/jpeg', 'image/png', 'image/webp' ),
+							'min_width'  => 600,
+							'min_height' => 315,
+							'max_bytes'  => 8 * MB_IN_BYTES,
+							'title'      => $label,
+							'hint'       => __( 'Drop a picture here, or click to choose one. 1200 x 630 px is best, at least 600 x 315 px. JPG, PNG or WebP, up to 8 MB.', 'baza-helper' ),
+						)
+					); } else {
 					echo '<input class="baza-helper-field-input" type="' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '">'; }
 					if ( $help ) {
 						echo '<p class="description">' . esc_html( $help ) . '</p>'; }

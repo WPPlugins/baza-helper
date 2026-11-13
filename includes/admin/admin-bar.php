@@ -115,6 +115,9 @@ final class AdminBar {
 		if ( class_exists( '\\BazaHelper\\Llms' ) ) {
 			$out = array_merge( $out, Llms::warnings( $tool( 'llms' ) ) );
 		}
+		if ( class_exists( '\\BazaHelper\\DraftNotice' ) ) {
+			$out = array_merge( $out, DraftNotice::warnings() );
+		}
 		return $out;
 	}
 

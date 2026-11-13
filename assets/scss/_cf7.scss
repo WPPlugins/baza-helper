@@ -16,15 +16,15 @@
     .baza-helper-cf7-matrix {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: var(--baza-helper-space-3);
     }
 
     // A text and, under it, one cell per language: any number of languages fits the card.
     .baza-helper-cf7-row {
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        padding: 12px 14px;
+        gap: var(--baza-helper-space-3);
+        padding: var(--baza-helper-space-3) var(--baza-helper-space-4);
         border: 1px solid #e5e5e1;
         border-radius: 10px;
         background: #fff;

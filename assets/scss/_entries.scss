@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 $gap: 16px;
 $radius: 10px;
 $yellow: #ffe050;
@@ -488,6 +490,7 @@ $yellow: #ffe050;
         margin: 0;
         padding: var(--baza-helper-space-1) var(--baza-helper-space-1) var(--baza-helper-space-1) var(--baza-helper-space-3);
         overflow: auto;
+        @include scrollbar;
         list-style: none;
         --baza-helper-fade-top: 0px;
         --baza-helper-fade-bottom: 0px;

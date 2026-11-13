@@ -750,7 +750,9 @@
             $menu.prop('hidden', !open);
             $btn.attr('aria-expanded', open ? 'true' : 'false');
         });
-        $menu.on('click', function (event) { event.stopPropagation(); if ($(event.target).closest('a, button').length) setTimeout(close, 0); });
+        // A click on a tab in the menu goes on to the handlers of the screen (they listen on a parent: stopping it here made a tab in the "..." menu do
+        // nothing); only a click on the menu itself is kept from reaching the document, which would close it.
+        $menu.on('click', function (event) { if ($(event.target).closest('a, button').length) setTimeout(close, 0); else event.stopPropagation(); });
         $(document).on('click', close).on('keydown', function (event) { if (event.key === 'Escape') close(); });
 
         // The current tab changes (a click, or the script of the tool): the label and the visible set follow it.

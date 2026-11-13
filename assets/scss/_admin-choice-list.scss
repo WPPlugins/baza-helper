@@ -19,11 +19,6 @@
             min-block-size: var(--baza-helper-control-height);
             padding-inline: var(--baza-helper-space-1);
             border-radius: var(--baza-helper-radius-sm);
-            transition: background-color var(--baza-helper-duration-fast, var(--baza-helper-duration-fast)) ease;
-
-            &:hover {
-                background: var(--baza-helper-hover);
-            }
         }
 
         .baza-helper-choice__label {

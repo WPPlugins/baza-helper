@@ -82,6 +82,23 @@
 
     var origin = null, before = '';
 
+    // While a row is dragged the rest of the table must stay as it is. The dragged row is taken out of the table, and a table that sizes its columns
+    // from its content (one with a wide cell in that row: the language flags) shares the room again among the rows that are left, so the columns
+    // jump and the titles wrap. The columns are pinned to the widths they have now, with the table, and let go when the row is dropped.
+    function freeze() {
+        var $heads = $table.find('thead tr').first().children().filter(function () { return $(this).css('display') !== 'none'; });
+        if (!$heads.length) return;
+        var $cols = $('<colgroup class="baza-helper-order-cols"></colgroup>');
+        $heads.each(function () { $cols.append($('<col>').css('width', this.getBoundingClientRect().width + 'px')); });
+        var box = $table[0].getBoundingClientRect().width;
+        $table.children('.baza-helper-order-cols').remove();
+        $table.prepend($cols).css({ tableLayout: 'fixed', width: box + 'px' });
+    }
+    function thaw() {
+        $table.children('.baza-helper-order-cols').remove();
+        $table.css({ tableLayout: '', width: '' });
+    }
+
     $list.addClass('baza-helper-order-on').sortable({
         items: '> ' + rows,
         handle: '.baza-helper-order-handle',
@@ -95,6 +112,7 @@
             // The dragged row keeps the size of the row it was lifted from. Taken out of the table it would measure its cells on its own and come
             // out wider than the table (wrapped titles, long words, a column more or less than the others), so every cell gets the exact width it
             // has now (border box, as it is drawn - the content width of .width() ignores the padding and the borders) and the row is a fixed layout.
+            freeze();
             var box = $table[0].getBoundingClientRect().width;
             var widths = row.children().map(function () { return this.getBoundingClientRect().width; }).get();
             row.children().each(function (i) {
@@ -125,6 +143,7 @@
             if (kids.length) item.after(kids.show());
             item.removeClass('is-lifted');
             $table.removeClass('is-sorting');
+            thaw();
             window.setTimeout(function () { dragging = false; }, 0);
             if (rowIds().join(',') !== before) {
                 flashed = item.add(kids);

@@ -2060,10 +2060,13 @@
                 if (model.get('url')) showThumb(); else model.fetch().done(showThumb);
             }
             var $pick = button(i18n.chooseImage || 'Choose image', function () {
-                if (!window.wp || !wp.media) { say(t('mediaMissing', 'The media library is not available on this screen.'), true); return; }
-                var frame = wp.media({ multiple: false, library: { type: 'image' } });
-                frame.on('select', function () { item.icon_id = frame.state().get('selection').first().id; scheduleSave(); renderEditPanel(item.id); });
-                frame.open();
+                // The one picture picker of the plugin (assets/js/admin/media-field.js); it says itself when the library is not there.
+                BazaHelperMediaField.pick({}).then(function (attachment) {
+                    if (!attachment) return;
+                    item.icon_id = attachment.id;
+                    scheduleSave();
+                    renderEditPanel(item.id);
+                });
             });
             var $clear = button(i18n.removeImage, function () { item.icon_id = 0; scheduleSave(); renderEditPanel(item.id); }).prop('hidden', !item.icon_id);
             $icon.append($('<div class="baza-helper-menu-icon-row"></div>').append($thumb, $pick, $clear));
@@ -2299,15 +2302,12 @@
             if ('image' === block.type) {
                 // A picture with its buttons, then the fields one under the other in the same label-above-field form as the rest of this panel.
                 function pickImage() {
-                    if (!window.wp || !wp.media) { say(t('mediaMissing', 'The media library is not available on this screen.'), true); return; }
-                    var frame = wp.media({ multiple: false, library: { type: 'image' } });
-                    frame.on('select', function () {
-                        var attachment = frame.state().get('selection').first().toJSON();
+                    BazaHelperMediaField.pick({}).then(function (attachment) {
+                        if (!attachment) return;
                         block.url = attachment.url;
                         scheduleSave();
                         renderEditPanel(item.id);
                     });
-                    frame.open();
                 }
                 var $media = $('<div class="baza-helper-menu-image-pick"></div>');
                 if (block.url) $media.append($('<img class="baza-helper-menu-block-image-preview" alt="">').attr('src', block.url));

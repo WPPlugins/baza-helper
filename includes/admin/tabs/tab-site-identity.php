@@ -27,6 +27,11 @@ $baza_helper_icons    = \BazaHelper\SiteIdentity\Manager::preview_data();
 	<div class="baza-helper-ui-card">
 		<h3><?php esc_html_e( 'Icon appearance', 'baza-helper' ); ?></h3>
 		<p class="description"><?php esc_html_e( 'Light and dark refer to the browser interface. Save to regenerate all icons using these settings.', 'baza-helper' ); ?></p>
+		<div class="baza-helper-fields">
+			<?php
+			baza_helper_site_tool_field( 'baza_helper_site_identity', 'svg_recolor', __( 'Recolor SVG artwork', 'baza-helper' ), $baza_helper_identity['svg_recolor'], 'checkbox', array(), __( 'Paint an SVG site icon in the artwork colors below. Only for an SVG icon; a picture in another format keeps its own colors.', 'baza-helper' ) );
+			?>
+		</div>
 		<div class="baza-helper-icon-appearance-grid">
 		<?php
 		foreach ( array(
@@ -45,7 +50,6 @@ $baza_helper_icons    = \BazaHelper\SiteIdentity\Manager::preview_data();
 		</div>
 		<div class="baza-helper-fields">
 			<?php
-			baza_helper_site_tool_field( 'baza_helper_site_identity', 'svg_recolor', __( 'Recolor SVG artwork', 'baza-helper' ), $baza_helper_identity['svg_recolor'], 'checkbox' );
 			baza_helper_site_tool_field( 'baza_helper_site_identity', 'icon_padding', __( 'Artwork inset (%)', 'baza-helper' ), $baza_helper_identity['icon_padding'], 'number', array(), __( 'The empty margin around the artwork, from 0 to 30. 0 (the default) lets the picture fill the whole square, as the icons of other sites fill the browser tab and the bookmark; add a margin, for example 8, for a loose logo without a background of its own. Save to make the icons again.', 'baza-helper' ) );
 			baza_helper_site_tool_field(
 				'baza_helper_site_identity',
@@ -60,7 +64,6 @@ $baza_helper_icons    = \BazaHelper\SiteIdentity\Manager::preview_data();
 			);
 			?>
 		</div>
-		<p class="description"><?php esc_html_e( 'SVG colors can be preserved or replaced. Raster artwork keeps its original colors. Inset: 0–30%.', 'baza-helper' ); ?></p>
 	</div>
 	<div class="baza-helper-ui-card">
 		<h3><?php esc_html_e( 'Generated icon previews', 'baza-helper' ); ?></h3>

@@ -64,7 +64,10 @@ $baza_helper_el_flags = Report::elementor_switches();
 
 	<div class="baza-helper-ui-card">
 		<h3><?php esc_html_e( 'Slideshow backgrounds', 'baza-helper' ); ?></h3>
-		<p class="description"><?php esc_html_e( 'For sections with a "Slideshow" background. These work together with the converted AVIF / WebP copies from the WebP / AVIF tab.', 'baza-helper' ); ?></p>
+		<?php
+		$slide_note = __( 'For sections with a "Slideshow" background. These work together with the converted WebP copies from the Images tab.', 'baza-helper' );
+		?>
+		<p class="description"><?php echo esc_html( $slide_note ); ?></p>
 		<div class="baza-helper-fields">
 			<?php
 			baza_helper_site_tool_field( 'baza_helper_elementor', 'slide_preload', __( 'Preload the first slide', 'baza-helper' ), $baza_helper_el['slide_preload'], 'checkbox', array(), __( 'The picture the visitor waits for is requested while the head is read, with high priority.', 'baza-helper' ) );

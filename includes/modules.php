@@ -196,6 +196,9 @@ final class Modules {
 		$off = __( 'Off', 'baza-helper' );
 		$yn  = static fn( $v ) => $v ? $on : $off;
 
+		$replace_tool_text = __( 'Swap the file of an image in the media library (same ID, title, alt text and URL, with sizes and WebP made again), or compress one image on purpose: preview the result, keep a copy of the original and restore it in one click.', 'baza-helper' );
+		$replace_tool_on = __( 'New WebP copies are made automatically', 'baza-helper' );
+		$replace_tool_off = __( 'Turn on WebP to make copies too', 'baza-helper' );
 		$list = array(
 			'menu'          => array(
 				'title'     => __( 'Menu studio', 'baza-helper' ),
@@ -394,11 +397,11 @@ final class Modules {
 			),
 			'media-replace' => array(
 				'title'     => __( 'Replace image', 'baza-helper' ),
-				'text'      => __( 'Swap the file of an image in the media library (same ID, title, alt text and URL, with sizes and WebP/AVIF made again), or compress one image on purpose: preview the result, keep a copy of the original and restore it in one click.', 'baza-helper' ),
+				'text'      => $replace_tool_text,
 				'group'     => 'content',
 				'available' => class_exists( '\\BazaHelper\\MediaReplace' ),
-				'status'    => static function (): array {
-					return array( class_exists( '\\BazaHelper\\ImageFormats\\Config' ) && \BazaHelper\ImageFormats\Config::get()['enabled'] ? __( 'New WebP/AVIF copies are made automatically', 'baza-helper' ) : __( 'Turn on WebP / AVIF to make copies too', 'baza-helper' ) );
+				'status'    => static function () use ( $replace_tool_on, $replace_tool_off ): array {
+					return array( class_exists( '\\BazaHelper\\ImageFormats\\Config' ) && \BazaHelper\ImageFormats\Config::get()['enabled'] ? $replace_tool_on : $replace_tool_off );
 				},
 			),
 			'redirects'     => array(

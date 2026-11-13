@@ -61,6 +61,14 @@
         align-items: center;
         gap: var(--baza-helper-space-1);
         min-width: 0;
+        // The line under the header of an OPEN accordion: drawn inside the header (an inset shadow, so the height never changes), clear while
+        // it is closed and fading in with the opening.
+        box-shadow: inset 0 calc(var(--baza-helper-border-width) * -1) 0 0 transparent;
+        transition: box-shadow .3s ease;
+    }
+
+    .baza-helper-wrap .baza-helper-acc.is-open > .baza-helper-acc-head {
+        box-shadow: inset 0 calc(var(--baza-helper-border-width) * -1) 0 0 var(--baza-helper-line, var(--baza-helper-ui-core-border));
     }
 
     .baza-helper-wrap .baza-helper-acc-toggle {
@@ -146,6 +154,7 @@
 
     @media (prefers-reduced-motion: reduce) {
         .baza-helper-wrap .baza-helper-acc-panel,
+        .baza-helper-wrap .baza-helper-acc-head,
         .baza-helper-wrap .baza-helper-acc-toggle::after {
             transition: none;
         }

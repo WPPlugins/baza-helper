@@ -1691,19 +1691,22 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
             }
         }
 
-        .baza-helper-menu-lang-tab.is-filled::after {
-            content: '';
-            display: inline-block;
-            width: var(--baza-helper-space-1-5);
-            height: var(--baza-helper-space-1-5);
-            margin-inline-start: var(--baza-helper-space-1-5);
-            border-radius: 50%;
-            background: var(--baza-helper-brand-yellow);
-            vertical-align: middle;
+        .baza-helper-menu-lang-tab.is-filled {
+            position: relative;
         }
 
-        .baza-helper-menu-lang-tab.is-active.is-filled::after {
+        .baza-helper-menu-lang-tab.is-filled::after {
+            content: '';
+            position: absolute;
+            inset-block-start: calc(var(--baza-helper-space-1) * -0.5);
+            inset-inline-end: calc(var(--baza-helper-space-1) * -0.5);
+            width: var(--baza-helper-space-2-5);
+            height: var(--baza-helper-space-2-5);
+            box-sizing: border-box;
+            border: var(--baza-helper-border-width-thick, 2px) solid var(--baza-helper-ui-core-text);
+            border-radius: 50%;
             background: var(--baza-helper-brand-yellow);
+            pointer-events: none;
         }
 
         .baza-helper-menu-item-tools {

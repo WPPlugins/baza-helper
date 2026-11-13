@@ -3,7 +3,7 @@
  * Plugin Name:       Baza Helper
  * Plugin URI:        https://bazadevelopers.com/products/baza-helper/
  * Description:       Site tools that work with any theme: WebP images, speed, technical SEO, redirects, translation, forms, backup and security, on one dashboard.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Baza Developers
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BAZA_HELPER_VERSION', '1.1.1' );
+define( 'BAZA_HELPER_VERSION', '1.1.2' );
 define( 'BAZA_HELPER_FILE', __FILE__ );
 define( 'BAZA_HELPER_DOCS_URL', 'https://bazadevelopers.com/docs/baza-helper/' );
 define( 'BAZA_HELPER_DIR', plugin_dir_path( __FILE__ ) );
@@ -49,6 +49,7 @@ require_once BAZA_HELPER_DIR . 'includes/frontend.php';
 
 // Which tools are on (a tool that is off is not loaded at all).
 require_once BAZA_HELPER_DIR . 'includes/access.php';
+require_once BAZA_HELPER_DIR . 'includes/storage/storage.php';
 require_once BAZA_HELPER_DIR . 'includes/paths.php';
 require_once BAZA_HELPER_DIR . 'includes/filters.php';
 require_once BAZA_HELPER_DIR . 'includes/secrets.php';
@@ -87,6 +88,7 @@ if ( \BazaHelper\Modules::enabled( 'helpers' ) ) {
 	require_once BAZA_HELPER_DIR . 'includes/helpers/tidy.php';
 	require_once BAZA_HELPER_DIR . 'includes/helpers/woo.php';
 	require_once BAZA_HELPER_DIR . 'includes/helpers/protect.php';
+	require_once BAZA_HELPER_DIR . 'includes/helpers/draft-notice.php';
 }
 if ( \BazaHelper\Modules::enabled( 'media-replace' ) ) {
 	require_once BAZA_HELPER_DIR . 'includes/media-replace/media-replace.php';
@@ -121,6 +123,7 @@ if ( \BazaHelper\Modules::enabled( 'duplicate' ) ) {
 }
 if ( \BazaHelper\Modules::enabled( 'translation-links' ) ) {
 	require_once BAZA_HELPER_DIR . 'includes/translation-links/translation-links.php';
+	require_once BAZA_HELPER_DIR . 'includes/translation-links/terms.php';
 	require_once BAZA_HELPER_DIR . 'includes/translation-links/multi-edit.php';
 }
 if ( \BazaHelper\Modules::enabled( 'cf7' ) ) {

@@ -1,8 +1,8 @@
 <?php
 /**
- * WP-CLI: generate WebP / AVIF copies of the media library from the command line.
+ * WP-CLI: generate the lighter copies of the media library from the command line.
  *
- * The same job as the dashboard's WebP / AVIF tab (same settings, same worker, same results), but run
+ * The same job as the dashboard's Images tab (same settings, same worker, same results), but run
  * in the shell with no browser, no cron and no time limit of a web request.
  *
  * @package BazaHelper
@@ -19,16 +19,16 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 }
 
 /**
- * Generates WebP / AVIF copies of the images in the media library.
+ * Generates the lighter copies of the images in the media library.
  */
 final class Cli {
 
 	/**
-	 * Generates WebP / AVIF copies of every image in the media library.
+	 * Generates the lighter copies of every image in the media library.
 	 *
 	 * Starts a job (or resumes a paused one) and works through it in this process until it is
 	 * finished. Which formats are made, the quality, the batch size and the pixel limit come from the
-	 * WebP / AVIF tab of Baza Helper; the image manager must be enabled there first. Files that already
+	 * Images tab of Baza Helper; the image manager must be enabled there first. Files that already
 	 * have a current copy are skipped, so it is safe to run again after adding images.
 	 *
 	 * ## OPTIONS
@@ -40,7 +40,7 @@ final class Cli {
 	 * : Encode every copy again, even those that already exist (the default only makes the missing ones).
 	 *
 	 * [--enable]
-	 * : Turn the image manager on first (the same switch as on the WebP / AVIF tab).
+	 * : Turn the image manager on first (the same switch as on the Images tab).
 	 *
 	 * ## EXAMPLES
 	 *
@@ -93,7 +93,7 @@ final class Cli {
 		if ( is_wp_error( $result ) ) {
 			$message = $result->get_error_message();
 			if ( 'baza_helper_images_disabled' === $result->get_error_code() ) {
-				$message .= ' ' . __( 'Run the command with --enable, or switch it on in Baza Helper, WebP / AVIF.', 'baza-helper' );
+				$message .= ' ' . __( 'Run the command with --enable, or switch it on in Baza Helper, Images.', 'baza-helper' );
 			}
 			\WP_CLI::error( $message );
 		}
@@ -131,7 +131,6 @@ final class Cli {
 		}
 		$caps = $status['capabilities'];
 		\WP_CLI::line( 'WebP encoder: ' . ( $caps['webp'] ? 'yes' : 'no' ) );
-		\WP_CLI::line( 'AVIF encoder: ' . ( $caps['avif'] ? 'yes' : 'no' ) );
 		\WP_CLI::line( 'State: ' . $status['state'] );
 		if ( 'idle' === $status['state'] ) {
 			return;

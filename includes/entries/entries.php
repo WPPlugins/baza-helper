@@ -84,6 +84,14 @@ final class Entries {
 				}
 				$posted   = (array) $submission->get_posted_data();
 				$uploaded = (array) $submission->uploaded_files();
+				// An acceptance box says 1 when it was ticked: it is kept as Yes (and No when it was left empty).
+				if ( method_exists( $form, 'scan_form_tags' ) ) {
+					foreach ( (array) $form->scan_form_tags( array( 'basetype' => 'acceptance' ) ) as $tag ) {
+						if ( ! empty( $tag->name ) ) {
+							$posted[ $tag->name ] = self::switch_value( $posted[ $tag->name ] ?? '' );
+						}
+					}
+				}
 				// A file field says which file was sent (its name), not the code CF7 keeps for it.
 				foreach ( $uploaded as $field => $paths ) {
 					$names = array_map( 'basename', array_filter( (array) $paths, 'is_string' ) );
@@ -102,7 +110,8 @@ final class Entries {
 			static function ( $record ): void {
 				$fields = array();
 				foreach ( (array) $record->get( 'fields' ) as $id => $field ) {
-					$fields[ '' !== (string) ( $field['title'] ?? '' ) ? $field['title'] : $id ] = $field['value'] ?? '';
+					$value = 'acceptance' === (string) ( $field['type'] ?? '' ) ? self::switch_value( $field['value'] ?? '' ) : ( $field['value'] ?? '' );
+					$fields[ '' !== (string) ( $field['title'] ?? '' ) ? $field['title'] : $id ] = $value;
 				}
 				self::record( 'Elementor', (string) $record->get_form_settings( 'form_name' ), $fields );
 			}
@@ -128,7 +137,7 @@ final class Entries {
 						continue;
 					}
 					$value = class_exists( '\RGFormsModel' ) ? \RGFormsModel::get_lead_field_value( $entry, $field ) : ( $entry[ (string) $field->id ] ?? '' );
-					$out[ (string) $field->label ] = $value;
+					$out[ (string) $field->label ] = 'consent' === (string) $field->type ? self::switch_value( $value ) : $value;
 				}
 				self::record( 'Gravity Forms', (string) ( $form['title'] ?? '' ), $out );
 			},
@@ -294,6 +303,50 @@ final class Entries {
 	}
 
 	/** A value as one line of text. @param mixed $value Field value. */
+	/** Field names that are a consent or an agreement box: a value `1` or `on` in one of them means Yes. */
+	private const SWITCH_LABEL = '/accept|agree|consent|gdpr|privacy|policy|terms|subscribe|opt[ _-]?in|соглас|погодж|політик|умов/iu';
+
+	/**
+	 * The answer of a switch (a consent box, an acceptance field) as the words Yes or No. English in the entry; fields_of() shows them in the language of
+	 * the person who reads. Used where the form plugin says what the field is (a type), so a real `1` (a quantity) is never touched.
+	 *
+	 * @param mixed $value What the form plugin sent.
+	 */
+	private static function switch_value( $value ): string {
+		$text = strtolower( trim( is_array( $value ) ? (string) reset( $value ) : (string) $value ) );
+
+		return in_array( $text, array( '', '0', 'off', 'no', 'false', 'unchecked' ), true ) ? 'No' : 'Yes';
+	}
+
+	/**
+	 * What a field's text looks like on screen. The words Yes and No (kept by switch_value()) are shown in the language of the reader; an older entry
+	 * that kept the raw `1` or `on` of a consent box is read as Yes by the name of its field (accept, agree, consent, privacy, terms ...), never by the
+	 * value alone.
+	 */
+	public static function shown( string $label, string $text ): string {
+		if ( 'Yes' === $text ) {
+			return __( 'Yes', 'baza-helper' );
+		}
+
+		if ( 'No' === $text ) {
+			return __( 'No', 'baza-helper' );
+		}
+
+		if ( 1 === preg_match( self::SWITCH_LABEL, $label ) ) {
+			$lower = strtolower( trim( $text ) );
+
+			if ( in_array( $lower, array( '1', 'on', 'true', 'yes', 'checked' ), true ) ) {
+				return __( 'Yes', 'baza-helper' );
+			}
+
+			if ( in_array( $lower, array( '0', 'off', 'false', 'no' ), true ) ) {
+				return __( 'No', 'baza-helper' );
+			}
+		}
+
+		return $text;
+	}
+
 	private static function text( $value ): string {
 		if ( is_array( $value ) ) {
 			$value = implode( ', ', array_map( array( self::class, 'text' ), $value ) );
@@ -386,7 +439,14 @@ final class Entries {
 	/** @return array<string,string> */
 	public static function fields_of( \WP_Post $post ): array {
 		$data = json_decode( (string) $post->post_content, true );
-		return is_array( $data ) ? array_map( 'strval', $data ) : array();
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( $data as $label => $value ) {
+			$out[ $label ] = self::shown( (string) $label, (string) $value );
+		}
+		return $out;
 	}
 
 	public static function url( array $args = array() ): string {

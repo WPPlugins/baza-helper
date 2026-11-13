@@ -14,6 +14,7 @@ final class Admin {
 				if ( $hook !== 'toplevel_page_baza-helper' ) {
 					return; }
 				\BazaHelper\Assets::script( 'image-formats-admin' );
+				$confirm_regen = __( 'Encode every image again, even those that already have WebP copies? This can take a long time on a large library.', 'baza-helper' );
 				wp_localize_script(
 					'baza-helper-image-formats-admin',
 					'bazaHelperImageFormats',
@@ -31,7 +32,7 @@ final class Admin {
 							'cancelled' => __( 'Cancelled', 'baza-helper' ),
 						),
 						'completeErrors' => __( 'Done with errors', 'baza-helper' ),
-						'confirmRegenerate' => __( 'Encode every image again, even those that already have WebP / AVIF copies? This can take a long time on a large library.', 'baza-helper' ),
+						'confirmRegenerate' => $confirm_regen,
 						'errorsUi' => array(
 							'title'     => __( 'Errors', 'baza-helper' ),
 							'files'     => __( 'pictures', 'baza-helper' ),
@@ -167,7 +168,8 @@ final class Admin {
 		self::field( 'include_original', __( 'Include full-resolution originals', 'baza-helper' ) );
 		self::field( 'include_theme_assets', __( 'Include theme image assets', 'baza-helper' ) );
 		self::field( 'include_plugin_assets', __( 'Include plugin images (booking calendar and others)', 'baza-helper' ) );
-		self::field( 'discover', __( 'Convert images found on pages automatically', 'baza-helper' ), 'checkbox', 1, 100, __( 'Any local picture a page, a stylesheet or a script asks for and that has no WebP or AVIF yet is converted in the background, so images from builders, plugins and scripts are covered too, not only the media library.', 'baza-helper' ) );
+		$discover_text = __( 'Any local picture a page, a stylesheet or a script asks for and that has no WebP yet is converted in the background, so images from builders, plugins and scripts are covered too, not only the media library.', 'baza-helper' );
+		self::field( 'discover', __( 'Convert images found on pages automatically', 'baza-helper' ), 'checkbox', 1, 100, $discover_text );
 		self::field( 'batch_size', __( 'Files per cron batch', 'baza-helper' ), 'number', 1, 10 );
 		self::field( 'budget_seconds', __( 'Batch time budget (seconds)', 'baza-helper' ), 'number', 5, 25 );
 		self::field( 'max_megapixels', __( 'Maximum source size (megapixels)', 'baza-helper' ), 'number', 1, 100 );
@@ -176,7 +178,8 @@ final class Admin {
 		self::field( 'rewrite_css', __( 'Automatically switch backgrounds and CSS', 'baza-helper' ) );
 		self::field( 'dynamic_content', __( 'Support dynamically inserted images', 'baza-helper' ) );
 		self::field( 'purge_cache', __( 'Clear supported page caches when the job completes', 'baza-helper' ) );
-		echo '</div><p class="description">' . esc_html__( 'The newest supported format is preferred (AVIF, then WebP), with the original as fallback. Existing picture elements and external images are preserved.', 'baza-helper' ) . '</p></div>';
+		$format_note = __( 'WebP is preferred, with the original as fallback. Existing picture elements and external images are preserved.', 'baza-helper' );
+		echo '</div><p class="description">' . esc_html( $format_note ) . '</p></div>';
 		echo '</div>';
 	}
 }

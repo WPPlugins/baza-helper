@@ -82,10 +82,6 @@
                 border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
                 border-radius: var(--baza-helper-ui-core-radius);
                 cursor: pointer;
-
-                &:hover {
-                    background: color-mix(in srgb, var(--baza-helper-ui-core-text) 4%, transparent);
-                }
             }
         }
 

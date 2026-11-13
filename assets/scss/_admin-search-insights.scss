@@ -274,6 +274,16 @@
                 margin-block-start: var(--baza-helper-space-4);
             }
 
+            // The focus phrases tab: the text, the search with its filter, the counts and the table keep one even distance.
+            .baza-helper-si-focus {
+                display: grid;
+                gap: var(--baza-helper-space-5);
+
+                > p {
+                    margin: 0;
+                }
+            }
+
             .baza-helper-si-popreset {
                 align-self: flex-end;
             }
@@ -492,6 +502,45 @@
 
                 code {
                     font-size: 11px;
+                }
+            }
+
+            // The table of inspected pages: the address in one line (the whole address is the tooltip), the canonical Google chose under it,
+            // the verdict above the reason, the date on one line.
+            .baza-helper-si-table.is-inspect {
+                .baza-helper-si-pagecell {
+                    min-inline-size: 200px;
+                    max-inline-size: 360px;
+                }
+
+                .baza-helper-si-path {
+                    display: block;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                .baza-helper-si-sub {
+                    margin-block-start: var(--baza-helper-space-1);
+                    color: var(--baza-helper-ui-core-muted);
+                    font-size: var(--baza-helper-ui-font-size-caption);
+                }
+
+                .baza-helper-si-statecell {
+                    min-inline-size: 180px;
+
+                    > span:last-child {
+                        display: block;
+                        margin-block-start: var(--baza-helper-space-1);
+                    }
+                }
+
+                .baza-helper-si-nowrap {
+                    white-space: nowrap;
+                }
+
+                .baza-helper-si-muted {
+                    color: var(--baza-helper-ui-core-muted);
                 }
             }
 

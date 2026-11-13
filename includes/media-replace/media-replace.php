@@ -112,6 +112,11 @@ final class MediaReplace {
 		}
 		\BazaHelper\Assets::script( 'media-replace', false );
 		self::lock_script();
+		$fmt_formats = __( 'New WebP copies are being made.', 'baza-helper' );
+		$fmt_busy = __( 'Making WebP copies…', 'baza-helper' );
+		/* translators: 1: number of WebP files made, 2: bytes saved, e.g. 120 KB. */
+		$fmt_done = __( 'Ready: %1$s WebP files, %2$s saved.', 'baza-helper' );
+		$fmt_none = __( 'No WebP copy was made for this image.', 'baza-helper' );
 		wp_localize_script(
 			'baza-helper-media-replace',
 			'bazaHelperMediaReplace',
@@ -127,11 +132,10 @@ final class MediaReplace {
 					'done'     => __( 'File replaced.', 'baza-helper' ),
 					/* translators: %d: number of places where a link was updated. */
 					'links'    => __( 'Links updated in %d places.', 'baza-helper' ),
-					'formats'  => __( 'New WebP/AVIF copies are being made.', 'baza-helper' ),
-					'fmtBusy'  => __( 'Making WebP/AVIF copies…', 'baza-helper' ),
-					/* translators: 1: number of WebP/AVIF files made, 2: bytes saved, e.g. 120 KB. */
-					'fmtDone'  => __( 'Ready: %1$s WebP/AVIF files, %2$s saved.', 'baza-helper' ),
-					'fmtNone'  => __( 'No WebP/AVIF copy was made for this image.', 'baza-helper' ),
+					'formats'  => $fmt_formats,
+					'fmtBusy'  => $fmt_busy,
+					'fmtDone'  => $fmt_done,
+					'fmtNone'  => $fmt_none,
 					'dropHint' => __( 'Drop a file here', 'baza-helper' ),
 				),
 			)
@@ -143,20 +147,13 @@ final class MediaReplace {
 		if ( ! $post instanceof \WP_Post || ! current_user_can( 'edit_post', $post->ID ) || ! current_user_can( 'upload_files' ) ) {
 			return $fields;
 		}
+		$keeps_text = __( 'Keeps the title, alt text and URL. Sizes and WebP copies are made again.', 'baza-helper' );
 		$fields['baza_helper_replace'] = array(
 			'label' => __( 'Replace file', 'baza-helper' ),
 			'input' => 'html',
-			'html'  => '<div class="baza-helper-replace" data-id="' . (int) $post->ID . '"><button type="button" class="baza-helper-mbtn baza-helper-replace-pick">' . esc_html( wp_attachment_is_image( $post ) ? __( 'Choose a new image', 'baza-helper' ) : __( 'Choose a new file', 'baza-helper' ) ) . '</button><input type="file" class="baza-helper-replace-file"  hidden><p class="baza-helper-mhint">' . esc_html__( 'Keeps the title, alt text and URL. Sizes and WebP/AVIF copies are made again.', 'baza-helper' ) . '</p><span class="baza-helper-replace-status" role="status" aria-live="polite"></span></div>',
+			'html'  => '<div class="baza-helper-replace" data-id="' . (int) $post->ID . '"><button type="button" class="baza-helper-mbtn baza-helper-replace-pick">' . esc_html( wp_attachment_is_image( $post ) ? __( 'Choose a new image', 'baza-helper' ) : __( 'Choose a new file', 'baza-helper' ) ) . '</button><input type="file" class="baza-helper-replace-file"  hidden><p class="baza-helper-mhint">' . esc_html( $keeps_text ) . '</p><span class="baza-helper-replace-status" role="status" aria-live="polite"></span></div>',
 			'helps' => '',
 		);
-		if ( class_exists( '\BazaHelper\ImageFormats\Manager' ) && \BazaHelper\ImageFormats\Config::get()['enabled'] ) {
-			$fields['baza_helper_formats'] = array(
-				'label' => __( 'WebP / AVIF', 'baza-helper' ),
-				'input' => 'html',
-				'html'  => '<div class="baza-helper-replace baza-helper-formats" data-id="' . (int) $post->ID . '"><span class="baza-helper-replace-status" role="status" aria-live="polite">' . esc_html( self::formats_state( (int) $post->ID ) ) . '</span><div class="baza-helper-mactions"><button type="button" class="baza-helper-mbtn is-primary baza-helper-formats-run" data-force="0">' . esc_html__( 'Generate for this image', 'baza-helper' ) . '</button><button type="button" class="baza-helper-mlink baza-helper-formats-run" data-force="1">' . esc_html__( 'Regenerate', 'baza-helper' ) . '</button></div><p class="baza-helper-mhint">' . esc_html__( 'Makes the WebP/AVIF copies of this one image and all its sizes now, without running the whole library.', 'baza-helper' ) . '</p></div>',
-				'helps' => '',
-			);
-		}
 		return $fields;
 	}
 

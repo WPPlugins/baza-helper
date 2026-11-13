@@ -84,6 +84,13 @@ final class Content {
 	 *   'link'            fn( array $group )              make the posts (language code => id) one group of translations
 	 *   'translated_type' fn( string $type ): bool        whether a post type has translations
  *   'current'         fn(): string                    the language code being served
+	 * Terms (categories, tags), all optional; without `term_translations` and `link_terms` the Helper's own link in term meta is used:
+	 *   'term_language'       fn( int $term_id ): string    the language code of a term
+	 *   'term_translations'   fn( int $term_id ): array     language code => term id, the term itself included
+	 *   'link_terms'          fn( array $group )            make the terms (language code => id) one group; a group of one takes the term out
+	 *   'set_term_language'   fn( int $term_id, string $lang )
+	 *   'unlink_term'         fn( int $term_id )            take a term out of its group (else link_terms with a group of one)
+	 *   'translated_taxonomy' fn( string $taxonomy ): bool  whether a taxonomy has translations
 	 *
 	 * @return array<string,callable>|null
 	 */
@@ -283,57 +290,68 @@ final class Content {
 		return isset( $all[ $lang ] ) ? (int) $all[ $lang ] : $post_id;
 	}
 
-	/** The language of a term ('' when the multilingual plugin does not give terms one). */
+	/** The language of a term ('' when it has none): `TermLinker` knows Polylang, WPML, the driver of the site and the Helper's own link. */
 	public static function term_language( int $term_id ): string {
-		if ( function_exists( 'pll_get_term_language' ) ) {
-			return (string) pll_get_term_language( $term_id, 'slug' );
-		}
-		return '';
+		return TermLinker::language( $term_id );
 	}
 
-	/** The group of translations of a term, language => term id (Polylang only; an empty array when the term has none or there is no such plugin). @return array<string,int> */
+	/** The group of translations of a term, language => term id, the term included (an empty array when it is not linked to another term). @return array<string,int> */
 	public static function term_translations( int $term_id ): array {
-		if ( ! function_exists( 'pll_get_term_translations' ) ) {
-			return array();
-		}
-
-		$group = array();
-
-		foreach ( (array) pll_get_term_translations( $term_id ) as $lang => $id ) {
-			$group[ (string) $lang ] = (int) $id;
-		}
-
-		return count( $group ) > 1 ? $group : array();
+		return TermLinker::group( $term_id );
 	}
 
-	/** Give a term a language (Polylang only: other plugins do not tie terms in the same way). */
+	/** Give a term a language. */
 	public static function set_term_language( int $term_id, string $lang ): void {
-		if ( '' !== $lang && function_exists( 'pll_set_term_language' ) ) {
-			pll_set_term_language( $term_id, $lang );
-		}
+		TermLinker::set_language( $term_id, $lang );
 	}
 
 	/**
-	 * Ties a term to the term it translates (Polylang only: the group of translations of the original gets this term in `$lang`).
+	 * Ties a term to the term it translates: the group of translations of the original gets this term in `$lang`.
 	 *
 	 * @return bool Whether the terms are linked now.
 	 */
 	public static function link_term( int $term_id, int $original_id, string $lang ): bool {
-		if ( '' === $lang || ! $term_id || ! $original_id || ! function_exists( 'pll_save_term_translations' ) || ! function_exists( 'pll_get_term_translations' ) ) {
+		if ( '' === $lang || ! $term_id || ! $original_id || '' === TermLinker::backend() ) {
 			return false;
 		}
 
-		$group          = (array) pll_get_term_translations( $original_id );
-		$from           = function_exists( 'pll_get_term_language' ) ? (string) pll_get_term_language( $original_id, 'slug' ) : '';
+		$group          = TermLinker::group( $original_id );
+		$from           = TermLinker::language( $original_id );
 		$group[ $lang ] = $term_id;
 
 		if ( '' !== $from ) {
 			$group[ $from ] = $original_id;
 		}
 
-		pll_save_term_translations( $group );
+		return count( $group ) > 1 && TermLinker::save( $group );
+	}
 
-		return true;
+	/** Whether the multilingual plugin gives the terms of a taxonomy a language. */
+	public static function is_translated_taxonomy( string $taxonomy ): bool {
+		return TermLinker::translated( $taxonomy );
+	}
+
+	/**
+	 * Saves a group of translations of terms, language => term id, as it is given. Nothing of the terms themselves changes: not the name, the
+	 * slug, the texts, the SEO or the posts that use them.
+	 */
+	public static function save_term_group( array $group ): bool {
+		return TermLinker::save( $group );
+	}
+
+	/** Takes a term out of its group of translations; the others stay linked. */
+	public static function detach_term( int $term_id ): void {
+		TermLinker::detach( $term_id );
+	}
+
+	/** Takes a Polylang term out of its group (used by `TermLinker`). */
+	public static function polylang_detach_term( int $term_id ): void {
+		self::polylang_detach( $term_id, 'term_translations' );
+	}
+
+	/** One callable of the driver of the site, or null (used by `TermLinker`). */
+	public static function driver_callable( string $name ): ?callable {
+		return self::via( $name );
 	}
 
 	/** Give a post a language in the multilingual plugin (nothing to do without one). */
@@ -365,15 +383,15 @@ final class Content {
 		}
 	}
 
-	/** Takes a post out of its Polylang group of translations and leaves the others linked (a group that is left with one post is removed). */
-	private static function polylang_detach( int $post_id ): void {
-		$terms = wp_get_object_terms( $post_id, 'post_translations' );
+	/** Takes a post (or a term, `$taxonomy` = term_translations) out of its Polylang group of translations and leaves the others linked (a group that is left with one is removed). */
+	private static function polylang_detach( int $post_id, string $taxonomy = 'post_translations' ): void {
+		$terms = wp_get_object_terms( $post_id, $taxonomy );
 		if ( is_wp_error( $terms ) || ! $terms ) {
 			return;
 		}
 		$term = $terms[0];
-		wp_remove_object_terms( $post_id, (int) $term->term_id, 'post_translations' );
-		$left = array_map( 'intval', (array) get_objects_in_term( (int) $term->term_id, 'post_translations' ) );
+		wp_remove_object_terms( $post_id, (int) $term->term_id, $taxonomy );
+		$left = array_map( 'intval', (array) get_objects_in_term( (int) $term->term_id, $taxonomy ) );
 		$old  = maybe_unserialize( $term->description );
 		$old  = is_array( $old ) ? $old : array();
 		$map  = array();
@@ -383,13 +401,13 @@ final class Content {
 			}
 		}
 		if ( count( $map ) < 2 ) {
-			wp_delete_term( (int) $term->term_id, 'post_translations' );
+			wp_delete_term( (int) $term->term_id, $taxonomy );
 			return;
 		}
 		if ( ! empty( $old['sync'] ) && is_array( $old['sync'] ) ) {
 			$map['sync'] = array_diff( $old['sync'], array( $post_id ) );
 		}
-		wp_update_term( (int) $term->term_id, 'post_translations', array( 'description' => maybe_serialize( $map ) ) );
+		wp_update_term( (int) $term->term_id, $taxonomy, array( 'description' => maybe_serialize( $map ) ) );
 	}
 
 	/** Whether a post has a language in the multilingual plugin of the site (a page made before the plugin was installed has none). */
@@ -943,3 +961,5 @@ final class Content {
 		);
 	}
 }
+
+require_once __DIR__ . '/term-linker.php';

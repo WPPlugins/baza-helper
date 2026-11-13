@@ -1,7 +1,8 @@
 /**
  * Translation links: the languages of a post as chips (the list column), a manager to unlink, link and create translations (a popover on the list,
  * the editor sidebar, the classic editor box) and the overview tab. One renderer for all of them; styled by _translation-links.scss.
- * window.BazaHelperTL.mount( container, postId ) draws the manager inside any element.
+ * window.BazaHelperTL.mount( container, postId ) draws the manager inside any element. A state with kind 'term' (categories, tags: the term lists) uses
+ * the term routes; the rows are terms then.
  */
 (function () {
     'use strict';
@@ -45,6 +46,13 @@
                 throw new Error((json && json.data && json.data.message) || t.error);
             });
     }
+    // A term panel asks the term routes (baza_helper_tl_term_*) and names its taxonomy; a post panel asks the post routes.
+    function ask(state, action, data) {
+        data = data || {};
+        data.id = state.id;
+        if (state.kind === 'term') data.taxonomy = state.taxonomy;
+        return post(state.kind === 'term' ? action.replace('baza_helper_tl_', 'baza_helper_tl_term_') : action, data);
+    }
     function code(row) { return String(row.code || '').toUpperCase().slice(0, 3); }
 
     // A language: its flag (when the plugin has one) and its code.
@@ -68,7 +76,7 @@
             var node;
             if (row.current) {
                 node = el('span', 'baza-helper-tl-chip is-current');
-                label = row.name + ': ' + t.thisPost;
+                label = row.name + ': ' + (state.kind === 'term' ? t.thisTerm : t.thisPost);
             } else if (row.id) {
                 node = el(row.edit_url ? 'a' : 'span', 'baza-helper-tl-chip is-linked' + (row.status && row.status !== 'publish' ? ' is-draft' : ''));
                 if (row.edit_url) node.href = row.edit_url;
@@ -134,7 +142,7 @@
             var mine = ++seq;
             list.textContent = '';
             list.appendChild(el('li', 'baza-helper-tl-empty', t.loading));
-            post('baza_helper_tl_search', { id: state.id, lang: row.code, q: input.value }).then(function (data) { if (mine === seq) draw(data.posts || []); }).catch(function (error) { if (mine === seq) { list.textContent = ''; list.appendChild(el('li', 'baza-helper-tl-empty', error.message)); } });
+            ask(state, 'baza_helper_tl_search', { lang: row.code, q: input.value }).then(function (data) { if (mine === seq) draw(data.posts || []); }).catch(function (error) { if (mine === seq) { list.textContent = ''; list.appendChild(el('li', 'baza-helper-tl-empty', error.message)); } });
         }
         input.addEventListener('input', function () { window.clearTimeout(timer); timer = window.setTimeout(run, 250); });
         window.setTimeout(function () { input.focus(); }, 0);
@@ -150,9 +158,8 @@
         root.appendChild(head);
 
         function change(action, data, ok) {
-            data.id = state.id;
             root.classList.add('is-busy');
-            return post(action, data).then(function (result) {
+            return ask(state, action, data).then(function (result) {
                 notice(ok || t.done);
                 onChange(result.state);
             }).catch(function (error) {
@@ -187,7 +194,7 @@
                 var title = el(row.edit_url ? 'a' : 'span', 'baza-helper-tl-title', row.title);
                 if (row.edit_url) { title.href = row.edit_url; }
                 main.appendChild(title);
-                main.appendChild(el('small', 'baza-helper-tl-meta', (row.current ? t.thisPost + ' · ' : '') + (row.status_label || '') + ' · #' + row.id));
+                main.appendChild(el('small', 'baza-helper-tl-meta', (row.current ? (state.kind === 'term' ? t.thisTerm : t.thisPost) + ' · ' : '') + (row.status_label || '') + ' · #' + row.id));
             } else {
                 // The language name is shown when it says more than the code next to it.
                 var named = String(row.name).toUpperCase() !== String(row.code).toUpperCase();
@@ -397,6 +404,14 @@
             }).catch(function (error) { show(error.message, true); }).then(function () { button.disabled = false; });
         });
     }
+
+    // The lists of WordPress (posts, terms) do not load the plugin's core script, which asks before a link marked data-baza-confirm ("Delete with
+    // translations" deletes terms for good). Without it the link would just go; the native question is the fallback the rules allow for a missing script.
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest && event.target.closest('a[data-baza-confirm]');
+        if (!link || event.defaultPrevented || window.BazaHelperAsk) return;
+        if (!window.confirm(link.getAttribute('data-baza-confirm'))) event.preventDefault();
+    });
 
     function init() {
         repair();

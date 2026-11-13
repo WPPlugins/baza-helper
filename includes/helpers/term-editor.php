@@ -65,6 +65,15 @@ final class TermEditor {
 		if ( ! self::on() || ! in_array( $hook, array( 'term.php', 'edit-tags.php' ), true ) ) {
 			return;
 		}
+		// The editor's own styles and scripts go into the head with everything else: asked for only when the editor is printed in the middle of the
+		// page they came late, and the two toolbars (Visual and Code) showed together, unstyled. Then the plugin's look for the editor.
+		wp_enqueue_editor();
+
+		if ( current_user_can( 'upload_files' ) ) {
+			wp_enqueue_media();
+		}
+
+		Assets::style();
 		wp_register_script( 'baza-helper-term-editor', false, array( 'jquery' ), BAZA_HELPER_VERSION, true );
 		wp_enqueue_script( 'baza-helper-term-editor' );
 		wp_add_inline_style( 'common', '.term-description-wrap{display:none!important}' );

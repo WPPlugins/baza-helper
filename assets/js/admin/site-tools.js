@@ -61,7 +61,7 @@
         if(recolor)recolor.disabled=root.dataset.iconSvg!=='true';
         ['light','dark'].forEach(function(mode){
             var color=root.querySelector('[name="baza_helper_site_identity[svg_color_'+mode+']"]');
-            if(color){color.disabled=!recolor||recolor.disabled||!recolor.checked;var button=color.parentElement.querySelector('button');if(button)button.disabled=color.disabled;}
+            if(color){color.disabled=!recolor||recolor.disabled||!recolor.checked;var button=color.parentElement.querySelector('button');if(button)button.disabled=color.disabled;var row=color.closest('.baza-helper-field');if(row)row.hidden=color.disabled;}
         });
     }
     function update(response){

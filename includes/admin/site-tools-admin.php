@@ -8,6 +8,24 @@ add_action(
 			return; }
 		\BazaHelper\Assets::script( 'site-tools' );
 		\BazaHelper\Assets::script( 'dashboard' );
+		if ( class_exists( '\BazaHelper\Storage' ) ) {
+			\BazaHelper\Assets::script( 'storage' );
+			wp_localize_script(
+				'baza-helper-storage',
+				'bazaHelperStorage',
+				array(
+					/* translators: %s: number of records deleted so far. */
+					'working'  => __( 'Deleted %s…', 'baza-helper' ),
+					/* translators: %s: number of records deleted. */
+					'done'     => __( 'Deleted %s.', 'baza-helper' ),
+					'nothing'  => __( 'There is nothing to delete.', 'baza-helper' ),
+					/* translators: 1: number of records, 2: size, e.g. "18 MB". */
+					'total'    => __( 'In all: %1$s records, %2$s.', 'baza-helper' ),
+					'error'    => __( 'The request failed.', 'baza-helper' ),
+					'records'  => __( 'records', 'baza-helper' ),
+				)
+			);
+		}
 		if ( class_exists( '\BazaHelper\Backup\Controller' ) ) {
 			\BazaHelper\Assets::script( 'backup' );
 			wp_localize_script(

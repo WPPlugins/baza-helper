@@ -100,6 +100,16 @@ $baza_helper_cf7_failures  = Cf7::failures();
 		<?php endif; ?>
 	</div>
 
+	<?php if ( class_exists( '\BazaHelper\ContentReview\Fields' ) ) : ?>
+	<div class="baza-helper-ui-card">
+		<h3><?php esc_html_e( 'Translate with a chat assistant', 'baza-helper' ); ?></h3>
+		<p class="description"><?php esc_html_e( 'An assistant can fill the empty cells for you through Content Review: it hands in one proposal, you check and apply it. Steps: 1. In Content Review, section Site settings, switch on the Contact Form 7 card. 2. Copy the prompt of the Content Review tab to your assistant. 3. Then send it the task below.', 'baza-helper' ); ?></p>
+		<div class="baza-helper-codebox"><textarea id="baza-helper-cf7-task" rows="6" readonly spellcheck="false"><?php echo esc_textarea( __( 'Translate the Contact Form 7 texts through Content Review. Read GET /settings, take the key "cf7", and for every language of the site except the default one find the texts without a translation. Translate each one, keep the mail tags and shortcodes ([your-name], [_site_title]) exactly, and send the proposals as {"type":"setting","after":{"cf7:<language>:<id>":"translation"}}, about 50 texts per proposal. Do not translate the mail to the site owner. Tell me when the proposals are ready to review.', 'baza-helper' ) ); ?></textarea>
+		<button type="button" class="baza-helper-codebox-copy" data-baza-copy-from="#baza-helper-cf7-task" title="<?php esc_attr_e( 'Copy the task', 'baza-helper' ); ?>" aria-label="<?php esc_attr_e( 'Copy the task', 'baza-helper' ); ?>"><?php echo wp_kses( baza_helper_ui_icon( 'copy' ), baza_helper_allowed_html() ); ?></button></div>
+		<p><a class="bbc-button" href="<?php echo esc_url( admin_url( 'admin.php?page=baza-helper&section=content-review' ) ); ?>"><?php esc_html_e( 'Open Content Review', 'baza-helper' ); ?></a></p>
+	</div>
+	<?php endif; ?>
+
 	</section>
 	<section class="baza-helper-pane" data-pane="speed" hidden>
 	<div class="baza-helper-ui-card">

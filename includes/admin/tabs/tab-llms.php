@@ -69,7 +69,11 @@ $baza_helper_kinds   = array(
 		<table class="baza-helper-table baza-helper-sortable baza-helper-llms-table">
 			<thead><tr><th><?php esc_html_e( 'Page', 'baza-helper' ); ?></th><th><?php esc_html_e( 'Section', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Title in the file', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Line about it', 'baza-helper' ); ?></th><th data-nosort><?php esc_html_e( 'Hide', 'baza-helper' ); ?></th></tr></thead>
 			<tbody>
-				<?php foreach ( Llms::auto_entries( method_exists( '\BazaHelper\Translate\Content', 'default_language' ) && \BazaHelper\Translate\Content::is_multilingual() ? (string) \BazaHelper\Translate\Content::default_language() : '' ) as $baza_helper_entry ) : ?>
+				<?php $baza_helper_auto = Llms::auto_entries( method_exists( '\BazaHelper\Translate\Content', 'default_language' ) && \BazaHelper\Translate\Content::is_multilingual() ? (string) \BazaHelper\Translate\Content::default_language() : '' ); ?>
+				<?php if ( ! $baza_helper_auto ) : ?>
+					<tr><td colspan="5"><?php esc_html_e( 'No pages to list yet. Pick at least one page type above (and a menu or a home page) and save: the pages appear here. On a multilingual site only pages in the default language are shown.', 'baza-helper' ); ?></td></tr>
+				<?php endif; ?>
+				<?php foreach ( $baza_helper_auto as $baza_helper_entry ) : ?>
 					<?php $baza_helper_over = $baza_helper_ll['overrides'][ $baza_helper_entry['id'] ] ?? array(); ?>
 					<tr>
 						<td><a href="<?php echo esc_url( $baza_helper_entry['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ); ?></a></td>
