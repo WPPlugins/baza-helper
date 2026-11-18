@@ -30,10 +30,13 @@ $baza_helper_kinds   = array(
 		</ul>
 		<div class="baza-helper-fields">
 			<?php
-			baza_helper_site_tool_field( 'baza_helper_llms', 'summary', __( 'Summary (one paragraph)', 'baza-helper' ), $baza_helper_ll['summary'], 'textarea', array(), __( 'Empty: the tagline of the site.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'summary', __( 'Summary (one paragraph)', 'baza-helper' ), $baza_helper_ll['summary'], 'textarea', array(), __( 'One to three plain sentences: who the company is and what it makes, no advertising words. Shown under the name as a quote. Empty: the tagline of the site.', 'baza-helper' ) );
 			baza_helper_site_tool_field( 'baza_helper_llms', 'menu', __( 'The pages of the main menu go first', 'baza-helper' ), $baza_helper_ll['menu'], 'checkbox' );
 			baza_helper_site_tool_field( 'baza_helper_llms', 'per_type', __( 'How many entries of each type', 'baza-helper' ), $baza_helper_ll['per_type'], 'number' );
 			baza_helper_site_tool_field( 'baza_helper_llms', 'exclude', __( 'Leave out these IDs', 'baza-helper' ), $baza_helper_ll['exclude'], 'text', array(), __( 'Post, page or product IDs separated by commas.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'skip', __( 'Leave out (rules)', 'baza-helper' ), $baza_helper_ll['skip'], 'textarea', array(), __( 'Pages that never go into llms.txt and llms-full.txt, whatever their type. One rule per line: an ID, a piece of the address (-vs-, alternative, /news/), cat:slug, tag:slug or term:taxonomy:slug. Comparisons with competitors are best left out here: write -vs- and alternative. Nothing is left out until you write a rule. The links you type by hand are not affected.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'post_limit', __( 'How many posts', 'baza-helper' ), $baza_helper_ll['post_limit'], 'number', array(), __( 'The newest posts only. 0: the number above.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'order', __( 'Section order', 'baza-helper' ), $baza_helper_ll['order'], 'textarea', array(), __( 'One section name per line, from the top. The names are the headings of the file (Products, Pricing, Quick facts, Services, Pages, Posts, Comparisons and guides ...); sections not named follow in their usual order. A heading of your own is made with a line ## Pricing in the extra links.', 'baza-helper' ) );
 			?>
 		</div>
 		<h4><?php esc_html_e( 'Post types', 'baza-helper' ); ?></h4>
@@ -78,9 +81,9 @@ $baza_helper_kinds   = array(
 					<tr>
 						<td><a href="<?php echo esc_url( $baza_helper_entry['url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ); ?></a></td>
 						<td><?php echo esc_html( $baza_helper_entry['section'] ); ?></td>
-						<td><input type="text" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][title]" value="<?php echo esc_attr( (string) ( $baza_helper_over['title'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['title'] ); ?>"></td>
-						<td><input type="text" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][desc]" value="<?php echo esc_attr( (string) ( $baza_helper_over['desc'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['desc'] ); ?>"></td>
-						<td><input type="checkbox" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][hide]" value="1" <?php checked( ! empty( $baza_helper_over['hide'] ) ); ?>></td>
+						<td><input type="text" aria-label="<?php /* translators: %s: address of a page. */ echo esc_attr( sprintf( __( 'Title for %s', 'baza-helper' ), (string) ( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ) ) ); ?>" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][title]" value="<?php echo esc_attr( (string) ( $baza_helper_over['title'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['title'] ); ?>"></td>
+						<td><input type="text" aria-label="<?php /* translators: %s: address of a page. */ echo esc_attr( sprintf( __( 'Description for %s', 'baza-helper' ), (string) ( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ) ) ); ?>" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][desc]" value="<?php echo esc_attr( (string) ( $baza_helper_over['desc'] ?? '' ) ); ?>" placeholder="<?php echo esc_attr( $baza_helper_entry['desc'] ); ?>"></td>
+						<td><input type="checkbox" aria-label="<?php /* translators: %s: address of a page. */ echo esc_attr( sprintf( __( 'Leave %s out', 'baza-helper' ), (string) ( wp_parse_url( $baza_helper_entry['url'], PHP_URL_PATH ) ?: $baza_helper_entry['url'] ) ) ); ?>" name="baza_helper_llms[overrides][<?php echo esc_attr( (string) $baza_helper_entry['id'] ); ?>][hide]" value="1" <?php checked( ! empty( $baza_helper_over['hide'] ) ); ?>></td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -92,9 +95,40 @@ $baza_helper_kinds   = array(
 		<div class="baza-helper-fields">
 			<?php
 			baza_helper_site_tool_field( 'baza_helper_llms', 'notes', __( 'Text under the summary', 'baza-helper' ), $baza_helper_ll['notes'], 'textarea', array(), __( 'Free text for assistants: how to quote the site, what it is not, contact rules.', 'baza-helper' ) );
-			baza_helper_site_tool_field( 'baza_helper_llms', 'custom', __( 'Extra links', 'baza-helper' ), $baza_helper_ll['custom'], 'textarea', array(), __( 'One per line: Title | https://address | a line about it', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'custom', __( 'Extra links', 'baza-helper' ), $baza_helper_ll['custom'], 'textarea', array(), __( 'One per line: Title | https://address | a line about it. A line ## Pricing starts a section of that name; the links under it belong there. Prices are not made up: write them in Quick facts or in the line about the page.', 'baza-helper' ) );
 			?>
 		</div>
+	</div>
+
+	<div class="baza-helper-ui-card">
+		<h3><?php esc_html_e( 'Guides, comparisons and quick facts', 'baza-helper' ); ?></h3>
+		<p class="description"><?php esc_html_e( 'Pages that must be in the file whatever the menu and the limits say. One per line: Title | /address/ | a line about the page. A page that is noindex, moved by a redirect, a "thank you" page or not found is left out by itself.', 'baza-helper' ); ?></p>
+		<div class="baza-helper-fields">
+			<?php
+			baza_helper_site_tool_field( 'baza_helper_llms', 'guides', __( 'Comparisons and guides', 'baza-helper' ), $baza_helper_ll['guides'], 'textarea', array(), __( 'Shown as the section "Comparisons and guides". Example: Best booking plugins | /best-wordpress-booking-plugins/ | Ten plugins compared', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'geo', __( 'GEO and AI search', 'baza-helper' ), $baza_helper_ll['geo'], 'textarea', array(), __( 'Shown as the section "GEO and AI search". The same line format.', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'facts', __( 'Quick facts', 'baza-helper' ), $baza_helper_ll['facts'], 'textarea', array(), __( 'One fact per line: the company, the exact names of the products, who it is for, the price and the date it was checked, where to download, the languages. Shown as the section "Quick facts".', 'baza-helper' ) );
+			baza_helper_site_tool_field( 'baza_helper_llms', 'static', __( 'Write real files llms.txt and llms-full.txt', 'baza-helper' ), $baza_helper_ll['static'], 'checkbox' );
+			?>
+		</div>
+		<?php $baza_helper_files = Llms::file_state(); ?>
+		<p class="description">
+			<?php
+			if ( in_array( 'other', $baza_helper_files, true ) ) {
+				esc_html_e( 'A file made by hand already lies in the site folder; the web server hands it out and this tool leaves it alone.', 'baza-helper' );
+			} elseif ( $baza_helper_ll['static'] ) {
+				esc_html_e( 'The files are written into the site folder when you save this tool and after a page or the menu changes, so the web server hands them out as text/plain without PHP. A server or a CDN may keep the old file for a long time (nginx often sets a year for .txt): after a change purge the cache of the CDN.', 'baza-helper' );
+				$baza_helper_wrote = Llms::last_write();
+				if ( $baza_helper_wrote['time'] ) {
+					echo ' ';
+					/* translators: %s: date and time. */
+					echo esc_html( sprintf( $baza_helper_wrote['ok'] ? __( 'Written: %s.', 'baza-helper' ) : __( 'The last write failed (%s): check that the site folder is writable.', 'baza-helper' ), wp_date( 'Y-m-d H:i', $baza_helper_wrote['time'] ) ) );
+				}
+			} else {
+				esc_html_e( 'Without real files the answer comes from WordPress: the text is made once, kept, sent with ETag and a one-hour cache header, and made again only when a page or this list changes. Turn this on to skip PHP entirely.', 'baza-helper' );
+			}
+			?>
+		</p>
 	</div>
 
 	<?php baza_helper_accordion_start( __( 'Preview of llms.txt', 'baza-helper' ) ); ?>

@@ -234,7 +234,7 @@ foreach ( $baza_helper_providers as $baza_helper_id => $baza_helper_p ) {
 							<?php endforeach; ?>
 						</optgroup>
 					</select>
-					<input type="search" id="baza-helper-tr-search" placeholder="<?php esc_attr_e( 'Search…', 'baza-helper' ); ?>">
+					<input type="search" id="baza-helper-tr-search" placeholder="<?php esc_attr_e( 'Search…', 'baza-helper' ); ?>" aria-label="<?php esc_attr_e( 'Search…', 'baza-helper' ); ?>">
 				</div>
 			</div>
 			<div class="baza-helper-field">

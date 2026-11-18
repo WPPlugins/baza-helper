@@ -42,11 +42,11 @@ $baza_helper_ttl = Messengers::channels();
 			baza_helper_site_tool_field( 'baza_helper_telegram', 'chats', __( 'Chats', 'baza-helper' ), $baza_helper_tg['chats'], 'textarea', array(), __( 'One chat id (a number, a group id starts with -) or a channel name like <code>@mychannel</code> per line.', 'baza-helper' ) );
 			?>
 		</div>
-		<div class="baza-helper-smtp-test">
+		<div class="baza-helper-button-row">
 			<button type="button" class="bbc-button" id="baza-helper-tg-find"><?php esc_html_e( 'Find my chats', 'baza-helper' ); ?></button>
 			<button type="button" class="bbc-button bbc-button-primary" data-messenger-test="telegram"><?php esc_html_e( 'Send a test message', 'baza-helper' ); ?></button>
 		</div>
-		<div class="baza-helper-smtp-test" id="baza-helper-tg-chats" data-empty="<?php esc_attr_e( 'No chats yet: write any message to the bot, then try again.', 'baza-helper' ); ?>" hidden></div>
+		<div class="baza-helper-button-row" id="baza-helper-tg-chats" data-empty="<?php esc_attr_e( 'No chats yet: write any message to the bot, then try again.', 'baza-helper' ); ?>" hidden></div>
 	</div>
 
 	<div class="baza-helper-ui-card">
@@ -71,7 +71,7 @@ $baza_helper_ttl = Messengers::channels();
 			baza_helper_site_tool_field( 'baza_helper_whatsapp', 'to', __( 'Send to', 'baza-helper' ), $baza_helper_wa['to'], 'textarea', array(), __( 'One phone number per line, with the country code: +380 50 123 45 67.', 'baza-helper' ) );
 			?>
 		</div>
-		<div class="baza-helper-smtp-test">
+		<div class="baza-helper-button-row">
 			<button type="button" class="bbc-button bbc-button-primary" data-messenger-test="whatsapp"><?php esc_html_e( 'Send a test message', 'baza-helper' ); ?></button>
 		</div>
 	</div>
@@ -98,7 +98,7 @@ $baza_helper_ttl = Messengers::channels();
 			baza_helper_site_tool_field( 'baza_helper_viber', 'to', __( 'Viber user ids', 'baza-helper' ), $baza_helper_vb['to'], 'textarea', array(), __( 'One Viber user id per line. A subscriber\'s id reaches your bot\'s webhook when the person subscribes or writes to the bot.', 'baza-helper' ) );
 			?>
 		</div>
-		<div class="baza-helper-smtp-test">
+		<div class="baza-helper-button-row">
 			<button type="button" class="bbc-button bbc-button-primary" data-messenger-test="viber"><?php esc_html_e( 'Send a test message', 'baza-helper' ); ?></button>
 		</div>
 	</div>

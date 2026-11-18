@@ -3,7 +3,7 @@
  * Plugin Name:       Baza Helper
  * Plugin URI:        https://bazadevelopers.com/products/baza-helper/
  * Description:       Site tools that work with any theme: WebP images, speed, technical SEO, redirects, translation, forms, backup and security, on one dashboard.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Baza Developers
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BAZA_HELPER_VERSION', '1.1.2' );
+define( 'BAZA_HELPER_VERSION', '1.1.3' );
 define( 'BAZA_HELPER_FILE', __FILE__ );
 define( 'BAZA_HELPER_DOCS_URL', 'https://bazadevelopers.com/docs/baza-helper/' );
 define( 'BAZA_HELPER_DIR', plugin_dir_path( __FILE__ ) );
@@ -88,6 +88,7 @@ if ( \BazaHelper\Modules::enabled( 'helpers' ) ) {
 	require_once BAZA_HELPER_DIR . 'includes/helpers/tidy.php';
 	require_once BAZA_HELPER_DIR . 'includes/helpers/woo.php';
 	require_once BAZA_HELPER_DIR . 'includes/helpers/protect.php';
+	require_once BAZA_HELPER_DIR . 'includes/helpers/ai-access.php';
 	require_once BAZA_HELPER_DIR . 'includes/helpers/draft-notice.php';
 }
 if ( \BazaHelper\Modules::enabled( 'media-replace' ) ) {
@@ -187,6 +188,7 @@ require_once BAZA_HELPER_DIR . 'includes/admin/pager.php';
 require_once BAZA_HELPER_DIR . 'includes/settings-porter.php';
 require_once BAZA_HELPER_DIR . 'includes/privacy.php';
 require_once BAZA_HELPER_DIR . 'includes/admin/review-notice.php';
+require_once BAZA_HELPER_DIR . 'includes/admin/updates-guard.php';
 require_once BAZA_HELPER_DIR . 'includes/admin/tips-notice.php';
 require_once BAZA_HELPER_DIR . 'includes/admin/admin-bar.php';
 require_once BAZA_HELPER_DIR . 'includes/admin/ui-language.php';

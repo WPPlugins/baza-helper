@@ -916,27 +916,143 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-ant
 		font-size: 11px;
 	}
 
+	// The protection log: a filter, a heading for each day, then one line for each event: the time (one width), a mark for the kind, the text, and a
+	// count when the same thing came again and again.
+	.baza-helper-av-logbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-block-end: 14px;
+	}
+
+	.baza-helper-av-logchip {
+		padding: 4px 12px;
+		border: 1px solid var(--baza-helper-ui-core-border);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--baza-helper-ui-core-muted);
+		font: inherit;
+		font-size: 12px;
+		cursor: pointer;
+
+		&:hover {
+			color: var(--baza-helper-ui-core-text);
+		}
+
+		&.is-active {
+			border-color: transparent;
+			background: var(--baza-helper-brand-yellow, #fcdf6b);
+			color: var(--baza-helper-brand-ink, #111);
+			font-weight: 600;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--baza-helper-ui-core-text);
+			outline-offset: 2px;
+		}
+	}
+
+	.baza-helper-av-logday {
+		margin: 16px 0 4px;
+		color: var(--baza-helper-ui-core-muted);
+		font-size: 12px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+
+		&:first-of-type {
+			margin-block-start: 0;
+		}
+	}
+
 	.baza-helper-av-log {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 
 		li {
-			display: flex;
-			gap: 12px;
-			padding: 6px 0;
+			display: grid;
+			grid-template-columns: 4.5rem 1.5rem minmax(0, 1fr) auto;
+			align-items: baseline;
+			gap: 8px;
+			padding: 8px 0;
 			border-block-end: 1px solid var(--baza-helper-ui-core-border);
+
+			&:last-child {
+				border-block-end: 0;
+			}
 		}
 
 		time {
-			flex: 0 0 auto;
 			color: var(--baza-helper-ui-core-muted);
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
 		}
 
-		li[data-type='block'] span,
-		li[data-type='watch'] span,
-		li[data-type='admin'] span {
+		.baza-helper-av-logmark {
+			display: inline-grid;
+			place-items: center;
+			inline-size: 1.25rem;
+			block-size: 1.25rem;
+			border-radius: 50%;
+			background: var(--baza-helper-ui-core-border);
+			color: var(--baza-helper-ui-core-muted);
+			font-size: 12px;
+			font-style: normal;
+			font-weight: 700;
+			line-height: 1;
+		}
+
+		.baza-helper-av-logtext {
+			min-inline-size: 0;
+			overflow-wrap: anywhere;
+		}
+
+		.baza-helper-av-logcount {
+			padding: 1px 8px;
+			border-radius: 999px;
+			background: var(--baza-helper-ui-core-border);
+			color: var(--baza-helper-ui-core-muted);
+			font-size: 11px;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+
+		li[data-type='vuln'] .baza-helper-av-logmark,
+		li[data-type='risk'] .baza-helper-av-logmark,
+		li[data-type='block'] .baza-helper-av-logmark,
+		li[data-type='watch'] .baza-helper-av-logmark,
+		li[data-type='admin'] .baza-helper-av-logmark {
+			background: color-mix(in srgb, var(--baza-helper-danger, #b32d2e) 16%, transparent);
 			color: var(--baza-helper-danger, #b32d2e);
+		}
+
+		li[data-type='risk'] .baza-helper-av-logmark {
+			background: color-mix(in srgb, var(--baza-helper-brand-yellow, #fcdf6b) 50%, transparent);
+			color: var(--baza-helper-brand-ink, #111);
+		}
+
+		li[data-type='quarantine'] .baza-helper-av-logmark,
+		li[data-type='guard'] .baza-helper-av-logmark {
+			background: color-mix(in srgb, var(--baza-helper-ui-color-info, #2271b1) 16%, transparent);
+			color: var(--baza-helper-ui-color-info, #2271b1);
+		}
+
+		li[data-type='block'] .baza-helper-av-logtext,
+		li[data-type='watch'] .baza-helper-av-logtext,
+		li[data-type='admin'] .baza-helper-av-logtext,
+		li[data-type='vuln'] .baza-helper-av-logtext {
+			color: var(--baza-helper-danger, #b32d2e);
+		}
+
+		@media (max-width: 600px) {
+			li {
+				grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+			}
+
+			time {
+				grid-column: 1 / -1;
+			}
 		}
 	}
 }
@@ -1289,5 +1405,19 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-pla
 
 	.baza-helper-place__group > :last-child {
 		margin-block-end: 0;
+	}
+}
+
+// Small things that are pressed: at least 24px high (WCAG 2.2 target size): the shortcode chips of the Shortcodes tab and the "Reset order" link.
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui {
+	.baza-helper-sc-code {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 24px;
+	}
+
+	.baza-helper-link.baza-helper-order-reset {
+		min-block-size: 24px;
+		padding-block: 4px;
 	}
 }

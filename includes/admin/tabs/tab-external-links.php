@@ -57,7 +57,7 @@ $baza_helper_el = ExternalLinks::settings();
 	<div class="baza-helper-ui-card" id="baza-helper-extlinks-scan" data-extlinks-scan>
 		<h3><?php esc_html_e( 'What your site links to', 'baza-helper' ); ?></h3>
 		<p class="description"><?php esc_html_e( 'The latest 400 posts and pages are read and the domains they link to are counted. Put each one where it belongs with one click: the choice is saved at once.', 'baza-helper' ); ?></p>
-		<div class="baza-helper-smtp-test">
+		<div class="baza-helper-button-row">
 			<button type="button" class="bbc-button" data-extlinks-run><?php esc_html_e( 'Scan the content', 'baza-helper' ); ?></button>
 		</div>
 		<div class="baza-helper-extlinks-table" data-extlinks-table></div>

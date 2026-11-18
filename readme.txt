@@ -4,7 +4,7 @@ Tags: seo, images, performance, cache, redirect
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,7 +94,7 @@ No request is made to Baza Developers or any other server by default. Every serv
 Form entries (what a visitor typed, the page it was sent from, the date and, only if you switch it on, the IP address), kept in your own database until the days you set have passed. The plugin adds a text for your privacy policy (Settings > Privacy) and works with the WordPress personal data export and erase tools, which find entries by e-mail address. The login protection counts failed logins by IP address for a short time.
 
 = Does it change files outside the uploads folder? =
-Only when an administrator asks for it: the Child theme tool creates a child theme folder in the themes folder, and restoring a backup writes the files in the archive into wp-content. Caches, converted images and local fonts live in the uploads folder.
+Only when an administrator asks for it: restoring a backup writes the files in the archive into wp-content. Caches, converted images and local fonts live in the uploads folder.
 
 == External services ==
 
@@ -128,7 +128,7 @@ Nothing is loaded before the visitor chooses, unless the administrator turns on 
 
 **Elementor template library (optional).** If Elementor is active and the Elementor setting "Sync the template library when a page is saved" is on, saving a page asks Elementor to refresh its template library, at most once an hour. The request is made by Elementor's own code to Elementor's servers (https://elementor.com/privacy/); Baza Helper sends nothing itself.
 
-**Backup & migration.** Archives are made on and restored from your own site; nothing is sent anywhere. One exception that an administrator starts by hand: in "Download from address" the administrator pastes the link of an archive, and the site downloads that file from that address (its owner sees the site's address and nothing else is sent). The archive is checked before anything is restored.
+**Backup & migration.** Archives are made on and restored from your own site; nothing is sent anywhere. The archive is checked before anything is restored.
 
 **Speed tools reading your own pages.** The cache warm-up, the speed advisor and the performance check open your own pages and stylesheets from the server, and the speed advisor also reads the Google Fonts stylesheet (fonts.googleapis.com, Google LLC, https://policies.google.com/privacy) when a page loads one, to count the fonts. Nothing about your site is sent to Google in the request except what any browser sends.
 
@@ -142,6 +142,15 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * Simple Icons (CC0) - see assets/images/NOTICE.md.
 
 == Changelog ==
+
+= 1.1.3 =
+* Security: two-step login is now asked for on every way a password can be used (a shop's login form, wp_signon, XML-RPC), not only on wp-login.php. Application Passwords still work for apps and the REST API.
+* Security: the visitor's address behind a proxy is read from the end of X-Forwarded-For (the address next to the server), not from the beginning that the visitor can write himself, so the login lockout cannot be dodged.
+* Security: a regular-expression redirect rule can no longer send a visitor to another site through an address he typed (an open redirect); the target of the rule decides.
+* Security: SVG pictures fetched by other plugins into the media library are cleaned like uploaded ones, and an SVG that the cleaner refuses is refused by the library.
+* Security: importing a settings file can no longer write the security and access settings, the antivirus records, or any setting whose name is a key or a hash.
+* Security: new backup archives get an unguessable name (they stay in a folder that is closed by the .htaccess file; on servers that ignore it, the name is what protects them).
+* Fix: the readme no longer describes tools that are not in this package.
 
 = 1.1.2 =
 * New: a Data & storage tab: every store of the plugin that grows (form entries, the 404 log and, in the full version, goal clicks, mouse recordings and the Content Review journal) with its size, a retention period or limit you can change, and a button to clear it. Old data is removed every day.
@@ -208,6 +217,9 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * First release: moved out of Baza Theme into a separate plugin, native motion toolkit, new dashboard.
 
 == Upgrade Notice ==
+
+= 1.1.3 =
+Security fixes: two-step login on every login path, a safer visitor address behind a proxy, no open redirect through redirect rules, cleaner SVG sideloads, a narrower settings import. Your saved settings are kept.
 
 = 1.1.2 =
 Translation links for categories and tags, and fixes for sorting by dragging. Your saved settings are kept.

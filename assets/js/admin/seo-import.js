@@ -1,7 +1,8 @@
 (function ($) {
     'use strict';
     var cfg = window.bazaHelperSiteTools || {};
-    var $root = $('.baza-helper-si');
+    // The Journey card of Search Insights also has the class baza-helper-si (and no texts): this tab's own root is the one that carries data-i18n.
+    var $root = $('.baza-helper-si[data-i18n]').first();
     if (!$root.length) return;
     var t = {};
     try { t = JSON.parse($root.attr('data-i18n') || '{}'); } catch (error) { t = {}; }

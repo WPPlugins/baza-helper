@@ -263,11 +263,20 @@ final class Security {
 	public static function ip(): string {
 		$s = self::settings();
 		if ( $s['trust_proxy'] ) {
-			foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR' ) as $key ) {
-				if ( ! empty( $_SERVER[ $key ] ) ) {
-					$first = trim( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) )[0] );
-					if ( filter_var( $first, FILTER_VALIDATE_IP ) ) {
-						return $first;
+			// Cloudflare sets its header itself. In X-Forwarded-For every proxy adds the address it saw to the END of the list, so what stands first is what the
+			// visitor wrote himself: a different one on each request would never be counted. The address next to the server (the last public one) is the one
+			// that can be trusted.
+			if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+				$cf = trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) );
+				if ( filter_var( $cf, FILTER_VALIDATE_IP ) ) {
+					return $cf;
+				}
+			}
+			if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+				$list = array_reverse( array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) ) ) );
+				foreach ( $list as $candidate ) {
+					if ( filter_var( $candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+						return $candidate;
 					}
 				}
 			}

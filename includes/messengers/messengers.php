@@ -33,13 +33,21 @@ final class Messengers {
 
 	/** The events that can be sent: key => label. */
 	public static function events(): array {
-		return array(
+		$events = array(
 			'entry'   => __( 'A form was sent (Form entries)', 'baza-helper' ),
 			'user'    => __( 'A new user registered', 'baza-helper' ),
 			'comment' => __( 'A new comment', 'baza-helper' ),
 			'order'   => __( 'A new WooCommerce order', 'baza-helper' ),
 			'lockout' => __( 'Someone was locked out after failed logins', 'baza-helper' ),
 		);
+
+		// Only where the antivirus (its list of vulnerabilities) is in this build.
+		if ( class_exists( '\\BazaHelper\\Antivirus\\Notify' ) ) {
+			$events['vulnerability'] = __( 'A new vulnerability in an installed plugin or theme (Antivirus)', 'baza-helper' );
+			$events['guard']         = __( 'An update broke the site and was undone (Update Guard)', 'baza-helper' );
+		}
+
+		return $events;
 	}
 
 	/** @return array<string,int> */
@@ -50,6 +58,8 @@ final class Messengers {
 			'ev_comment' => 0,
 			'ev_order'   => 1,
 			'ev_lockout' => 1,
+			'ev_vulnerability' => 1,
+			'ev_guard'   => 1,
 		);
 	}
 

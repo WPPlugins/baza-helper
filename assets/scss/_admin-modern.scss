@@ -3672,14 +3672,15 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
             }
         }
 
-        .baza-helper-smtp {
-            .baza-helper-smtp-test {
-                display: flex;
-                flex-wrap: wrap;
-                gap: var(--baza-helper-space-3);
-                align-items: center;
-            }
+        // A row of buttons under a form (Save, Check, Test ...): used by every tab, so it does not depend on the tab's own class.
+        .baza-helper-button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--baza-helper-space-3);
+            align-items: center;
+        }
 
+        .baza-helper-smtp {
             .baza-helper-smtp-log {
                 max-height: var(--baza-helper-size-240);
                 margin: var(--baza-helper-space-3) 0 0;
@@ -4033,6 +4034,22 @@ $page: 'body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui';
 
             &:has(input:disabled) {
                 opacity: .5;
+            }
+        }
+
+        // The Light / Dark columns of the icon settings are framed boxes: the general "a fieldset in a card has no frame" rule above must not
+        // strip their frame and padding, or the fields of the two columns run into each other and into the page.
+        .baza-helper-ui-card fieldset.baza-helper-icon-appearance {
+            gap: var(--baza-helper-space-4);
+            padding: var(--baza-helper-space-4) var(--baza-helper-space-5) var(--baza-helper-space-5);
+            border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+            border-radius: var(--baza-helper-ui-core-radius);
+
+            >legend {
+                float: none;
+                width: auto;
+                margin: 0;
+                padding-inline: var(--baza-helper-space-2);
             }
         }
 

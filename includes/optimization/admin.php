@@ -71,6 +71,9 @@ final class Admin {
 						'cacheOwner'          => __( 'Another page-cache owner is active. Theme page caching is bypassed:', 'baza-helper' ),
 						'assetOwner'          => __( 'An asset optimizer is active. Theme asset optimization is bypassed.', 'baza-helper' ),
 						'errors'              => __( 'Errors', 'baza-helper' ),
+						/* translators: %d: number of errors. */
+						'errorsCount'         => __( 'errors: %d', 'baza-helper' ),
+						'expired'             => __( 'This page has been open for too long and cannot ask the server any more. Reload it to go on.', 'baza-helper' ),
 						'warmDone'            => __( 'Cache warm-up complete.', 'baza-helper' ),
 						'states'              => array(
 							'ready'     => __( 'Ready', 'baza-helper' ),

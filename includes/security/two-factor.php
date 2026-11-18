@@ -52,15 +52,17 @@ final class TwoFactor {
 	}
 
 	/**
-	 * Asks the account that has two-step login for its code. Only the login form is checked (not a cookie, REST or an application password).
+	 * Asks the account that has two-step login for its code, whatever form or call the password came through (the login form, a shop's login form,
+	 * wp_signon, XML-RPC): a password alone never opens such an account. Not asked: a cookie that is already good, and an Application Password (the
+	 * way for apps and the REST API, which has no screen to type a code on; it can be revoked in the profile).
 	 *
 	 * @param mixed  $user     WP_User or error from the earlier checks.
 	 * @param string $username Unused.
-	 * @param string $password Unused.
+	 * @param string $password What was typed; empty for a cookie.
 	 * @return mixed
 	 */
 	public static function check( $user, $username = '', $password = '' ) {
-		if ( ! ( $user instanceof \WP_User ) || ! did_action( 'login_init' ) || empty( $_POST['pwd'] ) || ! self::enabled( $user->ID ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- WordPress' own login form carries no nonce.
+		if ( ! ( $user instanceof \WP_User ) || '' === (string) $password || ! self::enabled( $user->ID ) || did_action( 'application_password_did_authenticate' ) ) {
 			return $user;
 		}
 		$code = isset( $_POST['baza_helper_code'] ) ? preg_replace( '/[\s-]+/', '', sanitize_text_field( wp_unslash( $_POST['baza_helper_code'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing

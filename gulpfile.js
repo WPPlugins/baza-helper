@@ -168,23 +168,16 @@ exports.default = exports.build;
 
 // ── Release: three variants, built by tools/build-release.mjs ───────────────────────────────────
 //
-//   npx gulp release   -> ~/Desktop/wordpress-plugins/baza-helper/{trunk,tags/<version>,assets,free,main} (SVN commit stays yours)
-//                         and ~/Desktop/PLUGINS-RELEASE/ baza-helper.zip (WordPress.org), baza-helper-free.zip (self-hosted free,
-//                         Pro tools replaced by Pro placeholders), baza-helper-pro.zip (full paid build).
-//   BAZA_HELPER_RELEASE_PATH=/some/dir npx gulp release
+//   npx gulp release   -> ~/Desktop/wordpress-plugins/baza-helper/{trunk,tags/<version>,assets,free,main} and the zips baza-helper.zip
+//                         (WordPress.org), baza-helper-free.zip (self-hosted free, Pro tools replaced by Pro placeholders),
+//                         baza-helper-pro.zip (full paid build). SVN commit stays yours. Everything stays in that one folder.
 //
 // Markers and file lists that decide what each variant holds are described at the top of tools/build-release.mjs.
 const { execFileSync } = require('child_process');
-const releasePath = process.env.BAZA_HELPER_RELEASE_PATH || '/Users/navrocky/Desktop/PLUGINS-RELEASE';
 const WPORG_ROOT = process.env.BAZA_HELPER_WPORG_PATH || '/Users/navrocky/Desktop/wordpress-plugins/baza-helper';
 
 function releaseVariants(done) {
     execFileSync('node', [path.join(__dirname, 'tools/build-release.mjs'), '--all'], { stdio: 'inherit', env: Object.assign({}, process.env, { BAZA_HELPER_WPORG_PATH: WPORG_ROOT }) });
-    fs.mkdirSync(releasePath, { recursive: true });
-    [['baza-helper.zip', 'baza-helper.zip'], ['baza-helper-free.zip', 'baza-helper-free.zip'], ['baza-helper-pro.zip', 'baza-helper-pro.zip']].forEach(([from, to]) => {
-        fs.copyFileSync(path.join(WPORG_ROOT, from), path.join(releasePath, to));
-        console.log('release <- ' + to);
-    });
     done();
 }
 

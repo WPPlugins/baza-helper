@@ -107,9 +107,15 @@
             acc.find('.baza-helper-acc-body').append(rows); box.appendChild(acc[0]);
         });
     }
+    // The background look at the conversion state: no pop-up at the first failure (an expired nonce, 403, would repeat it every 10 s for ever): a 403 stops
+    // the polling, other failures slow it down, and the person is told once.
+    var pollFails = 0, pollStopped = false, pollTold = false;
     function poll() {
-        clearTimeout(timer); if (!active()) return;
-        request('baza_helper_image_status', {}).done(function (data) { render(data.status); }).fail(notice).always(function () { if (active()) timer = setTimeout(poll, status.state === 'running' ? 2000 : 10000); });
+        clearTimeout(timer); if (!active() || pollStopped) return;
+        request('baza_helper_image_status', {}).done(function (data) { pollFails = 0; render(data.status); }).fail(function (error) {
+            pollFails++;
+            if ((error && 403 === error.status) || (3 === pollFails && !pollTold)) { pollStopped = !!(error && 403 === error.status); pollTold = true; notice(error); }
+        }).always(function () { if (active() && !pollStopped) timer = setTimeout(poll, pollFails >= 3 ? 60000 : (status.state === 'running' ? 2000 : 10000)); });
     }
     function values() {
         var form = new FormData();

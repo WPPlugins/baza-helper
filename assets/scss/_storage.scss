@@ -1,0 +1,69 @@
+// Data and storage tab (includes/admin/tabs/tab-storage.php, assets/js/admin/storage.js): the cards of the stores, with the count and size of each.
+.baza-helper-storage-total {
+    margin: 0;
+    font-size: var(--baza-helper-ui-font-size-body);
+    font-weight: 600;
+
+    &:empty {
+        display: none;
+    }
+}
+
+.baza-helper-storage-stat {
+    margin: 0;
+    color: var(--baza-helper-ui-core-muted);
+    font-size: var(--baza-helper-ui-font-size-s);
+    font-variant-numeric: tabular-nums;
+
+    &:empty::before {
+        content: '…';
+    }
+}
+
+.baza-helper-storage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--baza-helper-space-2);
+}
+
+// The stores that have their own screen: one line each, the name and its period, the size, a link.
+.baza-helper-storage-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: var(--baza-helper-space-4);
+        padding-block: var(--baza-helper-space-3);
+        border-block-start: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+
+        &:first-child {
+            border-block-start: 0;
+        }
+    }
+
+    @media (max-width: 782px) {
+        li {
+            grid-template-columns: minmax(0, 1fr) auto;
+
+            .baza-helper-storage-what {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+}
+
+.baza-helper-storage-what {
+    display: grid;
+    gap: var(--baza-helper-space-0-5);
+    min-inline-size: 0;
+
+    span {
+        color: var(--baza-helper-ui-core-muted);
+        font-size: var(--baza-helper-ui-font-size-s);
+    }
+}

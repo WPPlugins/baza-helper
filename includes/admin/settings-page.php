@@ -858,7 +858,7 @@ add_filter(
 	200
 );
 
-// The items under "Baza Helper" in the WordPress menu in alphabetical order, the first one (the settings, which the menu opens) stays first.
+// The items under "Baza Helper" in the WordPress menu in alphabetical order, the first one (the settings, which the menu opens) stays first and the Get Pro button stays last.
 add_action(
 	'admin_menu',
 	static function (): void {
@@ -868,8 +868,11 @@ add_action(
 		}
 		$items = array_values( $submenu['baza-helper'] );
 		$first = array_shift( $items );
+		// The Get Pro button is not an item to sort: it stays the last line.
+		$pro   = array_values( array_filter( $items, static fn( $item ) => isset( $item[4] ) && 'baza-helper-menu-getpro-item' === $item[4] ) );
+		$items = array_values( array_filter( $items, static fn( $item ) => ! isset( $item[4] ) || 'baza-helper-menu-getpro-item' !== $item[4] ) );
 		usort( $items, static fn( $a, $b ) => strnatcmp( mb_strtolower( remove_accents( wp_strip_all_tags( (string) $a[0] ) ) ), mb_strtolower( remove_accents( wp_strip_all_tags( (string) $b[0] ) ) ) ) );
-		$submenu['baza-helper'] = array_merge( array( $first ), $items ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reordering the plugin's own submenu.
+		$submenu['baza-helper'] = array_merge( array( $first ), $items, $pro ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Reordering the plugin's own submenu.
 	},
 	9999
 );

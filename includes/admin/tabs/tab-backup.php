@@ -34,7 +34,7 @@ $baza_helper_bk_in    = Store::incoming();
 			<?php endforeach; ?>
 		</div>
 		<div class="baza-helper-bk-row">
-			<input type="text" class="regular-text" data-bk-label placeholder="<?php esc_attr_e( 'Name (optional)', 'baza-helper' ); ?>" maxlength="60">
+			<input type="text" class="regular-text" data-bk-label placeholder="<?php esc_attr_e( 'Name (optional)', 'baza-helper' ); ?>" aria-label="<?php esc_attr_e( 'Name (optional)', 'baza-helper' ); ?>" maxlength="60">
 			<button type="button" class="bbc-button bbc-button-primary" data-bk-export><?php esc_html_e( 'Create backup', 'baza-helper' ); ?></button>
 		</div>
 	</div>

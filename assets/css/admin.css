@@ -5346,25 +5346,123 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-ant
   background: var(--baza-helper-ui-core-border);
   font-size: 11px;
 }
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-end: 14px;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logchip {
+  padding: 4px 12px;
+  border: 1px solid var(--baza-helper-ui-core-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--baza-helper-ui-core-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logchip:hover {
+  color: var(--baza-helper-ui-core-text);
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logchip.is-active {
+  border-color: transparent;
+  background: var(--baza-helper-brand-yellow, #fcdf6b);
+  color: var(--baza-helper-brand-ink, #111);
+  font-weight: 600;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logchip:focus-visible {
+  outline: 2px solid var(--baza-helper-ui-core-text);
+  outline-offset: 2px;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logday {
+  margin: 16px 0 4px;
+  color: var(--baza-helper-ui-core-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-logday:first-of-type {
+  margin-block-start: 0;
+}
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li {
-  display: flex;
-  gap: 12px;
-  padding: 6px 0;
+  display: grid;
+  grid-template-columns: 4.5rem 1.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px 0;
   border-block-end: 1px solid var(--baza-helper-ui-core-border);
 }
-body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log time {
-  flex: 0 0 auto;
-  color: var(--baza-helper-ui-core-muted);
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li:last-child {
+  border-block-end: 0;
 }
-body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=block] span,
-body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=watch] span,
-body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=admin] span {
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log time {
+  color: var(--baza-helper-ui-core-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log .baza-helper-av-logmark {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--baza-helper-ui-core-border);
+  color: var(--baza-helper-ui-core-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log .baza-helper-av-logtext {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log .baza-helper-av-logcount {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--baza-helper-ui-core-border);
+  color: var(--baza-helper-ui-core-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=vuln] .baza-helper-av-logmark,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=risk] .baza-helper-av-logmark,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=block] .baza-helper-av-logmark,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=watch] .baza-helper-av-logmark,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=admin] .baza-helper-av-logmark {
+  background: color-mix(in srgb, var(--baza-helper-danger, #b32d2e) 16%, transparent);
   color: var(--baza-helper-danger, #b32d2e);
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=risk] .baza-helper-av-logmark {
+  background: color-mix(in srgb, var(--baza-helper-brand-yellow, #fcdf6b) 50%, transparent);
+  color: var(--baza-helper-brand-ink, #111);
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=quarantine] .baza-helper-av-logmark,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=guard] .baza-helper-av-logmark {
+  background: color-mix(in srgb, var(--baza-helper-ui-color-info, #2271b1) 16%, transparent);
+  color: var(--baza-helper-ui-color-info, #2271b1);
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=block] .baza-helper-av-logtext,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=watch] .baza-helper-av-logtext,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=admin] .baza-helper-av-logtext,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li[data-type=vuln] .baza-helper-av-logtext {
+  color: var(--baza-helper-danger, #b32d2e);
+}
+@media (max-width: 600px) {
+  body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log li {
+    grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  }
+  body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-log time {
+    grid-column: 1/-1;
+  }
 }
 
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui table.baza-helper-table {
@@ -5673,6 +5771,16 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-pla
 }
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-place .baza-helper-place__group > :last-child {
   margin-block-end: 0;
+}
+
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-sc-code {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 24px;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-link.baza-helper-order-reset {
+  min-block-size: 24px;
+  padding-block: 4px;
 }
 
 @keyframes baza-helper-si-spin {
@@ -13447,7 +13555,7 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-por
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-porter .baza-helper-porter-list .baza-helper-porter-chip.is-changed {
   background: var(--baza-helper-brand-yellow);
 }
-body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-smtp .baza-helper-smtp-test {
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-button-row {
   display: flex;
   flex-wrap: wrap;
   gap: var(--baza-helper-space-3);
@@ -13755,6 +13863,18 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .clr-field > but
 }
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .clr-field:has(input:disabled) {
   opacity: 0.5;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-ui-card fieldset.baza-helper-icon-appearance {
+  gap: var(--baza-helper-space-4);
+  padding: var(--baza-helper-space-4) var(--baza-helper-space-5) var(--baza-helper-space-5);
+  border: var(--baza-helper-border-width) solid var(--baza-helper-ui-core-border);
+  border-radius: var(--baza-helper-ui-core-radius);
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-ui-card fieldset.baza-helper-icon-appearance > legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding-inline: var(--baza-helper-space-2);
 }
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-icon-appearance .baza-helper-fields {
   gap: var(--baza-helper-space-4);
@@ -20205,7 +20325,7 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-pro
   flex: 1 1 260px;
   min-inline-size: 0;
   margin: var(--baza-helper-space-0);
-  padding: var(--baza-helper-space-2) var(--baza-helper-space-3);
+  padding: var(--baza-helper-space-3);
   border-radius: var(--baza-helper-radius-sm);
   background: var(--baza-helper-hover);
   white-space: pre-wrap;

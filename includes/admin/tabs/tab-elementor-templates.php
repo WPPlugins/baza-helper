@@ -29,7 +29,7 @@ $baza_helper_hf_lib  = array( 0 => __( '— none —', 'baza-helper' ) ) + Templ
 			baza_helper_site_tool_field( 'baza_helper_elhf', 'header_hide', __( 'Hide the theme\'s header (CSS selector)', 'baza-helper' ), $baza_helper_hf['header_hide'], 'text', array(), __( 'Where the theme prints its own header, so it does not appear twice. Leave empty to keep it.', 'baza-helper' ) );
 			?>
 		</div>
-		<div class="baza-helper-smtp-test"><button type="button" class="bbc-button" data-elhf-create="header"><?php esc_html_e( 'Make a header template', 'baza-helper' ); ?></button><a class="bbc-button" id="baza-helper-elhf-edit-header" target="_blank" rel="noopener noreferrer" hidden><?php esc_html_e( 'Edit in Elementor', 'baza-helper' ); ?></a></div>
+		<div class="baza-helper-button-row"><button type="button" class="bbc-button" data-elhf-create="header"><?php esc_html_e( 'Make a header template', 'baza-helper' ); ?></button><a class="bbc-button" id="baza-helper-elhf-edit-header" target="_blank" rel="noopener noreferrer" hidden><?php esc_html_e( 'Edit in Elementor', 'baza-helper' ); ?></a></div>
 	</div>
 
 	<div class="baza-helper-ui-card">
@@ -53,7 +53,7 @@ $baza_helper_hf_lib  = array( 0 => __( '— none —', 'baza-helper' ) ) + Templ
 			baza_helper_site_tool_field( 'baza_helper_elhf', 'exclude', __( 'Not on these pages (ids)', 'baza-helper' ), $baza_helper_hf['exclude'], 'text', array(), __( 'Post or page ids separated by commas: on those pages neither the header nor the footer is added and the theme\'s own stay.', 'baza-helper' ) );
 			?>
 		</div>
-		<div class="baza-helper-smtp-test"><button type="button" class="bbc-button" data-elhf-create="footer"><?php esc_html_e( 'Make a footer template', 'baza-helper' ); ?></button><a class="bbc-button" id="baza-helper-elhf-edit-footer" target="_blank" rel="noopener noreferrer" hidden><?php esc_html_e( 'Edit in Elementor', 'baza-helper' ); ?></a></div>
+		<div class="baza-helper-button-row"><button type="button" class="bbc-button" data-elhf-create="footer"><?php esc_html_e( 'Make a footer template', 'baza-helper' ); ?></button><a class="bbc-button" id="baza-helper-elhf-edit-footer" target="_blank" rel="noopener noreferrer" hidden><?php esc_html_e( 'Edit in Elementor', 'baza-helper' ); ?></a></div>
 	</div>
 
 	<div class="baza-helper-ui-card">

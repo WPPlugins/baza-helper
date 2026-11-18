@@ -370,6 +370,11 @@ final class Redirects {
 					if ( @preg_match( $pattern, $path, $m ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- A stored pattern may be invalid; that must not break the site.
 						$rule   = $candidate;
 						$target = (string) preg_replace_callback( '/\$(\d)/', static fn( $x ) => $m[ (int) $x[1] ] ?? '', (string) $candidate->target );
+						// What the visitor typed in the address must not become the place he is sent to ("/go/https://evil.example" with the rule
+						// "^/go/(.*)" and the target "$1"): unless the target of the rule itself starts with http(s)://, the result is only a path of this site.
+						if ( ! preg_match( '#^https?://#i', (string) $candidate->target ) ) {
+							$target = '/' . ltrim( (string) preg_replace( '#^[a-z][a-z0-9+.\-]*:/*#i', '', $target ), '/\\' );
+						}
 						break;
 					}
 				}

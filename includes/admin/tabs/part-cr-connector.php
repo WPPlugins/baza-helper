@@ -37,7 +37,7 @@ wp_localize_script(
 );
 ?>
 <div class="baza-helper-cr-demo" id="baza-helper-cr-connector">
-	<?php baza_helper_accordion_start( __( 'ChatGPT connector (without a Custom GPT)', 'baza-helper' ) ); ?>
+	<?php baza_helper_accordion_start( __( 'Connector without a password (ChatGPT, Claude Code app)', 'baza-helper' ) ); ?>
 	<p class="description"><?php esc_html_e( 'ChatGPT can connect to a server of tools (MCP) that asks for no sign-in. This makes such a server for this site: a long secret address that belongs to one assistant user and to the tools you choose. Whoever has the address can do what that user may do with these tools, never more. It is shown once, kept only as a hash, and can be revoked at once. It needs a site with https that ChatGPT can reach.', 'baza-helper' ); ?></p>
 	<?php if ( ! $baza_helper_conn_users ) : ?>
 		<p class="description"><?php esc_html_e( 'Add an assistant user on the Assistants tab first.', 'baza-helper' ); ?></p>
@@ -59,6 +59,12 @@ wp_localize_script(
 		<div data-conn-result hidden>
 			<p><strong><?php esc_html_e( 'Copy the address now: it is not shown again.', 'baza-helper' ); ?></strong></p>
 			<div class="baza-helper-codebox"><input type="text" readonly data-conn-url class="large-text code" autocomplete="off" spellcheck="false"> <button type="button" class="bbc-button" data-conn-copy><?php esc_html_e( 'Copy the address', 'baza-helper' ); ?></button></div>
+			<h4><?php esc_html_e( 'Claude Code (the app or a terminal): no password, no variables', 'baza-helper' ); ?></h4>
+			<p class="description"><?php esc_html_e( 'Run these two lines in a terminal. The secret is already in the address, so nothing is read from a variable (the Claude Code app does not see the variables of a terminal window). Then check with "claude mcp list" (it must say Connected), restart the session of the app, and ask: "List my funnels" or "Show the latest 3 posts".', 'baza-helper' ); ?></p>
+			<div class="baza-helper-codebox"><input type="text" readonly data-conn-claude="remove" class="large-text code" autocomplete="off" spellcheck="false"> <button type="button" class="bbc-button" data-conn-copy-field="remove"><?php esc_html_e( 'Copy', 'baza-helper' ); ?></button></div>
+			<div class="baza-helper-codebox"><input type="text" readonly data-conn-claude="add" class="large-text code" autocomplete="off" spellcheck="false"> <button type="button" class="bbc-button" data-conn-copy-field="add"><?php esc_html_e( 'Copy', 'baza-helper' ); ?></button></div>
+			<p class="description"><?php esc_html_e( 'Do not show the output of "claude mcp get": it prints the address.', 'baza-helper' ); ?></p>
+			<h4><?php esc_html_e( 'ChatGPT', 'baza-helper' ); ?></h4>
 			<ol class="baza-helper-cr-steps">
 				<li><strong><?php esc_html_e( 'In ChatGPT open Settings, Connectors, and turn on Developer mode (Advanced).', 'baza-helper' ); ?></strong> <span><?php esc_html_e( 'Which plans have it, and the names of the settings, change: look for a way to add a custom connector (an MCP server).', 'baza-helper' ); ?></span></li>
 				<li><strong><?php esc_html_e( 'Create a connector: give it a name, paste the address as the server URL, and choose "No authentication".', 'baza-helper' ); ?></strong> <span><?php esc_html_e( 'The secret is already in the address. Never paste it into a chat.', 'baza-helper' ); ?></span></li>

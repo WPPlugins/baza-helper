@@ -59,17 +59,27 @@ if ( ! function_exists( 'baza_helper_svg_prepare_upload' ) ) {
 }
 
 add_filter( 'wp_handle_upload_prefilter', 'baza_helper_svg_prepare_upload' );
+// A picture fetched by another plugin and put in the library (sideload) goes through the same cleaning as one that was uploaded.
+add_filter( 'wp_handle_sideload_prefilter', 'baza_helper_svg_prepare_upload' );
 
 add_filter(
 	'wp_check_filetype_and_ext',
 	static function ( array $data, string $file, string $filename ): array {
 		if ( ! current_user_can( 'upload_files' ) || strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) ) !== 'svg' ) {
 			return $data; }
-		if ( ! is_file( $file ) || filesize( $file ) > 262144 ) {
+		if ( ! is_file( $file ) ) {
 			return $data; }
+		// A file that is too big or that the cleaner refuses is not an SVG for the library at all (it used to be left to WordPress's own verdict).
+		$refused = array(
+			'ext'             => false,
+			'type'            => false,
+			'proper_filename' => false,
+		);
+		if ( filesize( $file ) > 262144 ) {
+			return $refused; }
 		$xml = baza_helper_read_file( $file );
 		if ( ! is_string( $xml ) || is_wp_error( \BazaHelper\SiteIdentity\Svg::sanitize( $xml ) ) ) {
-			return $data; }
+			return $refused; }
 		return array(
 			'ext'             => 'svg',
 			'type'            => 'image/svg+xml',

@@ -26,6 +26,9 @@
         post({ op: 'create', label: $('#baza-helper-conn-label').val(), user: $('#baza-helper-conn-user').val(), apis: apis }).done(function (response) {
             if (response && response.success) {
                 $root.find('[data-conn-url]').val(response.data.url);
+                // For Claude Code: the secret is in the address, so no header and no variable is needed (a terminal variable is not seen by the app).
+                $root.find('[data-conn-claude="remove"]').val('claude mcp remove baza-content-review');
+                $root.find('[data-conn-claude="add"]').val('claude mcp add --transport http baza-content-review "' + response.data.url + '"');
                 $root.find('[data-conn-result]').prop('hidden', false);
                 draw(response.data.links);
             } else { say((response && response.data && response.data.message) || t.error, true); }
@@ -34,6 +37,13 @@
 
     $root.on('click', '[data-conn-copy]', function () {
         var field = $root.find('[data-conn-url]')[0];
+        field.select();
+        var done = function () { say(t.copied); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(field.value).then(done); else { document.execCommand('copy'); done(); }
+    });
+
+    $root.on('click', '[data-conn-copy-field]', function () {
+        var field = $root.find('[data-conn-claude="' + $(this).attr('data-conn-copy-field') + '"]')[0];
         field.select();
         var done = function () { say(t.copied); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(field.value).then(done); else { document.execCommand('copy'); done(); }

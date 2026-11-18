@@ -25,6 +25,13 @@ final class SettingsPorter {
 	/** Keys inside a setting that hold secrets. */
 	private const SECRET = '/(pass|secret|token|api_?key|license)/i';
 
+	/**
+	 * Options that a file must never write, because they hold what protects the site or what the plugin itself decides (an exported file may come from
+	 * anywhere): the security and access settings, everything of the antivirus (the list of ignored files and the quarantine records decide where a file
+	 * is put back), the copies of Update Guard, the Content Review connectors, and anything whose name says it is a key, a hash or a salt.
+	 */
+	private const NO_IMPORT = '/^baza_helper_(security|access|av_|antivirus_|guard_|cr_|content_review_|search_insights_|backup|gitupdate|git_update|messengers$)|(hash|_key|keys|salt|nonce)$/i';
+
 	public static function boot(): void {
 		add_action( 'wp_ajax_baza_helper_settings_export', array( self::class, 'ajax_export' ) );
 		add_action( 'wp_ajax_baza_helper_settings_preview', array( self::class, 'ajax_preview' ) );
@@ -42,7 +49,7 @@ final class SettingsPorter {
 
 	/** Whether an option name may be written by an import. */
 	private static function allowed( string $name ): bool {
-		return ( 0 === strpos( $name, 'baza_helper_' ) || 'baza_helper_landing_settings' === $name ) && ! preg_match( self::EXCLUDE, $name ) && ! preg_match( self::SECRET, $name ) && 1 === preg_match( '/^[a-z0-9_]{1,120}$/', $name );
+		return ( 0 === strpos( $name, 'baza_helper_' ) || 'baza_helper_landing_settings' === $name ) && ! preg_match( self::EXCLUDE, $name ) && ! preg_match( self::SECRET, $name ) && ! preg_match( self::NO_IMPORT, $name ) && 1 === preg_match( '/^[a-z0-9_]{1,120}$/', $name );
 	}
 
 	/**

@@ -103,7 +103,7 @@ final class Exporter {
 		$s['zip_line'] = 0;
 		$s['zipped']   = 0;
 
-		$name             = ( $s['label'] ? $s['label'] : sanitize_file_name( wp_parse_url( home_url(), PHP_URL_HOST ) ) ) . '-' . gmdate( 'Ymd-His' ) . '-' . substr( $s['id'], 0, 6 ) . '.zip';
+		$name             = ( $s['label'] ? $s['label'] : sanitize_file_name( wp_parse_url( home_url(), PHP_URL_HOST ) ) ) . '-' . gmdate( 'Ymd-His' ) . '-' . bin2hex( random_bytes( 8 ) ) . '.zip'; // 64 random bits: on a server that does not read the .htaccess of the folder (nginx) the name must not be guessable.
 		$s['archive']     = $name;
 		$s['phase']       = $s['tables'] ? 'db' : ( $s['queue'] ? 'scan' : 'finish' );
 		return $s;
