@@ -1,0 +1,499 @@
+// The Tips panel: a button with a counter in the header opens a narrow panel on the right, the full height of the screen. Quiet on purpose:
+// white, hairlines, one accent (the yellow of the plugin) for what is new and for the one main button of a tip. It is printed at the end of the
+// admin screen, outside the settings wrapper, so it carries its own colours (light, and dark when the screen is dark).
+
+.baza-helper-tips-layer {
+    --bht-surface: #ffffff;
+    --bht-soft: #f6f6f4;
+    --bht-text: #171717;
+    --bht-muted: #6f6f69;
+    --bht-line: #ebebe7;
+    --bht-ink: #111111;
+    --bht-yellow: #ffe050;
+    --bht-speed: .26s;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100001;
+    font: 14px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--bht-text);
+
+    &[hidden] {
+        display: none;
+    }
+
+    &[data-scheme='dark'] {
+        --bht-surface: #1a1a19;
+        --bht-soft: #242423;
+        --bht-text: #f2f2f0;
+        --bht-muted: #a2a29b;
+        --bht-line: #31312e;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    .baza-helper-tips-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 17, 17, .24);
+        opacity: 0;
+        transition: opacity var(--bht-speed) ease;
+    }
+
+    &.is-open .baza-helper-tips-backdrop {
+        opacity: 1;
+    }
+
+    .baza-helper-tips {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        display: flex;
+        flex-direction: column;
+        inline-size: min(400px, 100vw);
+        background: var(--bht-surface);
+        box-shadow: -12px 0 40px -12px rgba(0, 0, 0, .18);
+        transform: translateX(100%);
+        transition: transform var(--bht-speed) cubic-bezier(.2, .8, .2, 1);
+        outline: none;
+
+        [dir='rtl'] & {
+            transform: translateX(-100%);
+            box-shadow: 12px 0 40px -12px rgba(0, 0, 0, .18);
+        }
+    }
+
+    &.is-open .baza-helper-tips {
+        transform: none;
+    }
+
+    // Header: a title, how far the person got, two quiet icons.
+    .baza-helper-tips-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 22px 16px 14px 24px;
+    }
+
+    .baza-helper-tips-mark {
+        display: none;
+    }
+
+    .baza-helper-tips-heading {
+        flex: 1;
+        min-inline-size: 0;
+
+        h2 {
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+            font-weight: 650;
+            line-height: 1.3;
+            color: var(--bht-text);
+        }
+
+        .baza-helper-tips-progress {
+            margin: 1px 0 0;
+            font-size: 12.5px;
+            color: var(--bht-muted);
+        }
+    }
+
+    .baza-helper-tips-icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        inline-size: 32px;
+        block-size: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 8px;
+        color: var(--bht-muted);
+        background: transparent;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bht-text);
+            background: var(--bht-soft);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bht-text);
+            outline-offset: 1px;
+        }
+    }
+
+    .baza-helper-tips-sound-off {
+        display: none;
+    }
+
+    &.is-muted {
+        .baza-helper-tips-sound-on {
+            display: none;
+        }
+
+        .baza-helper-tips-sound-off {
+            display: inline-flex;
+        }
+    }
+
+    .baza-helper-tips-bar {
+        block-size: 2px;
+        margin-inline: 24px;
+        background: var(--bht-line);
+
+        span {
+            display: block;
+            block-size: 100%;
+            background: var(--bht-ink);
+            transition: width .5s cubic-bezier(.2, .8, .2, 1);
+        }
+    }
+
+    [data-scheme='dark'] & .baza-helper-tips-bar span,
+    &[data-scheme='dark'] .baza-helper-tips-bar span {
+        background: var(--bht-yellow);
+    }
+
+    // Filters
+    .baza-helper-tips-cats {
+        display: flex;
+        gap: 6px;
+        padding: 16px 24px 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex: none;
+            padding: 4px 11px;
+            border: 1px solid var(--bht-line);
+            border-radius: 999px;
+            font: inherit;
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: var(--bht-muted);
+            background: transparent;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease, border-color .15s ease;
+
+            &:hover {
+                color: var(--bht-text);
+                border-color: var(--bht-muted);
+            }
+
+            &.is-active {
+                color: var(--bht-surface);
+                border-color: var(--bht-text);
+                background: var(--bht-text);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--bht-text);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    .baza-helper-tips-dot {
+        min-inline-size: 16px;
+        padding: 0 4px;
+        border-radius: 999px;
+        font-size: 10.5px;
+        font-weight: 700;
+        line-height: 16px;
+        text-align: center;
+        color: var(--bht-ink);
+        background: var(--bht-yellow);
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    // The tips: a plain list with hairlines between them, not a pile of boxes.
+    // The list fades out under the filters and above the footer with a mask, as the menu of the plugin does under its button; the fade is only
+    // where there is more to scroll to (the script sets the two sizes).
+    .baza-helper-tips-list {
+        flex: 1;
+        padding: 4px 24px 16px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--bht-fade-top, 0px), #000 calc(100% - var(--bht-fade-bottom, 0px)), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 var(--bht-fade-top, 0px), #000 calc(100% - var(--bht-fade-bottom, 0px)), transparent 100%);
+    }
+
+    .baza-helper-tips-empty {
+        margin: 28px 0;
+        text-align: center;
+        color: var(--bht-muted);
+    }
+
+    .baza-helper-tip-card {
+        padding: 20px 0;
+        border-block-end: 1px solid var(--bht-line);
+        opacity: 0;
+        transform: translateY(6px);
+
+        &[hidden] {
+            display: none;
+        }
+
+        &:last-of-type {
+            border-block-end: 0;
+        }
+
+        h3 {
+            margin: 6px 0 6px;
+            padding: 0;
+            font-size: 15.5px;
+            font-weight: 650;
+            line-height: 1.4;
+            color: var(--bht-text);
+        }
+
+        > p {
+            margin: 0 0 14px;
+            color: var(--bht-muted);
+        }
+
+        &.is-read {
+            h3,
+            > p {
+                color: var(--bht-muted);
+            }
+
+            h3 {
+                font-weight: 600;
+            }
+        }
+    }
+
+    &.is-open .baza-helper-tip-card {
+        animation: bht-card-in .38s cubic-bezier(.2, .8, .2, 1) forwards;
+
+        @for $i from 1 through 6 {
+            &:nth-child(#{$i}) {
+                animation-delay: #{.04 * $i + .1}s;
+            }
+        }
+
+        &:nth-child(n + 7) {
+            animation-delay: .34s;
+        }
+    }
+
+    .baza-helper-tip-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-block-size: 26px;
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--bht-muted);
+    }
+
+    // What is new is marked by one small yellow dot at the far end of the line of the category.
+    .baza-helper-tip-cat {
+        display: inline-flex;
+        align-items: center;
+        line-height: 1.5;
+    }
+
+    .baza-helper-tip-card.is-new .baza-helper-tip-meta::after {
+        content: '';
+        flex: none;
+        inline-size: 7px;
+        block-size: 7px;
+        margin-inline-start: auto;
+        border-radius: 50%;
+        background: var(--bht-yellow);
+    }
+
+    // The Pro label of the plugin (the same as in the settings screens, which cannot reach this panel: their rule is scoped to the wrapper).
+    .baza-helper-badge {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        padding: var(--baza-helper-space-0-5, 2px) var(--baza-helper-space-2-5, 10px);
+        border: var(--baza-helper-border-width, 1px) solid color-mix(in srgb, var(--baza-helper-color-white, #fff) 60%, transparent);
+        border-radius: var(--baza-helper-radius-pill, 999px);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--baza-helper-brand-yellow, #ffe050) 75%, transparent), color-mix(in srgb, var(--baza-helper-brand-yellow, #ffe050) 38%, transparent));
+        box-shadow: 0 0 0 var(--baza-helper-border-width, 1px) color-mix(in srgb, var(--baza-helper-brand-yellow, #ffe050) 55%, transparent), var(--baza-helper-shadow-md, 0 4px 12px rgba(0, 0, 0, .08)), inset 0 var(--baza-helper-space-0-5, 2px) 0 color-mix(in srgb, var(--baza-helper-color-white, #fff) 70%, transparent);
+        color: var(--baza-helper-color-black, #000);
+        font-size: var(--baza-helper-ui-font-size-xs, 12px);
+        font-weight: 700;
+        line-height: 1.5;
+        margin-block: 0;
+    }
+
+    .baza-helper-tip-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+    }
+
+    .baza-helper-tip-btn {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--bht-muted);
+        background: none;
+        text-decoration: none;
+        cursor: pointer;
+        transition: color .15s ease, background .15s ease;
+
+        &:hover {
+            color: var(--bht-text);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--bht-text);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        &.is-primary {
+            min-block-size: 34px;
+            padding: 0 14px;
+            border-radius: 8px;
+            color: var(--bht-ink);
+            background: var(--bht-yellow);
+
+            &:hover {
+                background: #ffd62e;
+            }
+        }
+    }
+
+    .baza-helper-tip-plans {
+        margin-inline-start: auto;
+        font-size: 12px;
+        color: var(--bht-muted);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+
+        &:hover {
+            color: var(--bht-text);
+        }
+    }
+
+    .baza-helper-tip-card.is-read .baza-helper-tip-btn[data-tip-read] {
+        display: none;
+    }
+
+    // Footer
+    .baza-helper-tips-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px 18px;
+        border-block-start: 1px solid var(--bht-line);
+        font-size: 12.5px;
+        color: var(--bht-muted);
+    }
+
+    .baza-helper-tips-all {
+        flex: none;
+        padding: 0;
+        white-space: nowrap;
+        border: 0;
+        font: inherit;
+        font-weight: 600;
+        color: var(--bht-text);
+        background: none;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+}
+
+body.baza-helper-tips-open {
+    overflow: hidden;
+}
+
+// The button in the header: when a new tip arrives the bulb shakes once or twice and the number pops.
+.baza-helper-tips-toggle {
+    &.is-ringing {
+        svg {
+            transform-origin: 50% 8%;
+            animation: bht-ring 1s ease-in-out 2;
+        }
+
+        .baza-helper-tips-count {
+            animation: bht-pop .6s cubic-bezier(.3, 1.6, .5, 1) 2;
+        }
+    }
+}
+
+@keyframes bht-card-in {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes bht-ring {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(14deg); }
+    30% { transform: rotate(-12deg); }
+    45% { transform: rotate(8deg); }
+    60% { transform: rotate(-6deg); }
+    75% { transform: rotate(3deg); }
+}
+
+@keyframes bht-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baza-helper-tips-layer {
+        --bht-speed: .01ms;
+
+        .baza-helper-tip-card {
+            opacity: 1;
+            transform: none;
+            animation: none !important;
+        }
+
+        .baza-helper-tips-bar span {
+            transition: none;
+        }
+    }
+
+    .baza-helper-tips-toggle.is-ringing {
+        svg,
+        .baza-helper-tips-count {
+            animation: none;
+        }
+    }
+}

@@ -22,111 +22,40 @@ final class Tips {
 	private const DAY_KEY = 'baza_helper_tips_day';
 
 	/**
-	 * The notes: id => title, text, the tab it opens (section), the label of the button and whether it is about a Pro tool.
-	 * Texts say what the tool gives the site, in plain words, and nothing about prices.
+	 * The notes: id => category, title, text, the tab (section) or screen (page) it opens, the label of the button and whether it is about a
+	 * Pro tool. They live in tips-data.php, in the order they are told. Texts say what the tool gives the site, in plain words.
 	 *
-	 * @return array<string,array{title:string,text:string,section:string,cta:string,pro:bool}>
+	 * @return array<string,array<string,mixed>>
 	 */
 	public static function items(): array {
-		$items = array(
-			'webp'      => array(
-				'title'   => __( 'Lighter pictures, faster pages', 'baza-helper' ),
-				'text'    => __( 'Every kilobyte you save is time you give your visitors. Turn the image manager on once: new uploads get a WebP copy in the background, and the pages switch to it by themselves. Your originals stay untouched.', 'baza-helper' ),
-				'section' => 'image-formats',
-				'cta'     => __( 'Open Images', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'content'   => array(
-				'title'   => __( 'Let your AI assistant do the content work, and you decide', 'baza-helper' ),
-				'text'    => __( 'Content Review lets an assistant such as Claude, ChatGPT or Gemini hand in proposals for your articles, products and pages. You read each change side by side and press Apply; every applied change can be rolled back.', 'baza-helper' ),
-				'section' => 'content-review',
-				'cta'     => __( 'See Content Review', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'speed'     => array(
-				'title'   => __( 'Find what slows your site down', 'baza-helper' ),
-				'text'    => __( 'A site that loads in a second keeps visitors and ranks higher. The speed advisor looks at your pages and tells you, in plain words, what to turn on next. Most of it is one switch each.', 'baza-helper' ),
-				'section' => 'optimization',
-				'cta'     => __( 'Open Cache & Optimization', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'insights'  => array(
-				'title'   => __( 'See which pages lose clicks before you lose the customers', 'baza-helper' ),
-				'text'    => __( 'Search Insights keeps your Google Search Console data in your own database: the pages that lose clicks, the queries that compete with each other and the pages close to page one, with what to improve.', 'baza-helper' ),
-				'section' => 'search-insights',
-				'cta'     => __( 'See Search Insights', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'links'     => array(
-				'title'   => __( 'Fix broken links before your visitors find them', 'baza-helper' ),
-				'text'    => __( 'A dead link costs trust and rankings. The link checker walks through your content, lists every broken link and the ones that point to the wrong language, and lets you fix them from one screen.', 'baza-helper' ),
-				'section' => 'link-checker',
-				'cta'     => __( 'Open the link checker', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'journey'   => array(
-				'title'   => __( 'Know where every lead comes from', 'baza-helper' ),
-				'text'    => __( 'Journey analytics shows the whole visit before a form was sent: the pages, the clicks and how far the visitor scrolled. Put your money where the leads really start.', 'baza-helper' ),
-				'section' => 'journey-analytics',
-				'cta'     => __( 'See Journey analytics', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'redirects' => array(
-				'title'   => __( 'Never lose a visitor to a 404', 'baza-helper' ),
-				'text'    => __( 'Moved a page or changed an address? Add a redirect in a few seconds, and let the 404 monitor show you which missing addresses visitors and search engines are still asking for.', 'baza-helper' ),
-				'section' => 'redirects',
-				'cta'     => __( 'Open Redirects and 404', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'avif'      => array(
-				'title'   => __( 'Go one step lighter than WebP', 'baza-helper' ),
-				'text'    => __( 'AVIF pictures are usually 20 to 30 percent smaller than WebP at the same quality. Pro makes them next to your WebP copies and gives each visitor the lightest one their browser understands.', 'baza-helper' ),
-				'section' => 'image-formats',
-				'cta'     => __( 'See the image tools', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'backup'    => array(
-				'title'   => __( 'Make a backup before you change anything', 'baza-helper' ),
-				'text'    => __( 'Five minutes today saves a weekend later. Export your site settings and content in one file, and restore or move them to another site when you need to.', 'baza-helper' ),
-				'section' => 'backup',
-				'cta'     => __( 'Open Backup', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'unused'    => array(
-				'title'   => __( 'Free the disk space nobody uses', 'baza-helper' ),
-				'text'    => __( 'Years of uploads leave pictures that no page, product or setting uses. Unused images finds them, shows how much space they take and deletes only what you choose.', 'baza-helper' ),
-				'section' => 'unused-images',
-				'cta'     => __( 'See Unused images', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'seo'       => array(
-				'title'   => __( 'Give search engines a clear map of your site', 'baza-helper' ),
-				'text'    => __( 'The robots.txt file, the XML sitemap and the ownership checks are the first things a search engine reads. Technical SEO keeps them right, in one place and without extra plugins.', 'baza-helper' ),
-				'section' => 'seo-technical',
-				'cta'     => __( 'Open Technical SEO', 'baza-helper' ),
-				'pro'     => false,
-			),
-			'smtp'      => array(
-				'title'   => __( 'Make sure your emails reach the inbox', 'baza-helper' ),
-				'text'    => __( 'Orders, bookings and password resets are worth nothing in a spam folder. Pro sends every email of the site through your own mail account, with a test message and a log of what was sent.', 'baza-helper' ),
-				'section' => 'smtp',
-				'cta'     => __( 'See Email (SMTP)', 'baza-helper' ),
-				'pro'     => true,
-			),
-			'menu'      => array(
-				'title'   => __( 'Build your menu with drag and drop', 'baza-helper' ),
-				'text'    => __( 'The menu studio lets you build the menu of your site, with columns, images and mega panels, by dragging blocks around, and see the result as you go. It works with any theme.', 'baza-helper' ),
-				'section' => 'menu',
-				'cta'     => __( 'Open the menu studio', 'baza-helper' ),
-				'pro'     => false,
-			),
-		);
-		$items = apply_filters( 'baza_helper_tips_items', $items );
+		$items = apply_filters( 'baza_helper_tips_items', TipsData::all() );
 		return is_array( $items ) ? $items : array();
 	}
 
+	/** Where a tip leads: a tab of Baza Helper, or another admin screen of it. */
+	public static function url( array $item ): string {
+		if ( ! empty( $item['page'] ) ) {
+			return add_query_arg( array( 'page' => (string) $item['page'] ), admin_url( 'admin.php' ) );
+		}
+		return add_query_arg(
+			array(
+				'page'    => 'baza-helper',
+				'section' => (string) ( $item['section'] ?? 'dashboard' ),
+			),
+			admin_url( 'admin.php' )
+		);
+	}
+
+	/** The label of the button of a tip: its own, or a plain one (a Pro tool of a site without the licence says so). */
+	public static function cta( array $item ): string {
+		if ( ! empty( $item['cta'] ) ) {
+			return (string) $item['cta'];
+		}
+		return ! empty( $item['pro'] ) && ! License::active() ? __( 'See it in Pro', 'baza-helper' ) : __( 'Open the tool', 'baza-helper' );
+	}
+
 	/** The ids this person closed. */
-	private static function closed(): array {
+	public static function closed(): array {
 		$closed = get_user_meta( get_current_user_id(), self::CLOSED, true );
 		return is_array( $closed ) ? array_map( 'strval', $closed ) : array();
 	}
@@ -137,7 +66,7 @@ final class Tips {
 	 *
 	 * @param array<string,mixed> $item A note.
 	 */
-	private static function tool_off( array $item ): bool {
+	public static function tool_off( array $item ): bool {
 		$key = (string) ( $item['module'] ?? $item['section'] ?? '' );
 		return '' !== $key && in_array( $key, Modules::TOGGLEABLE, true ) && ! Modules::locked( $key ) && ! Modules::enabled( $key );
 	}
@@ -190,13 +119,7 @@ final class Tips {
 			return;
 		}
 		$item = $items[ $id ];
-		$url  = add_query_arg(
-			array(
-				'page'    => 'baza-helper',
-				'section' => $item['section'],
-			),
-			admin_url( 'admin.php' )
-		);
+		$url  = self::url( $item );
 		?>
 		<div class="notice notice-info baza-helper-review baza-helper-tip" id="baza-helper-tip" data-id="<?php echo esc_attr( $id ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( self::NONCE ) ); ?>">
 			<?php echo wp_kses( ReviewNotice::logo(), baza_helper_allowed_html() ); ?>
@@ -204,7 +127,7 @@ final class Tips {
 				<p class="baza-helper-review-title"><strong><?php echo esc_html( $item['title'] ); ?></strong></p>
 				<p><?php echo esc_html( $item['text'] ); ?></p>
 				<p class="baza-helper-review-actions">
-					<a class="button button-primary" href="<?php echo esc_url( $url ); ?>" data-answer="open"><?php echo esc_html( $item['cta'] ); ?></a>
+					<a class="button button-primary" href="<?php echo esc_url( $url ); ?>" data-answer="open"><?php echo esc_html( self::cta( $item ) ); ?></a>
 					<a class="button" href="#" role="button" data-answer="later"><?php esc_html_e( 'Not now', 'baza-helper' ); ?></a>
 					<a class="button-link" href="#" role="button" data-answer="off"><?php esc_html_e( 'Hide the daily tips', 'baza-helper' ); ?></a>
 				</p>

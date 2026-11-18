@@ -563,6 +563,7 @@ final class Entries {
 			<div class="baza-helper-header-actions">
 				<div class="baza-helper-header-buttons">
 					<?php echo wp_kses( $tools, baza_helper_allowed_html() ); ?>
+					<?php \BazaHelper\TipsPanel::button(); ?>
 					<?php if ( Notices::all() ) : ?>
 						<button type="button" class="bbc-action baza-helper-notices-toggle" aria-expanded="false" aria-controls="baza-helper-notices-panel" title="<?php esc_attr_e( 'Notices from WordPress and other plugins', 'baza-helper' ); ?>">
 							<?php echo wp_kses( baza_helper_ui_icon( 'bell', 18 ), baza_helper_allowed_html() ); ?>

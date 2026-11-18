@@ -4,7 +4,7 @@ Tags: seo, images, performance, cache, redirect
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,12 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 
 == Changelog ==
 
+= 1.1.4 =
+* New: a Tips panel. A bulb button in the header of the Baza Helper screens opens a side panel with 49 short tips in six categories, three on the first day and a new one every day, each with a button to the tool it is about.
+* New: a reminder every three days to keep plugin updates on, and a warning when something on the site switches updates off (a constant in wp-config.php, blocked requests to the update servers, code in a theme or a plugin, a plugin made to turn them off). Both can be dismissed for good.
+* New: llms.txt can carry your guides, a short facts section, your own sections, rules for leaving pages out, a limit of pages for each type and an order of sections; it can also be written as a real file in the site folder (off by default).
+* Fix: the Get Pro button stays the last line of the Baza Helper menu.
+
 = 1.1.3 =
 * Security: two-step login is now asked for on every way a password can be used (a shop's login form, wp_signon, XML-RPC), not only on wp-login.php. Application Passwords still work for apps and the REST API.
 * Security: the visitor's address behind a proxy is read from the end of X-Forwarded-For (the address next to the server), not from the beginning that the visitor can write himself, so the login lockout cannot be dodged.
@@ -217,6 +223,9 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * First release: moved out of Baza Theme into a separate plugin, native motion toolkit, new dashboard.
 
 == Upgrade Notice ==
+
+= 1.1.4 =
+A daily Tips panel, a reminder to keep updates on and a fuller llms.txt. Your saved settings are kept.
 
 = 1.1.3 =
 Security fixes: two-step login on every login path, a safer visitor address behind a proxy, no open redirect through redirect rules, cleaner SVG sideloads, a narrower settings import. Your saved settings are kept.

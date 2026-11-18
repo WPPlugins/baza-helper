@@ -755,6 +755,7 @@ function baza_helper_settings_render_page(): void {
 						<span class="screen-reader-text"><?php esc_html_e( 'Search Insights (Pro)', 'baza-helper' ); ?></span>
 					</a>
 					<?php endif; ?>
+					<?php \BazaHelper\TipsPanel::button(); ?>
 					<?php $baza_helper_notices = \BazaHelper\Notices::all(); ?>
 					<?php if ( $baza_helper_notices ) : ?>
 					<button type="button" class="bbc-action baza-helper-notices-toggle" aria-expanded="false" aria-controls="baza-helper-notices-panel" title="<?php esc_attr_e( 'Notices from WordPress and other plugins', 'baza-helper' ); ?>">
