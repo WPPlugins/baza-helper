@@ -61,6 +61,7 @@ final class Assets {
 			'html-sitemap'           => array( 'assets/js/admin/html-sitemap.js', $tool ),
 			'llms'                   => array( 'assets/js/admin/llms.js', $tool ),
 			'media-sync'             => array( 'assets/js/admin/media-sync.js', $tool ),
+			'confirm'                => array( 'assets/js/admin/baza-helper-confirm.js', array( 'jquery' ) ),
 			'duplicate'              => array( 'assets/js/admin/duplicate.js', array( 'toast' ) ),
 			'translation-links'      => array( 'assets/js/admin/translation-links.js', array() ),
 			'translation-links-editor' => array( 'assets/js/translation-links-editor.js', array( 'translation-links', 'wp-plugins', 'wp-element', 'wp-data', 'wp-editor', 'wp-edit-post' ) ),
@@ -257,6 +258,29 @@ final class Assets {
 	public static function style(): void {
 		self::register();
 		wp_enqueue_style( self::ADMIN );
+	}
+
+	/**
+	 * The plugin's own question dialog on a screen of WordPress (a list of posts or terms), for the links marked `data-baza-confirm` there
+	 * (the core bundle has it on the plugin's pages). Without it the browser's native question would open. Safe to call again.
+	 */
+	public static function confirm(): void {
+		self::register();
+		$handle = self::handle( 'confirm' );
+		if ( wp_script_is( self::ADMIN, 'enqueued' ) || ! wp_script_is( $handle, 'registered' ) ) {
+			return;
+		}
+		self::style();
+		self::icons( $handle );
+		// The dialog's rules are written for the plugin's own pages; this class lets a list of WordPress use them too.
+		add_filter(
+			'admin_body_class',
+			static function ( string $classes ): string {
+				return $classes . ' baza-helper-confirm-lite';
+			}
+		);
+		wp_add_inline_script( $handle, 'window.bazaHelperI18n=Object.assign(window.bazaHelperI18n||{},' . wp_json_encode( array( 'confirmTitle' => __( 'Are you sure?', 'baza-helper' ), 'alertTitle' => __( 'Attention', 'baza-helper' ), 'yes' => __( 'Yes', 'baza-helper' ), 'no' => __( 'No', 'baza-helper' ), 'ok' => __( 'OK', 'baza-helper' ), 'close' => __( 'Close', 'baza-helper' ) ) ) . ');', 'before' );
+		wp_enqueue_script( $handle );
 	}
 
 	/**

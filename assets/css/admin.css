@@ -255,7 +255,7 @@
     --baza-helper-header-height: 72px;
   }
 }
-body.baza-helper-settings-page .bbc-popup {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup {
   position: fixed;
   z-index: var(--baza-helper-layer-sticky);
   max-height: calc(100vh - var(--baza-helper-ui-spacing) * 2);
@@ -267,12 +267,12 @@ body.baza-helper-settings-page .bbc-popup {
   flex-direction: column;
 }
 @media (min-width: 992px) {
-  body.baza-helper-settings-page .bbc-popup {
+  :is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup {
     width: var(--baza-helper-size-500);
   }
 }
 @media (max-width: 991px) {
-  body.baza-helper-settings-page .bbc-popup {
+  :is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup {
     width: 90vw;
     left: 50% !important;
     right: auto !important;
@@ -280,15 +280,15 @@ body.baza-helper-settings-page .bbc-popup {
     max-height: 70vh;
   }
 }
-body.baza-helper-settings-page .bbc-popup[hidden] {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup[hidden] {
   display: none !important;
 }
 @media (min-width: 992px) {
-  body.baza-helper-settings-page .bbc-popup.bbc-popup-small {
+  :is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup.bbc-popup-small {
     width: var(--baza-helper-size-320);
   }
 }
-body.baza-helper-settings-page .bbc-popup-hd {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -301,7 +301,7 @@ body.baza-helper-settings-page .bbc-popup-hd {
   border-top-right-radius: calc(var(--baza-helper-ui-border-radius) - var(--baza-helper-radius-xs));
   flex-shrink: 0;
 }
-body.baza-helper-settings-page .bbc-popup-hd .bbc-popup-close {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-hd .bbc-popup-close {
   position: relative;
   right: calc(var(--baza-helper-ui-padding) / 4 * -1);
   display: inline-flex;
@@ -321,18 +321,18 @@ body.baza-helper-settings-page .bbc-popup-hd .bbc-popup-close {
   cursor: pointer;
   transition: background-color var(--baza-helper-duration) ease, color var(--baza-helper-duration) ease;
 }
-body.baza-helper-settings-page .bbc-popup-hd .bbc-popup-close svg {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-hd .bbc-popup-close svg {
   width: var(--baza-helper-space-4);
   height: var(--baza-helper-space-4);
   display: block;
 }
-body.baza-helper-settings-page .bbc-popup-hd .bbc-popup-close:hover,
-body.baza-helper-settings-page .bbc-popup-hd .bbc-popup-close:focus-visible {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-hd .bbc-popup-close:hover,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-hd .bbc-popup-close:focus-visible {
   background-color: var(--baza-helper-ui-color-primary-a10);
   color: var(--baza-helper-ui-color-primary);
   outline: none;
 }
-body.baza-helper-settings-page .bbc-popup-bd {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd {
   display: flex;
   flex-direction: column;
   gap: calc(var(--baza-helper-ui-gap) / 2);
@@ -341,63 +341,63 @@ body.baza-helper-settings-page .bbc-popup-bd {
   overflow-y: auto;
 }
 @supports not selector(::-webkit-scrollbar) {
-  body.baza-helper-settings-page .bbc-popup-bd {
+  :is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, currentColor 30%, transparent) transparent;
   }
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar {
   width: var(--baza-helper-scrollbar-size);
   height: var(--baza-helper-scrollbar-size);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-track {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-track {
   background: transparent;
   border-radius: var(--baza-helper-radius-pill);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-thumb {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, currentColor 30%, transparent);
   border: 0;
   border-radius: var(--baza-helper-radius-pill);
   -webkit-transition: background-color var(--baza-helper-duration-fast) ease;
   transition: background-color var(--baza-helper-duration-fast) ease;
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-thumb:hover {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-thumb:hover {
   background: color-mix(in srgb, currentColor 52%, transparent);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-corner {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-corner {
   background: transparent;
 }
-body.baza-helper-settings-page .bbc-popup-bd {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd {
   color: var(--baza-helper-ui-color-primary);
   max-height: calc(100vh - var(--baza-helper-ui-spacing) * 2 - var(--baza-helper-size-80));
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar {
   width: var(--baza-helper-space-1);
   height: var(--baza-helper-space-1);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-track {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-track {
   background-color: var(--baza-helper-ui-scrollbar-track-color);
   border-radius: var(--baza-helper-radius-pill);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-corner {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-corner {
   background-color: var(--baza-helper-ui-scrollbar-track-color);
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-thumb {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-thumb {
   background-color: var(--baza-helper-ui-color-primary);
   border-radius: var(--baza-helper-radius-pill);
   -webkit-transition: all var(--baza-helper-duration) ease;
   transition: all var(--baza-helper-duration) ease;
   cursor: move;
 }
-body.baza-helper-settings-page .bbc-popup-bd::-webkit-scrollbar-thumb:hover {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-bd::-webkit-scrollbar-thumb:hover {
   background-color: var(--baza-helper-ui-color-primary);
 }
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) {
   display: flex;
   flex-direction: column;
   gap: calc(var(--baza-helper-ui-gap) / 2);
 }
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input {
   display: block;
   color: var(--baza-helper-ui-color-primary);
   min-height: var(--baza-helper-ui-field-height) !important;
@@ -414,34 +414,34 @@ body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-inpu
   font-size: var(--baza-helper-ui-field-font-size);
   font-weight: 400;
 }
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input:focus,
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input:focus-visible {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input:focus,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input:focus-visible {
   border-color: var(--baza-helper-ui-form-field-border-color);
   box-shadow: var(--baza-helper-ui-focus-shadow);
   outline: none !important;
 }
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input[type=color] {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input[type=color] {
   padding: var(--baza-helper-space-0);
   height: auto;
 }
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input.disabled,
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input[disabled],
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input:disabled,
-body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input.is-disabled {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input.disabled,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input[disabled],
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input:disabled,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input.is-disabled {
   opacity: 0.5;
   pointer-events: none;
   cursor: not-allowed;
 }
 @media (max-width: 767px) {
-  body.baza-helper-settings-page .bbc-popup-section:not(.popup-checkbox) .bbc-input {
+  :is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup-section:not(.popup-checkbox) .bbc-input {
     width: 100%;
     min-width: auto;
     max-width: 100%;
   }
 }
-body.baza-helper-settings-page .bbc-popup .popup-checkbox,
-body.baza-helper-settings-page .popup-checkbox,
-body.baza-helper-settings-page .baza-helper-wrap .popup-checkbox {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup .popup-checkbox,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .popup-checkbox,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .baza-helper-wrap .popup-checkbox {
   opacity: 1;
   font-size: var(--baza-helper-ui-field-font-size);
   display: inline-flex;
@@ -452,9 +452,9 @@ body.baza-helper-settings-page .baza-helper-wrap .popup-checkbox {
           user-select: none;
   align-self: flex-start;
 }
-body.baza-helper-settings-page .bbc-popup .popup-checkbox input[type=checkbox],
-body.baza-helper-settings-page .popup-checkbox input[type=checkbox],
-body.baza-helper-settings-page .baza-helper-wrap .popup-checkbox input[type=checkbox] {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup .popup-checkbox input[type=checkbox],
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .popup-checkbox input[type=checkbox],
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .baza-helper-wrap .popup-checkbox input[type=checkbox] {
   --baza-helper-ui-switch-track: var(--baza-helper-ui-color-primary-a20);
   --baza-helper-ui-switch-thumb: var(--baza-helper-ui-color-secondary);
   -moz-appearance: none;
@@ -473,9 +473,9 @@ body.baza-helper-settings-page .baza-helper-wrap .popup-checkbox input[type=chec
   margin: var(--baza-helper-space-0);
   border: 0;
 }
-body.baza-helper-settings-page .bbc-popup .popup-checkbox input[type=checkbox] ~ *,
-body.baza-helper-settings-page .popup-checkbox input[type=checkbox] ~ *,
-body.baza-helper-settings-page .baza-helper-wrap .popup-checkbox input[type=checkbox] ~ * {
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .bbc-popup .popup-checkbox input[type=checkbox] ~ *,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .popup-checkbox input[type=checkbox] ~ *,
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) .baza-helper-wrap .popup-checkbox input[type=checkbox] ~ * {
   transition: all var(--baza-helper-duration) ease;
 }
 
@@ -4950,7 +4950,18 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-ant
   gap: var(--baza-helper-space-5);
   container-type: inline-size;
 }
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-export[hidden] {
+  display: none;
+}
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-buttons,
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-export,
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-row-actions,
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui .baza-helper-antivirus .baza-helper-av-actions {
   display: flex;
@@ -9717,18 +9728,26 @@ body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui #baza-helper-pan
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui #baza-helper-panel-image-formats .baza-helper-image-manager .baza-helper-image-errors .baza-helper-image-error-group .baza-helper-acc-toggle {
+  padding-block: var(--baza-helper-space-3);
+}
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui #baza-helper-panel-image-formats .baza-helper-image-manager .baza-helper-image-errors .baza-helper-image-error-group .baza-helper-acc-title {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--baza-helper-space-3);
   overflow: visible;
   white-space: normal;
+}
+body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui #baza-helper-panel-image-formats .baza-helper-image-manager .baza-helper-image-errors .baza-helper-image-error-message {
+  min-width: 0;
+  line-height: var(--baza-helper-space-5);
 }
 body.baza-helper-settings-page .baza-helper-wrap.baza-helper-ui #baza-helper-panel-image-formats .baza-helper-image-manager .baza-helper-image-errors .baza-helper-image-error-files {
   display: grid;
   gap: var(--baza-helper-space-2);
   max-height: 16em;
   margin: var(--baza-helper-space-0);
+  margin-inline-start: calc(var(--baza-helper-space-6) + var(--baza-helper-space-3));
   padding: var(--baza-helper-space-0);
   overflow-y: auto;
   list-style: none;
@@ -23366,6 +23385,12 @@ body.baza-helper-settings-page .baza-helper-wrap .bbc-action.baza-helper-mouse-s
 .baza-helper-usage-view {
   margin-inline-start: var(--baza-helper-space-1);
   text-decoration: none;
+}
+.baza-helper-usage-view .dashicons {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  vertical-align: text-bottom;
 }
 
 .baza-helper-usage-more {

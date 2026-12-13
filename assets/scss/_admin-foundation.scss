@@ -1,6 +1,7 @@
 @use 'mixins' as *;
 
-body.baza-helper-settings-page {
+// The plugin's own pages, and the lists of WordPress that only borrow its question dialog (Assets::confirm()).
+:is(body.baza-helper-settings-page, body.baza-helper-confirm-lite) {
     .bbc-popup {
         position: fixed;
         z-index: var(--baza-helper-layer-sticky);

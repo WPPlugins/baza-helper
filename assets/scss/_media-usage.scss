@@ -39,6 +39,13 @@
 .baza-helper-usage-view {
     margin-inline-start: var(--baza-helper-space-1);
     text-decoration: none;
+
+    .dashicons {
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        vertical-align: text-bottom;
+    }
 }
 
 .baza-helper-usage-more {

@@ -23,6 +23,10 @@ final class StaticCache {
 		return '';
 	}
 
+	public static function bucket_minutes( ?array $config = null ): int { // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- The same signature as the paid build.
+		return 1;
+	}
+
 	public static function publish( string $url, string $html, string $version ): void {} // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- The same signature as the paid build.
 
 	public static function forget( string $url ): void {} // phpcs:ignore VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- The same signature as the paid build.

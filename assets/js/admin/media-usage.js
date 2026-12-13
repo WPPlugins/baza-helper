@@ -15,7 +15,7 @@
             var $li = $('<li></li>');
             $('<span class="baza-helper-usage-type"></span>').text(item.type).appendTo($li);
             if (item.edit) $('<a></a>').attr('href', item.edit).text(item.title).appendTo($li); else $('<span></span>').text(item.title).appendTo($li);
-            if (item.view) $('<a class="baza-helper-usage-view" target="_blank" rel="noopener"></a>').attr('href', item.view).attr('aria-label', 'View').text('↗').appendTo($li);
+            if (item.view) $('<a class="baza-helper-usage-view" target="_blank" rel="noopener"></a>').attr('href', item.view).attr('aria-label', 'View').append('<span class="dashicons dashicons-external" aria-hidden="true"></span>').appendTo($li);
             $list.append($li);
         });
         if (data.total > shown) $list.append($('<li class="baza-helper-usage-more"></li>').text((t.more || '%d').replace('%d', data.total - shown)));

@@ -292,6 +292,7 @@ final class Family {
 			return;
 		}
 		\BazaHelper\Assets::script( 'family', false );
+		\BazaHelper\Assets::confirm(); // "Delete with translations" asks in the plugin's own dialog, not the browser's.
 		\BazaHelper\Assets::data(
 			'family',
 			'bazaHelperFamily',

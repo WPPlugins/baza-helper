@@ -289,11 +289,15 @@ final class Frontend {
 			self::bypass( 'external-cache-owner' ); }
 		$version = Storage::version();
 		if ( $cache ) {
-			// A native minute miss must render fresh, rather than republish older PHP cache.
-			$hit = StaticCache::active( $config ) && StaticCache::path( $url ) ? null : Storage::read( $url );
+			// The first visit of a new time slot of the direct copies: the PHP copy is used if it is not older than the slot (a full render took 2 s
+			// on a phone-sized host), and it is written as the direct copy of the new slot, so the visits after it do not reach WordPress at all.
+			$direct = StaticCache::active( $config ) && StaticCache::path( $url );
+			$hit    = Storage::read( $url, $direct ? StaticCache::bucket_minutes( $config ) * 60 : 0 );
 			if ( $hit !== null && self::headers_safe( headers_list() ) ) {
 				header( 'Content-Type: text/html; charset=' . get_bloginfo( 'charset' ) );
 				header( 'X-Baza-Cache: HIT' );
+				if ( $direct ) {
+					StaticCache::publish( $url, $hit, $version ); }
 				echo $hit; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where the markup is built.
 				exit; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}

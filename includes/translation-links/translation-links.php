@@ -687,12 +687,16 @@ final class TranslationLinks {
 		}
 		\BazaHelper\Assets::script( 'translation-links', $on_tab );
 		\BazaHelper\Assets::data( 'translation-links', 'bazaHelperTL', self::data() );
+		if ( $on_list ) {
+			\BazaHelper\Assets::confirm(); // "Trash with translations" asks in the plugin's own dialog, not the browser's.
+		}
 	}
 
 	/** The script and its data on a list of terms (`TermTranslationLinks`): the same renderer as the lists of posts. */
 	public static function enqueue_list_assets(): void {
 		\BazaHelper\Assets::script( 'translation-links', false );
 		\BazaHelper\Assets::data( 'translation-links', 'bazaHelperTL', self::data() );
+		\BazaHelper\Assets::confirm(); // "Delete with translations" asks in the plugin's own dialog, not the browser's.
 	}
 
 	public static function editor_assets(): void {

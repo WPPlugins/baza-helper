@@ -51,7 +51,10 @@ final class LinkNames {
 			if ( $post instanceof \WP_Post ) {
 				$text = '' !== trim( (string) $post->post_excerpt ) ? (string) $post->post_excerpt : (string) strip_shortcodes( (string) $post->post_content ); }
 		} elseif ( '' === $text && ( is_category() || is_tag() || is_tax() ) ) {
-			$text = term_description(); }
+			// The raw description of the term, not term_description(): that one runs the filters of every plugin on the page (SEO plugins and
+			// page builders hook it and may ask for the description again), and a page of a category must not depend on them. Shortcodes are dropped.
+			$term = get_queried_object();
+			$text = $term instanceof \WP_Term ? (string) strip_shortcodes( (string) $term->description ) : ''; }
 		$text = trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( preg_replace( '~<(script|style)\b.*?</\1>~is', '', $text ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
 		if ( mb_strlen( $text ) < 40 ) {
 			return $html; }
@@ -59,7 +62,10 @@ final class LinkNames {
 			$text = rtrim( mb_substr( $text, 0, 155 ) );
 			$cut  = mb_strrpos( $text, ' ' );
 			$text = ( $cut && $cut > 100 ? mb_substr( $text, 0, $cut ) : $text ) . '…'; }
-		return (string) preg_replace( '~</head>~i', '<meta name="description" content="' . esc_attr( $text ) . '">' . "\n" . '</head>', $html, 1 );
+		// A callback, not a replacement string: a "$1" or a backslash in the text would be read as a reference and eat part of the description.
+		$meta = '<meta name="description" content="' . esc_attr( $text ) . '">' . "\n";
+		$out  = preg_replace_callback( '~</head>~i', static fn( array $found ): string => $meta . $found[0], $html, 1 );
+		return is_string( $out ) && '' !== $out ? $out : $html;
 	}
 
 	/**

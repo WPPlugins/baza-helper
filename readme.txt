@@ -2,9 +2,9 @@
 Contributors: bazadevelopers
 Tags: seo, images, performance, cache, redirect
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,12 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 
 == Changelog ==
 
+= 1.1.5 =
+* Fix: "Delay jQuery and Elementor scripts until the first touch" no longer breaks sliders and shop scripts. Scripts that need jQuery (WooCommerce, wishlist, theme carousels) now wait with it, and jQuery's ready callbacks run after the whole queue, so Elementor Pro widgets such as Slides start.
+* Fix: a step that rewrites the page (an optimization or a SEO filter) can no longer leave a visitor with a blank page: if it returns nothing or fails, the page is shown as it was.
+* Fix: the meta description of category and tag pages keeps characters such as "$1" and shortcodes are stripped, and a missing closing head tag no longer breaks the page.
+* Fix: the "Replace this image" button on the site keeps its size, colours and icon when the theme styles every button.
+
 = 1.1.4 =
 * New: a Tips panel. A bulb button in the header of the Baza Helper screens opens a side panel with 49 short tips in six categories, three on the first day and a new one every day, each with a button to the tool it is about.
 * New: a reminder every three days to keep plugin updates on, and a warning when something on the site switches updates off (a constant in wp-config.php, blocked requests to the update servers, code in a theme or a plugin, a plugin made to turn them off). Both can be dismissed for good.
@@ -223,6 +229,9 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * First release: moved out of Baza Theme into a separate plugin, native motion toolkit, new dashboard.
 
 == Upgrade Notice ==
+
+= 1.1.5 =
+Fixes for the "delay scripts" option (sliders and shop scripts), a blank-page guard for output steps, category descriptions and the on-site image replace button. Your saved settings are kept.
 
 = 1.1.4 =
 A daily Tips panel, a reminder to keep updates on and a fuller llms.txt. Your saved settings are kept.

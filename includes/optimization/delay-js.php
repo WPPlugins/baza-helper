@@ -44,8 +44,48 @@ final class DelayJs {
 	/** @return string[] Patterns of the scripts to delay. */
 	public static function patterns(): array {
 		$config = Config::get();
-		$list   = empty( $config['delay_js'] ) ? array() : self::DEFAULT_PATTERNS;
+		$list   = empty( $config['delay_js'] ) ? array() : array_merge( self::DEFAULT_PATTERNS, self::dependents( self::DEFAULT_PATTERNS ) );
 		return array_values( array_filter( array_map( 'trim', (array) apply_filters( 'baza_helper_delay_js_patterns', $list ) ), 'strlen' ) );
+	}
+
+	/**
+	 * Addresses of the scripts that need a delayed one (jQuery, Elementor): the registered scripts that have it among their dependencies, however far.
+	 * They cannot run first - WooCommerce, YITH, a theme's carousel and the like would stop with "jQuery is not defined" - so they wait too, in their order.
+	 *
+	 * @param string[] $base Patterns of the scripts that are delayed in any case.
+	 * @return string[] Paths of the dependent scripts (without the query string).
+	 */
+	public static function dependents( array $base ): array {
+		global $wp_scripts;
+		if ( ! $wp_scripts instanceof \WP_Scripts ) {
+			return array(); }
+		$registered = $wp_scripts->registered;
+		$known      = array();
+		$needs      = static function ( string $handle ) use ( &$needs, &$known, $registered, $base ): bool {
+			if ( isset( $known[ $handle ] ) ) {
+				return $known[ $handle ]; }
+			$known[ $handle ] = false; // Guards a dependency loop.
+			if ( ! isset( $registered[ $handle ] ) ) {
+				return false; }
+			$src = is_string( $registered[ $handle ]->src ) ? $registered[ $handle ]->src : '';
+			if ( '' !== $src && self::matches( $src, $base ) ) {
+				return $known[ $handle ] = true; }
+			foreach ( (array) $registered[ $handle ]->deps as $dep ) {
+				if ( $needs( (string) $dep ) ) {
+					return $known[ $handle ] = true; }
+			}
+			return false;
+		};
+		$out = array();
+		foreach ( $registered as $handle => $script ) {
+			$src = is_string( $script->src ) ? $script->src : '';
+			if ( '' === $src || ! $needs( (string) $handle ) ) {
+				continue; }
+			$path = (string) wp_parse_url( $src, PHP_URL_PATH );
+			if ( strlen( $path ) > 6 && ! self::matches( $path, $base ) ) {
+				$out[ $path ] = true; }
+		}
+		return array_keys( $out );
 	}
 
 	/** @return string[] Patterns of the analytics scripts to delay (option `delay_analytics`). */
@@ -119,12 +159,14 @@ final class DelayJs {
 	/** The script that runs the delayed ones. Plain ES5, no library. */
 	public static function loader( int $seconds ): string {
 		$ms = max( 0, min( 60, $seconds ) ) * 1000;
-		return '(function(d,w){var q=[].slice.call(d.querySelectorAll(\'script[type="text/baza-delay"]\')),started=false,timer=0,clicked=null,'
+		return '(function(d,w){var q=[].slice.call(d.querySelectorAll(\'script[type="text/baza-delay"]\')),started=false,held=false,timer=0,clicked=null,'
 			. 'ev=["pointerdown","mousedown","mousemove","keydown","touchstart","wheel","scroll"];'
 			. 'function off(){ev.forEach(function(e){w.removeEventListener(e,go,true)});clearTimeout(timer)}'
 			. 'function copy(o){var s=d.createElement("script");for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name==="type")continue;if(a.name==="data-baza-src"){s.src=a.value}else{s.setAttribute(a.name,a.value)}}s.async=false;return s}'
-			. 'function done(){d.documentElement.classList.add("baza-delay-ready");if(clicked&&clicked.isConnected){var t=clicked;setTimeout(function(){t.click()},30)}}'
-			. 'function next(i){if(i>=q.length){done();return}var o=q[i],s=copy(o);if(o.hasAttribute("data-baza-src")){s.onload=s.onerror=function(){next(i+1)};o.parentNode.replaceChild(s,o)}else{s.text=o.textContent;o.parentNode.replaceChild(s,o);next(i+1)}}'
+			. 'function hold(){if(!held&&w.jQuery&&w.jQuery.holdReady&&!w.jQuery.isReady){held=true;w.jQuery.holdReady(true)}}'
+			. 'function release(){if(held){held=false;try{w.jQuery.holdReady(false)}catch(e){}}}'
+			. 'function done(){release();d.documentElement.classList.add("baza-delay-ready");if(clicked&&clicked.isConnected){var t=clicked;setTimeout(function(){t.click()},30)}}'
+			. 'function next(i){if(i>=q.length){done();return}var o=q[i],s=copy(o);if(o.hasAttribute("data-baza-src")){s.onload=s.onerror=function(){hold();next(i+1)};o.parentNode.replaceChild(s,o)}else{s.text=o.textContent;o.parentNode.replaceChild(s,o);hold();next(i+1)}}'
 			. 'function go(){if(started)return;started=true;off();next(0)}'
 			. 'd.addEventListener("click",function(e){if(!started&&e.target&&e.target.closest){clicked=e.target.closest(".e-n-tab-title,.elementor-tab-title")}},true);'
 			. 'ev.forEach(function(e){w.addEventListener(e,go,{capture:true,passive:true,once:true})});'

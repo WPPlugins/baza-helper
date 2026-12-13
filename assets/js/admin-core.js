@@ -608,6 +608,9 @@ try {
 (function ($) {
     'use strict';
 
+    // The dialog may come twice (the core bundle and the small file a list of WordPress loads): the first one is the only one.
+    if (window.BazaHelperConfirm) return;
+
     // The close cross, drawn here rather than borrowed: BazaHelperIcons is only on admin screens.
     var CLOSE_ICON = (window.BazaHelperIcons || {}).close || '';
 

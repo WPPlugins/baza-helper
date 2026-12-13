@@ -38,6 +38,7 @@ final class MediaReplace {
 		add_filter( 'attachment_fields_to_edit', array( self::class, 'field' ), 20, 2 );
 		add_action( 'wp_ajax_baza_helper_media_replace', array( self::class, 'ajax' ) );
 		add_action( 'wp_ajax_baza_helper_media_formats', array( self::class, 'formats_ajax' ) );
+		add_action( 'wp_ajax_baza_helper_media_formats_state', array( self::class, 'formats_state_ajax' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'wp_enqueue_media', array( self::class, 'assets' ) );
 		// What the media library and the block editor are told about a changed file carries the time of the change, so the browser loads the new picture.
@@ -175,6 +176,21 @@ final class MediaReplace {
 		return sprintf( __( 'Already generated: %1$s (original %2$s).', 'baza-helper' ), implode( ', ', $parts ), size_format( (int) $record['bytes'], 1 ) );
 	}
 
+	/** Whether the generation of this image is still running, and what exists now (the page asks when the answer of the long request was lost). */
+	public static function formats_state_ajax(): void {
+		check_ajax_referer( self::NONCE, 'nonce' );
+		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		if ( ! $id || 'attachment' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) || ! current_user_can( 'upload_files' ) ) {
+			self::fail( __( 'Access denied.', 'baza-helper' ), 403 );
+		}
+		wp_send_json_success(
+			array(
+				'running' => (bool) get_transient( 'baza_helper_fmt_run_' . $id ),
+				'state'   => self::formats_state( $id ),
+			)
+		);
+	}
+
 	public static function formats_ajax(): void {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
@@ -184,7 +200,15 @@ final class MediaReplace {
 		if ( ! class_exists( '\BazaHelper\ImageFormats\Manager' ) ) {
 			self::fail( __( 'Enable the image manager before starting generation.', 'baza-helper' ) );
 		}
-		$force  = ! empty( $_POST['force'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+		$force = ! empty( $_POST['force'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified above.
+		// A host or proxy may cut the connection before the answer is ready; the work goes on, and the page asks for the state (formats_state_ajax()).
+		ignore_user_abort( true );
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Not allowed on some hosts.
+		}
+		$running = 'baza_helper_fmt_run_' . $id;
+		set_transient( $running, 1, 10 * MINUTE_IN_SECONDS );
+		register_shutdown_function( static function () use ( $running ): void { delete_transient( $running ); } );
 		$result = \BazaHelper\ImageFormats\Manager::convert_attachment( $id, $force );
 		if ( is_wp_error( $result ) ) {
 			self::fail( $result->get_error_message() );

@@ -173,7 +173,8 @@ final class MediaUsage {
 
 	private static function post_item( string $type, int $post_id ): ?array {
 		$post = get_post( $post_id );
-		if ( ! $post || in_array( $post->post_status, array( 'trash', 'auto-draft' ), true ) ) {
+		// Revisions are old copies of a page that is listed itself, so they are not a place that uses the file.
+		if ( ! $post || 'revision' === $post->post_type || in_array( $post->post_status, array( 'trash', 'auto-draft' ), true ) ) {
 			return null;
 		}
 		$object = get_post_type_object( $post->post_type );

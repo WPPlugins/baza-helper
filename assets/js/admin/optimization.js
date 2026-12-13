@@ -1,6 +1,6 @@
 (function ($) {
     'use strict';
-    var cfg = window.bazaHelperCacheAdmin || {}, panel, timer, saving, busy = false, status = {}, nativeStatus = {}, verifying = false, lastDone = -1, still = 0, stepping = false;
+    var cfg = window.bazaHelperCacheAdmin || {}, edited = false, panel, timer, saving, busy = false, status = {}, nativeStatus = {}, verifying = false, lastDone = -1, still = 0, stepping = false;
     function request(action, values) {
         var body = new FormData(); body.append('action', 'baza_helper_cache_' + action); body.append('nonce', cfg.nonce || '');
         if (values instanceof FormData) values.forEach(function (value, key) { body.append(key, value); });
@@ -20,8 +20,11 @@
     function nativeLocks() {}
     function renderNative() {}
     var lastJobState = '', pollStopped = false;
-    function render(next) {
-        status = next || {}; if(status.native)renderNative(status.native); var job = status.job || {}, conflicts = status.conflicts || [];
+    // The background status reads the Direct HTML state with the SAVED settings, while the check and the rules buttons use the settings on the screen.
+    // With an unsaved change a passed check turned into "Configuration changed" a few seconds later and the switch went off: so the status only
+    // updates it while the screen holds no unsaved change (edited = false); the check, the rules buttons and Save always do.
+    function render(next, withNative) {
+        status = next || {}; if(withNative && status.native)renderNative(status.native); var job = status.job || {}, conflicts = status.conflicts || [];
         // The warm-up has just finished: one pop-up that stays until it is closed (nobody is looking at the card while it runs).
         if ('running' === lastJobState && 'complete' === job.state && window.BazaHelperToast) {
             window.BazaHelperToast.show((cfg.warmDone || 'Complete') + (job.total ? ' ' + Number(job.processed || 0) + ' / ' + job.total + (job.failed ? ', ' + String(cfg.errorsCount || '%d').replace('%d', Number(job.failed)) : '') : ''), { type: 'success', timeout: 0 });
@@ -55,9 +58,9 @@
     var pollFails = 0, pollTold = false;
     function poll() {
         clearTimeout(timer); if (!active() || pollStopped) return;
-        request('status').done(function (data) { pollFails = 0; render(data.status); nudge((data.status || {}).job || {}); }).fail(function (error) {
+        request('status').done(function (data) { pollFails = 0; render(data.status, !edited); nudge((data.status || {}).job || {}); }).fail(function (error) {
             pollFails++;
-            if (error && error.responseJSON && error.responseJSON.data && error.responseJSON.data.native) renderNative(error.responseJSON.data.native);
+            if (!edited && error && error.responseJSON && error.responseJSON.data && error.responseJSON.data.native) renderNative(error.responseJSON.data.native);
             if (error && 403 === error.status) { pollStopped = true; if (!pollTold && window.BazaHelperNotice) { pollTold = true; BazaHelperNotice(cfg.expired || cfg.error, true); } return; }
             if (3 === pollFails && !pollTold && window.BazaHelperNotice) { pollTold = true; BazaHelperNotice(cfg.error, true); }
         }).always(function () { if (active() && !pollStopped) timer = setTimeout(poll, pollFails >= 3 ? 60000 : ((status.job || {}).state === 'running' ? 3000 : 15000)); });
@@ -75,11 +78,14 @@
         }
         var values = fields();
         var button = document.querySelector('#baza-helper-settings-form input[type="submit"]'); if (button) button.disabled = true;
-        saving = request('save', values); saving.done(function (data) { render(data.status); document.dispatchEvent(new CustomEvent('baza-helper:saved')); if (window.BazaHelperNotice) BazaHelperNotice(data.message || cfg.saved,false); }).fail(fail).always(function () { saving = null; if (button) button.disabled = false; }); return saving;
+        saving = request('save', values); saving.done(function (data) { edited = false; render(data.status, true); document.dispatchEvent(new CustomEvent('baza-helper:saved')); if (window.BazaHelperNotice) BazaHelperNotice(data.message || cfg.saved,false); }).fail(fail).always(function () { saving = null; if (button) button.disabled = false; }); return saving;
     }
     window.BazaHelperCache = {save:save};
     $(function () {
         panel = document.getElementById('baza-helper-panel-optimization'); if (!panel) return;
+        // A change of a setting on the screen (not yet saved): from now on the background status no longer rewrites the Direct HTML state.
+        panel.addEventListener('input', function (event) { if (event.target && /^baza_helper_cache_settings\[/.test(event.target.name || '')) edited = true; });
+        panel.addEventListener('change', function (event) { if (event.target && /^baza_helper_cache_settings\[/.test(event.target.name || '')) edited = true; });
         panel.addEventListener('click',function (event) {
             var button = event.target.closest('[data-cache-command]'); if (!button || busy) return;
             var command = button.dataset.cacheCommand; busy = true; render(status);

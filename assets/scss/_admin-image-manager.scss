@@ -313,19 +313,31 @@
                 font-variant-numeric: tabular-nums;
             }
 
+            // A long message wraps: the header gets room above and below it and lines that do not touch, and the count stays on the first line.
+            .baza-helper-image-error-group .baza-helper-acc-toggle {
+                padding-block: var(--baza-helper-space-3);
+            }
+
             .baza-helper-image-error-group .baza-helper-acc-title {
                 display: flex;
-                align-items: center;
+                align-items: flex-start;
                 gap: var(--baza-helper-space-3);
                 overflow: visible;
                 white-space: normal;
             }
 
+            .baza-helper-image-error-message {
+                min-width: 0;
+                line-height: var(--baza-helper-space-5);
+            }
+
+            // The files start where the message starts (after the count and its gap).
             .baza-helper-image-error-files {
                 display: grid;
                 gap: var(--baza-helper-space-2);
                 max-height: 16em;
                 margin: var(--baza-helper-space-0);
+                margin-inline-start: calc(var(--baza-helper-space-6) + var(--baza-helper-space-3));
                 padding: var(--baza-helper-space-0);
                 overflow-y: auto;
                 list-style: none;

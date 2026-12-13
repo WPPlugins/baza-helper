@@ -39,6 +39,8 @@ final class Config {
 			'delay_js'          => false,
 			'delay_analytics'   => true,
 			'delay_js_exclude'  => '',
+			'captcha_where_needed' => false,
+			'captcha_keep'      => '',
 			'inline_small_css'  => false,
 			'meta_description'  => true,
 			'font_display_swap' => true,
@@ -77,7 +79,7 @@ final class Config {
 	public static function sanitize( $input ): array {
 		$input = is_array( $input ) ? $input : array();
 		$out   = self::defaults();
-		foreach ( array( 'rucss', 'rucss_full', 'enabled', 'auto_purge', 'html_minify', 'css_minify', 'js_minify', 'defer_theme_js', 'combine_css', 'combine_js', 'defer_all_js', 'defer_booking_js', 'icon_fonts_svg', 'inline_small_css', 'delay_js', 'delay_analytics', 'image_dimensions', 'lazy_images', 'lazy_video', 'iframe_facade', 'video_phone_poster', 'protect_lcp', 'lcp_preload', 'drop_jquery_migrate', 'defer_builder_js', 'disable_emoji', 'aria_fix', 'meta_description', 'font_display_swap', 'font_preload_auto', 'font_preload_lcp_only', 'native_paste', 'critical_front_only' ) as $key ) {
+		foreach ( array( 'rucss', 'rucss_full', 'enabled', 'auto_purge', 'html_minify', 'css_minify', 'js_minify', 'defer_theme_js', 'combine_css', 'combine_js', 'defer_all_js', 'defer_booking_js', 'icon_fonts_svg', 'inline_small_css', 'delay_js', 'delay_analytics', 'image_dimensions', 'lazy_images', 'lazy_video', 'iframe_facade', 'video_phone_poster', 'protect_lcp', 'lcp_preload', 'drop_jquery_migrate', 'defer_builder_js', 'disable_emoji', 'aria_fix', 'meta_description', 'font_display_swap', 'font_preload_auto', 'font_preload_lcp_only', 'native_paste', 'critical_front_only', 'captcha_where_needed' ) as $key ) {
 			$out[ $key ] = ! empty( $input[ $key ] ); }
 		$out['font_preload_max'] = max( 1, min( 5, absint( $input['font_preload_max'] ?? 2 ) ) );
 		// Cookies that do not make a page personal (a visit mark, a counter): names only, one per line, a trailing * for a prefix.
@@ -85,6 +87,8 @@ final class Config {
 		$out['cache_ignore_cookies'] = implode( "\n", array_slice( array_unique( $cookies ), 0, 20 ) );
 		// One pattern per line (part of a script address or its handle): scripts that are never delayed.
 		$out['delay_js_exclude'] = implode( "\n", array_slice( array_unique( array_filter( array_map( static fn( $line ) => preg_replace( '/[^A-Za-z0-9_.\/\-]/', '', trim( $line ) ), preg_split( '/\R/', is_string( $input['delay_js_exclude'] ?? null ) ? $input['delay_js_exclude'] : '' ) ) ) ), 0, 30 ) );
+		// Parts of addresses (paths of this site), one per line: pages that keep their captcha.
+		$out['captcha_keep'] = implode( "\n", array_slice( array_unique( array_filter( array_map( static fn( $line ) => preg_replace( '/[^A-Za-z0-9_.\/\-]/', '', trim( $line ) ), preg_split( '/\R/', is_string( $input['captcha_keep'] ?? null ) ? $input['captcha_keep'] : '' ) ), 'strlen' ) ), 0, 30 ) );
 		$out['ttl']         = max( 60, min( 86400, absint( $input['ttl'] ?? 3600 ) ) );
 		$out['max_entries'] = max( 10, min( 2000, absint( $input['max_entries'] ?? 500 ) ) );
 		$paths              = array();

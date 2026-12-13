@@ -49,9 +49,12 @@ final class Storage {
 		$directory = self::directory();
 		return ! is_link( $directory ) && wp_mkdir_p( $directory ) && self::owned( $directory ) && is_writable( $directory ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- Local file inside the plugin or uploads directory.
 	}
-	public static function read( string $url ): ?string {
+	/** @param int $max_age Seconds: an older copy is not returned (0 = any copy that has not expired). */
+	public static function read( string $url, int $max_age = 0 ): ?string {
 		$file = self::directory() . '/' . self::key( $url ) . '.json';
 		if ( ! self::owned( $file ) || ! is_file( $file ) || filesize( $file ) > 4194304 ) {
+			return null; }
+		if ( $max_age > 0 && time() - (int) filemtime( $file ) > $max_age ) {
 			return null; }
 		$data = json_decode( (string) baza_helper_read_file( $file ), true );
 		if ( ! is_array( $data ) || ( $data['url'] ?? '' ) !== $url || (int) ( $data['expires'] ?? 0 ) <= time() || ! is_string( $data['html'] ?? null ) ) {

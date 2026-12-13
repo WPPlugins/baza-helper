@@ -108,10 +108,26 @@
             status($box, text, !!d.failed);
             visuals($box.data('id'), '');
         }).fail(function (xhr) {
-            status($box, (xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message) || t.failed, true);
+            var message = xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message;
+            if (message) { status($box, message, true); done(); return; }
+            // The connection was cut (a host or proxy time limit) but the server goes on: ask until it has finished, then show what exists.
+            status($box, t.fmtBusy, false);
+            $box.data('pending', true);
+            var tries = 0, poll = function () {
+                $.post(cfg.ajaxUrl, { action: 'baza_helper_media_formats_state', nonce: cfg.nonce, id: $box.data('id') }).done(function (r) {
+                    var d = r && r.success ? r.data : null;
+                    if (d && !d.running) { status($box, d.state || t.fmtNone, !d.state); visuals($box.data('id'), ''); done(); return; }
+                    if (++tries < 60) { setTimeout(poll, 5000); } else { status($box, t.failed, true); done(); }
+                }).fail(function () {
+                    if (++tries < 60) { setTimeout(poll, 5000); } else { status($box, t.failed, true); done(); }
+                });
+            };
+            setTimeout(poll, 4000);
+            return;
         }).always(function () {
-            $box.removeClass('is-busy').find('button').prop('disabled', false);
+            if (!$box.data('pending')) done();
         });
+        function done() { $box.data('pending', false).removeClass('is-busy').find('button').prop('disabled', false); }
     });
     $(document).on('click', '.baza-helper-replace-pick', function () {
         $(this).closest('.baza-helper-replace').find('.baza-helper-replace-file').trigger('click');

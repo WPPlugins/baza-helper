@@ -38,7 +38,13 @@ final class Output {
 				}
 				// WordPress drops every step of the page when one of them throws; a step that fails leaves the page as it came to it and the rest go on.
 				try {
-					return (string) $step( $html );
+					$out = $step( $html );
+					// A step that comes back with nothing (a regular expression that failed returns null) must not blank the page: the page stays as it came.
+					if ( ! is_string( $out ) || ( '' === $out && '' !== $html ) ) {
+						$pcre = preg_last_error();
+						throw new \RuntimeException( 'the step returned an empty page' . ( $pcre && function_exists( 'preg_last_error_msg' ) ? ' (regular expression: ' . preg_last_error_msg() . ')' : '' ) );
+					}
+					return $out;
 				} catch ( \Throwable $error ) {
 					self::failed( $step, $error );
 					return $html;

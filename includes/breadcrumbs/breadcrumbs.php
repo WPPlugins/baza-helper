@@ -153,20 +153,29 @@ final class Breadcrumbs {
 		return $chain;
 	}
 
-	/** The category-like term a post is shown under: the one an SEO plugin marked as main, else the deepest one. */
+	/**
+	 * The category-like term a post is shown under: the one an SEO plugin marked as main, else the deepest one. The main term counts only
+	 * while the post still has it: the mark stays in the post's meta after the category is unticked or deleted, and used to show a category
+	 * the post is not in (the default "Empty").
+	 */
 	private static function main_term( int $post_id, string $taxonomy ): ?\WP_Term {
-		foreach ( array( '_yoast_wpseo_primary_' . $taxonomy, 'rank_math_primary_' . $taxonomy ) as $key ) {
-			$id = (int) get_post_meta( $post_id, $key, true );
-			if ( $id ) {
-				$term = get_term( $id, $taxonomy );
-				if ( $term instanceof \WP_Term ) {
-					return $term;
-				}
-			}
-		}
 		$terms = get_the_terms( $post_id, $taxonomy );
 		if ( ! is_array( $terms ) || ! $terms ) {
 			return null;
+		}
+		$terms = array_values( array_filter( $terms, static fn( $term ): bool => $term instanceof \WP_Term ) );
+		if ( ! $terms ) {
+			return null;
+		}
+		foreach ( array( '_yoast_wpseo_primary_' . $taxonomy, 'rank_math_primary_' . $taxonomy ) as $key ) {
+			$id = (int) get_post_meta( $post_id, $key, true );
+			if ( $id ) {
+				foreach ( $terms as $term ) {
+					if ( (int) $term->term_id === $id ) {
+						return $term;
+					}
+				}
+			}
 		}
 		usort(
 			$terms,

@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // loaded even when that tool is switched off (they hook into nothing).
 foreach ( array( 'config', 'styles' ) as $baza_helper_shared ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Local variable in an included template.
 	require_once dirname( __DIR__ ) . '/image-formats/' . $baza_helper_shared . '.php'; }
-foreach ( array( 'config', 'storage', 'frontend', 'combine', 'performance', 'lcp', 'link-names', 'icon-fonts', 'inline-css', 'delay-js', 'rucss', 'diagnostics', 'font-audit', 'stale-build', 'third-party', 'server-hints', 'advisor', 'static-cache', 'server-rules', 'htaccess-rules', 'server-check', 'browser-cache', 'warm', 'rebuild', 'critical-css/interface-generator', 'critical-css/class-url-guard', 'critical-css/class-anonymous-view', 'critical-css/class-api-generator', 'critical-css/class-cli-generator', 'critical-css/class-service', 'critical-css/class-controller', 'admin' ) as $part ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Local variable in an included template.
+foreach ( array( 'config', 'storage', 'frontend', 'combine', 'performance', 'lcp', 'link-names', 'icon-fonts', 'inline-css', 'delay-js', 'captcha', 'rucss', 'diagnostics', 'font-audit', 'stale-build', 'third-party', 'server-hints', 'advisor', 'static-cache', 'server-rules', 'htaccess-rules', 'server-check', 'browser-cache', 'warm', 'rebuild', 'critical-css/interface-generator', 'critical-css/class-url-guard', 'critical-css/class-anonymous-view', 'critical-css/class-api-generator', 'critical-css/class-cli-generator', 'critical-css/class-service', 'critical-css/class-controller', 'admin' ) as $part ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Local variable in an included template.
 	if ( is_file( __DIR__ . '/' . $part . '.php' ) ) {
 		require_once __DIR__ . '/' . $part . '.php';
 	} }
@@ -18,6 +18,7 @@ Lcp::boot();
 LinkNames::boot();
 IconFonts::boot();
 DelayJs::boot();
+Captcha::boot();
 InlineCss::boot();
 Diagnostics::boot();
 Advisor::boot();
