@@ -133,7 +133,7 @@ final class Styles {
 				continue; }
 			$mtime = (int) ( $record['mtime'] ?? 0 );
 			if ( ! isset( $best[ $base ] ) || $mtime > $best[ $base ]['mtime'] ) {
-				$best[ $base ] = array( 'name' => $row->option_name, 'mtime' => $mtime, 'file' => (string) ( $record['file'] ?? '' ) ); }
+				$best[ $base ] = array( 'name' => $row->option_name, 'mtime' => $mtime, 'file' => (string) ( $record['file'] ?? '' ), 'source' => $base ); }
 		}
 		$keep = array();
 		foreach ( (array) $rows as $row ) {
@@ -144,6 +144,10 @@ final class Styles {
 			}
 		}
 		foreach ( $best as $item ) {
+			// The stylesheet itself is gone (a deleted post, a removed plugin): its record and copy go too, nothing will ask for them again.
+			if ( '' === Paths::css_path( $item['source'] ) ) {
+				delete_option( $item['name'] );
+				continue; }
 			if ( '' !== $item['file'] ) {
 				$keep[ $item['file'] ] = true; }
 		}

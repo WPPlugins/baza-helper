@@ -80,11 +80,19 @@ final class Storage {
 			return false; }
 		if ( ! is_file( $file ) ) {
 			$count = 0;
+			$bytes = 0;
 			foreach ( new \FilesystemIterator( $directory, \FilesystemIterator::SKIP_DOTS ) as $entry ) {
-				if ( $entry->getExtension() === 'json' && ++$count >= Config::get()['max_entries'] ) {
-					self::$error = 'entry-limit';
-					return false; }
+				if ( $entry->getExtension() === 'json' ) {
+					$bytes += $entry->getSize();
+					if ( ++$count >= Config::get()['max_entries'] ) {
+						self::$error = 'entry-limit';
+						return false; }
+				}
 			}
+			// A size limit of the saved pages (100 MB, filter baza_helper_cache_max_bytes): a new page is not saved past it; expired ones are removed by the hourly cleanup.
+			if ( $bytes >= max( 5242880, (int) apply_filters( 'baza_helper_cache_max_bytes', 104857600 ) ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- The plugin's own prefix is baza_helper_.
+				self::$error = 'size-limit';
+				return false; }
 		}
 		$encoded = wp_json_encode(
 			array(
@@ -92,7 +100,8 @@ final class Storage {
 				'created' => time(),
 				'expires' => time() + Config::get()['ttl'],
 				'html'    => $html,
-			)
+			),
+			JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
 		);
 		if ( ! is_string( $encoded ) ) {
 			self::$error = 'encode';
@@ -140,17 +149,19 @@ final class Storage {
 		foreach ( new \FilesystemIterator( $root, \FilesystemIterator::SKIP_DOTS ) as $directory ) {
 			if ( $directory->isLink() || ! $directory->isDir() || $directory->getBasename() === 'static' || ! self::owned( $directory->getPathname() ) ) {
 				continue; }
+			$old = $directory->getPathname() !== $current;
 			foreach ( new \FilesystemIterator( $directory->getPathname(), \FilesystemIterator::SKIP_DOTS ) as $entry ) {
-				if ( ! $entry->isFile() || ! self::owned( $entry->getPathname() ) || ! in_array( $entry->getExtension(), array( 'json', 'tmp' ), true ) ) {
+				if ( ! $entry->isFile() || $entry->isLink() || ! self::owned( $entry->getPathname() ) ) {
 					continue; }
-				if ( $directory->getPathname() !== $current || $entry->getMTime() + Config::get()['ttl'] <= time() ) {
+				// An older generation goes whole, whatever its files are; the current one loses what has expired.
+				if ( $old || ( in_array( $entry->getExtension(), array( 'json', 'tmp' ), true ) && $entry->getMTime() + Config::get()['ttl'] <= time() ) ) {
 					if ( ++$budget > 500 ) {
 						wp_schedule_single_event( time() + 10, CLEAN_HOOK );
 						return; }
 					wp_delete_file( $entry->getPathname() );
 				}
 			}
-			if ( $directory->getPathname() !== $current ) {
+			if ( $old ) {
 				@rmdir( $directory->getPathname() ); } // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- Local file inside the plugin or uploads directory.
 		}
 	}

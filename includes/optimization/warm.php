@@ -192,7 +192,7 @@ final class Warm {
 								. ( false !== strpos( (string) $reason, 'PHPSESSID' ) ? ' ' . __( 'PHPSESSID is a PHP session: a plugin starts a session on this page, which makes it different for every visitor, so it cannot be cached. Update the plugin that does it (the booking calendar no longer does).', 'baza-helper' ) : '' )
 								. ( 0 === strpos( (string) $reason, 'store-failed (version-changed' ) ? ' ' . __( 'Something saved data of the site while the page was being built (a plugin or the builder, on every view), so the saved copy would have been out of date at once.', 'baza-helper' ) : '' )
 								. ( 0 === strpos( (string) $reason, 'store-failed (directory' ) || 0 === strpos( (string) $reason, 'store-failed (temp-file' ) ? ' ' . __( 'The cache folder inside uploads cannot be written: check its permissions and the free space.', 'baza-helper' ) : '' )
-								. ( 0 === strpos( (string) $reason, 'store-failed (entry-limit' ) ? ' ' . __( 'The limit of saved pages is reached: raise "Maximum cached pages".', 'baza-helper' ) : '' )
+								. ( 0 === strpos( (string) $reason, 'store-failed (entry-limit' ) ? ' ' . __( 'The limit of saved pages is reached: raise "Maximum cached pages".', 'baza-helper' ) : ( 0 === strpos( (string) $reason, 'store-failed (size-limit' ) ? ' ' . __( 'The saved pages reached the size limit (100 MB); clear the cache.', 'baza-helper' ) : '' ) )
 								. ( $foreign ? ' ' . __( 'The answer did not come from the page cache: a firewall, CDN, security plugin or another cache replies to the site\'s own requests. Visitors may still be served from the cache; check a page with the browser developer tools (the x-baza-cache header).', 'baza-helper' ) : '' ),
 						); }
 					} else {

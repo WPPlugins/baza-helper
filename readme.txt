@@ -4,7 +4,7 @@ Tags: seo, images, performance, cache, redirect
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -143,6 +143,10 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 
 == Changelog ==
 
+= 1.1.6 =
+* Fix: the page cache folder no longer grows without limit: older cache generations are removed whole and on a schedule (hourly), saved pages take about half the space (no escaped characters), and copies of deleted stylesheets are cleaned up. Saved pages and direct copies stop at 100 MB each.
+* Fix: on a multisite the list of known vulnerabilities (20 MB) is stored once for the network, not once per site.
+
 = 1.1.5 =
 * Fix: "Delay jQuery and Elementor scripts until the first touch" no longer breaks sliders and shop scripts. Scripts that need jQuery (WooCommerce, wishlist, theme carousels) now wait with it, and jQuery's ready callbacks run after the whole queue, so Elementor Pro widgets such as Slides start.
 * Fix: a step that rewrites the page (an optimization or a SEO filter) can no longer leave a visitor with a blank page: if it returns nothing or fails, the page is shown as it was.
@@ -229,6 +233,9 @@ The compressed CSS and JavaScript in this plugin are built from the readable sou
 * First release: moved out of Baza Theme into a separate plugin, native motion toolkit, new dashboard.
 
 == Upgrade Notice ==
+
+= 1.1.6 =
+The page cache folder is cleaned on a schedule and takes less space. Your saved settings are kept.
 
 = 1.1.5 =
 Fixes for the "delay scripts" option (sliders and shop scripts), a blank-page guard for output steps, category descriptions and the on-site image replace button. Your saved settings are kept.

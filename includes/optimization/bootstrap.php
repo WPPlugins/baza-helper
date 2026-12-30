@@ -100,6 +100,6 @@ add_action(
 	'wp',
 	static function (): void {
 		if ( Config::get()['enabled'] && ! Config::conflicts() && ! wp_next_scheduled( CLEAN_HOOK ) ) {
-			wp_schedule_single_event( time() + Config::get()['ttl'], CLEAN_HOOK ); }
+			wp_schedule_event( time() + Config::get()['ttl'], 'hourly', CLEAN_HOOK ); }
 	}
 );
